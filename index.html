@@ -1,516 +1,114 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#18b900">
-<title>LABONAFFAIRE | Petites annonces</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061b08">
+<title>LABONAFFAIRE | Trouvez. Vendez. Économisez.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --green: #20d400;
-  --neon: #8cff00;
-  --dark: #09200a;
-  --white: #ffffff;
-  --light: #efffe9;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--dark);
-  background: linear-gradient(140deg,#16b900,#49e51b,#a1ff47);
-  min-height: 100vh;
-}
-header {
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  background: rgba(5,45,5,.88);
-  color: white;
-  box-shadow: 0 5px 25px #003d0055;
-}
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: var(--neon);
-  text-shadow: 0 0 12px #80ff00;
-}
-header button, button {
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-header button {
-  background: var(--neon);
-  color: #092000;
-}
-main {
-  width: min(1100px,94%);
-  margin: auto;
-  padding: 28px 0 60px;
-}
-.hero {
-  text-align: center;
-  padding: 36px 15px;
-  color: white;
-}
-.hero h1 {
-  font-size: clamp(30px,7vw,55px);
-  margin: 0 0 12px;
-  text-shadow: 0 3px 15px #075000;
-}
-.hero p { font-size: 17px; font-weight: 600; }
-.search {
-  display: flex;
-  gap: 8px;
-  max-width: 720px;
-  margin: 25px auto 0;
-  background: white;
-  padding: 8px;
-  border-radius: 16px;
-  box-shadow: 0 8px 25px #06450055;
-}
-input, textarea, select {
-  width: 100%;
-  border: 1px solid #c9eac0;
-  border-radius: 10px;
-  padding: 13px;
-  font: inherit;
-  background: white;
-}
-.search input { border: 0; min-width: 0; }
-.primary {
-  background: #092c09;
-  color: var(--neon);
-  box-shadow: 0 0 14px #83ff0066;
-}
-.section-title {
-  color: #073600;
-  font-size: 23px;
-  margin: 25px 0 15px;
-}
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
-  gap: 10px;
-}
-.category {
-  border: 2px solid #aaff76;
-  background: #083d0c;
-  color: white;
-  padding: 17px 8px;
-  border-radius: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-.category:hover, .category.active {
-  background: #b0ff68;
-  color: #073000;
-  transform: translateY(-3px);
-  box-shadow: 0 0 18px #baff69;
-}
-.panel {
-  background: rgba(255,255,255,.94);
-  padding: 20px;
-  border-radius: 18px;
-  margin-top: 25px;
-  box-shadow: 0 8px 25px #07500033;
-}
-.listings {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 15px;
-}
-.card {
-  background: white;
-  border: 1px solid #b7ee9d;
-  border-radius: 16px;
-  padding: 17px;
-  box-shadow: 0 5px 15px #174b1020;
-}
-.card h3 { margin: 0 0 9px; color: #103c0b; }
-.price {
-  font-size: 21px;
-  font-weight: 900;
-  color: #16a500;
-}
-.muted { color: #64745f; font-size: 13px; }
-.actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-.actions button { background: #e7ffdc; color: #174b0b; }
-form { display: grid; gap: 12px; }
-.hidden { display: none !important; }
-.notice {
-  padding: 12px;
-  border-radius: 10px;
-  background: #e7ffdc;
-  margin: 12px 0;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #073600;
-  font-weight: bold;
-}
-button:disabled { opacity: .5; cursor: not-allowed; }
-@media(max-width:520px) {
-  header { justify-content: center; }
-  .search { flex-direction: column; }
-  .search button { width: 100%; }
-}
+:root{--n:#a6ff00;--g:#20d400;--d:#041a08;--ink:#10210d;--p:#efffe9}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#42e900,#159b08 60%,#041a08)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(110deg,#031607f5,#07320df2);color:white;padding:14px 4%;box-shadow:0 5px 25px #001b00aa}
+.top{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:clamp(25px,4vw,42px);font-weight:1000;font-style:italic;color:var(--n);text-shadow:0 0 8px var(--n),0 0 24px #64ff00}
+.actions{display:flex;justify-content:center;gap:12px;margin:12px auto 0;flex-wrap:wrap}
+.neon,.dark{border:0;border-radius:999px;padding:13px 22px;font-weight:900}
+.neon{background:var(--n);color:#071b05;box-shadow:0 0 12px #a6ff00aa,0 0 28px #68ed0066}
+.dark{background:#06250b;color:var(--n);border:1px solid var(--n)}
+main{width:min(1280px,96%);margin:auto;padding-bottom:35px}
+.hero{min-height:330px;display:flex;align-items:center;margin-bottom:22px;border-radius:0 0 24px 24px;color:white;background:linear-gradient(90deg,transparent 0%,#00170422 40%,#031707ed 60%,#031707 100%),url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1500&q=85') center/cover;box-shadow:0 10px 35px #00260066}
+.hero-copy{width:48%;margin-left:auto;padding:28px 3% 28px 1%}
+.hero h1{font-size:clamp(32px,5.5vw,62px);line-height:1.02;margin:0 0 15px;font-weight:1000;font-style:italic;text-shadow:0 3px 15px #001b00}
+.hero h1 span{display:block}.hero p{font-size:clamp(16px,2vw,22px);font-weight:800}
+.search{display:flex;gap:8px;width:94%;margin:0 auto 28px;padding:8px;background:white;border:3px solid var(--n);border-radius:20px;box-shadow:0 0 12px #a6ff00aa,0 0 28px #68ed0066}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px 16px;border-radius:14px}
+.heading{display:flex;align-items:center;gap:14px;color:white;margin:24px 10px 15px}
+.heading h2{font-size:clamp(22px,3vw,31px);margin:0;text-shadow:0 2px 8px #003600}.line{height:3px;flex:1;background:linear-gradient(90deg,var(--n),transparent)}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 8px 26px}
+.category{position:relative;min-height:120px;border:3px solid var(--n);border-radius:22px;overflow:hidden;padding:0;background:#09210b;color:white;box-shadow:0 0 12px #8cff0077;isolation:isolate;transition:.2s}
+.category:before{content:"";position:absolute;inset:0;background-image:var(--img);background-position:center;background-size:cover;z-index:-2}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 90%);z-index:-1}
+.category:hover,.category.active{transform:translateY(-3px);box-shadow:0 0 12px #a6ff00aa,0 0 28px #68ed0066}
+.cat-label{position:absolute;bottom:0;left:0;right:0;padding:12px;background:#031507a8;display:flex;gap:10px;align-items:center;font-weight:900}
+.cat-icon{font-size:24px;color:var(--n)}
+.panel{background:linear-gradient(145deg,#fff,#f0ffe9);border:1px solid #d6ffb5;border-radius:24px;padding:22px;margin:20px 8px;box-shadow:0 12px 32px #00330055}
+.panel h2{margin:0 0 16px;color:#102b0b;font-size:clamp(22px,3vw,30px)}
+.hidden{display:none!important}.notice{padding:15px;border-radius:14px;background:#eaffdf;color:#214a18;margin:12px 0;font-weight:700}
+form{display:grid;gap:12px}input,textarea,select{width:100%;border:1px solid #c9dfbd;border-radius:12px;padding:14px;background:white}
+.gridform{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{overflow:hidden;background:white;border:1px solid #d9e8d2;border-radius:18px;box-shadow:0 6px 18px #183a1020}
+.photo{height:165px;background:linear-gradient(135deg,#eaffdf,#c9ff8c);display:grid;place-items:center;color:#3b861d;font-size:52px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.content{padding:14px}.content h3{margin:7px 0;color:#173b10}.price{font-size:22px;font-weight:1000;color:#168d00;margin:9px 0}.muted{font-size:13px;color:#667264}
+.card button{border:0;border-radius:10px;padding:10px 12px;background:#e8ffd9;color:#174b0b;font-weight:800}
+.empty{text-align:center;padding:22px;color:#31552a}.empty-icon{font-size:48px;color:#7a9c70}
+footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
+@media(min-width:900px){.hero{min-height:390px}.category{min-height:145px}}
+@media(max-width:650px){header{padding:12px 3%}.top{justify-content:center}.logo{font-size:29px}.actions{gap:9px}.actions button{padding:12px 15px;font-size:14px}main{width:100%}.hero{min-height:290px;border-radius:0 0 18px 18px;background:linear-gradient(0deg,#001204e8,transparent 78%),url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=85') center/cover}.hero-copy{width:100%;margin:0;padding:150px 16px 18px;text-align:center}.hero h1{font-size:34px}.hero p{margin-bottom:0}.search{display:grid;width:92%;margin:18px auto 24px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 10px 24px}.category{min-height:105px;border-radius:18px}.cat-label{padding:10px;font-size:14px}.cat-icon{font-size:21px}.panel{margin:18px 10px;padding:18px}.gridform{grid-template-columns:1fr}.full{grid-column:auto}.listings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:120px}.content{padding:10px}.content h3{font-size:15px}.price{font-size:18px}}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="logo">⚡ LABONAFFAIRE</div>
-  <div>
-    <button id="accountButton" onclick="showAccount()">Mon compte</button>
-    <button onclick="showPublish()">+ Déposer</button>
-  </div>
-</header>
-
+<header><div class="top"><div class="logo">⚡ LABONAFFAIRE</div><div style="font-size:28px">☰</div></div>
+<div class="actions"><button class="neon" id="accountButton" onclick="showAccount()">● Mon compte</button><button class="neon" onclick="showPublish()">＋ Déposer une annonce</button></div></header>
 <main>
-  <section class="hero">
-    <h1>TROUVEZ. VENDEZ. ÉCONOMISEZ.</h1>
-    <p>La marketplace nouvelle génération.</p>
-    <div class="search">
-      <input id="searchInput" placeholder="Que recherchez-vous ?">
-      <button class="primary" onclick="loadListings()">RECHERCHER</button>
-    </div>
-  </section>
-
-  <h2 class="section-title">Explorer les catégories</h2>
-  <div class="categories" id="categories">
-    <button class="category active" onclick="chooseCategory(null,this)">TOUT</button>
-  </div>
-
-  <section class="panel hidden" id="accountPanel">
-    <h2>Mon compte</h2>
-    <div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
-    <form id="authForm">
-      <input id="email" type="email" placeholder="Adresse e-mail" required>
-      <input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required>
-      <input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
-      <button class="primary" type="submit">Créer mon compte</button>
-      <button type="button" onclick="signIn()">Me connecter</button>
-      <button type="button" onclick="signOut()">Me déconnecter</button>
-    </form>
-  </section>
-
-  <section class="panel hidden" id="publishPanel">
-    <h2>Déposer une annonce</h2>
-    <form id="listingForm">
-      <input id="listingTitle" maxlength="120" placeholder="Titre de l'annonce" required>
-      <textarea id="listingDescription" placeholder="Décrivez votre article..." rows="4"></textarea>
-      <input id="listingPrice" type="number" min="0" step="0.01" placeholder="Prix en euros" required>
-      <input id="listingCity" placeholder="Ville" required>
-      <select id="listingCategory" required>
-        <option value="">Choisir une catégorie</option>
-      </select>
-      <button class="primary" type="submit">Publier mon annonce</button>
-    </form>
-    <p class="muted">Vous devez être connecté pour publier une annonce.</p>
-  </section>
-
-  <section class="panel">
-    <h2 class="section-title">Les dernières annonces</h2>
-    <div id="message" class="notice">Chargement des annonces...</div>
-    <div class="listings" id="listings"></div>
-  </section>
-</main>
-
-<footer>⚡ LABONAFFAIRE · Les bonnes affaires, autrement.</footer>
-
+<section class="hero"><div class="hero-copy"><h1><span>TROUVEZ.</span><span>VENDEZ.</span><span>ÉCONOMISEZ.</span></h1><p>La marketplace nouvelle génération.</p></div></section>
+<div class="search"><input id="searchInput" placeholder="Que recherchez-vous ? (ex : scooter, téléphone, maison...)"><button class="neon" onclick="loadListings()">RECHERCHER</button></div>
+<div class="heading"><h2>♢ Explorer les catégories</h2><div class="line"></div></div>
+<div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null,this)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
+<section class="panel hidden" id="accountPanel"><h2>Mon compte</h2><div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
+<form id="authForm"><input id="email" type="email" placeholder="Adresse e-mail" required><input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required><input id="displayName" placeholder="Votre pseudo (pour l'inscription)"><button class="dark" type="submit">Créer mon compte</button><button class="neon" type="button" onclick="signIn()">Me connecter</button><button type="button" onclick="signOut()">Me déconnecter</button></form></section>
+<section class="panel hidden" id="publishPanel"><h2>＋ Déposer une annonce</h2><form id="listingForm"><div class="gridform"><input class="full" id="listingTitle" maxlength="120" placeholder="Titre de l'annonce" required><textarea class="full" id="listingDescription" placeholder="Décrivez votre article..." rows="4"></textarea><input id="listingPrice" type="number" min="0" step="0.01" placeholder="Prix en euros" required><input id="listingCity" placeholder="Ville" required><select class="full" id="listingCategory" required><option value="">Choisir une catégorie</option></select></div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce.</p></section>
+<section class="panel"><h2>🔥 Les dernières annonces</h2><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+</main><footer>⚡ LABONAFFAIRE · Les bonnes affaires, autrement.</footer>
 <script>
-/* À REMPLACER PAR TES INFORMATIONS SUPABASE */
-const SUPABASE_URL = "https://rwxduaestfqqbybbhxbf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
-
-let db = null;
-let currentUser = null;
-let categories = [];
-let selectedCategory = null;
-
-const $ = id => document.getElementById(id);
-
-function showMessage(message) {
-  $("message").textContent = message;
+const SUPABASE_URL="https://rwxduaestfqqbybbhxbf.supabase.co";
+const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
+let db=null,currentUser=null,categories=[],selectedCategory=null;
+const $=id=>document.getElementById(id);
+const visuals={
+"automobile":["🚘","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"],
+"motos-scooters":["🏍️","https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"],
+"immobilier":["⌂","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80"],
+"maison-jardin":["🌿","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"],
+"informatique":["💻","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"],
+"telephones":["📱","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"],
+"mode-vetements":["👕","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],
+"loisirs-sports":["🚴","https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"],
+"emploi":["🏭","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80"],
+"services":["🛠️","https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80"],
+"animaux":["🐾","https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"],
+"autres":["📦","https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80"]};
+function showMessage(t){$("message").textContent=t}
+function showAccount(){$("accountPanel").classList.toggle("hidden");$("publishPanel").classList.add("hidden");$("accountPanel").scrollIntoView({behavior:"smooth"})}
+function showPublish(){$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function initSupabase(){if(!window.supabase){showMessage("La bibliothèque Supabase n'a pas pu être chargée.");return false}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return true}
+async function loadCategories(){
+ const {data,error}=await db.from("categories").select("id,name,slug").order("name");if(error){console.error(error);return}categories=data||[];
+ const all='<button class="category active" onclick="chooseCategory(null,this)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button>';
+ $("categories").innerHTML=all+categories.map(c=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?`url('${v[1]}')`:"linear-gradient(135deg,#235c16,#071d0a)";return `<button class="category" onclick="chooseCategory(${Number(c.id)},this)" style="--img:${img}"><span class="cat-label"><span class="cat-icon">${v[0]}</span>${esc(c.name)}</span></button>`}).join("");
+ $("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>`<option value="${Number(c.id)}">${esc(c.name)}</option>`).join("");
 }
-
-function showAccount() {
-  $("accountPanel").classList.toggle("hidden");
-  $("publishPanel").classList.add("hidden");
+function chooseCategory(id,b){selectedCategory=id;document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));b.classList.add("active");loadListings()}
+async function loadListings(){
+ if(!db)return;showMessage("Recherche des annonces...");$("listings").innerHTML="";
+ let q=db.from("listings").select("id,title,description,price,city,created_at,categories(name),listing_images(image_url,position)").eq("status","active").order("created_at",{ascending:false}).limit(60);
+ if(selectedCategory!==null)q=q.eq("category_id",selectedCategory);const s=$("searchInput").value.trim();if(s)q=q.ilike("title",`%${s}%`);
+ const {data,error}=await q;if(error){console.error(error);showMessage("Impossible de charger les annonces. Vérifiez la connexion et les autorisations.");return}
+ if(!data||!data.length){showMessage("Aucune annonce pour le moment. Soyez le premier à déposer la vôtre !");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce pour le moment.</strong></p><p>Soyez le premier à déposer la vôtre !</p><button class="neon" onclick="showPublish()">＋ Déposer une annonce</button></div>';return}
+ showMessage(data.length+" annonce(s) réelle(s) publiée(s).");
+ $("listings").innerHTML=data.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';return `<article class="card">${photo}<div class="content"><div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3>${esc(i.title)}</h3><p>${esc(i.description||"")}</p><div class="price">${Number(i.price).toLocaleString("fr-FR")} €</div><p class="muted">📍 ${esc(i.city)}</p><p class="muted">${new Date(i.created_at).toLocaleDateString("fr-FR")}</p><button onclick="addFavorite('${i.id}')">♡ Favori</button></div></article>`}).join("");
 }
-
-function showPublish() {
-  $("publishPanel").classList.toggle("hidden");
-  $("accountPanel").classList.add("hidden");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[char]);
-}
-
-function initSupabase() {
-  if (
-    SUPABASE_URL.startsWith("COLLE_") ||
-    SUPABASE_KEY.startsWith("COLLE_")
-  ) {
-    showMessage("Le site attend encore les informations de connexion Supabase.");
-    return false;
-  }
-
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  return true;
-}
-
-async function loadCategories() {
-  const { data, error } = await db
-    .from("categories")
-    .select("id,name")
-    .order("name");
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  categories = data || [];
-
-  $("categories").innerHTML =
-    `<button class="category active" onclick="chooseCategory(null,this)">TOUT</button>` +
-    categories.map(cat =>
-      `<button class="category" onclick="chooseCategory(${cat.id},this)">${escapeHTML(cat.name)}</button>`
-    ).join("");
-
-  $("listingCategory").innerHTML =
-    `<option value="">Choisir une catégorie</option>` +
-    categories.map(cat =>
-      `<option value="${cat.id}">${escapeHTML(cat.name)}</option>`
-    ).join("");
-}
-
-function chooseCategory(id, button) {
-  selectedCategory = id;
-  document.querySelectorAll(".category").forEach(el => el.classList.remove("active"));
-  button.classList.add("active");
-  loadListings();
-}
-
-async function loadListings() {
-  if (!db) return;
-
-  showMessage("Recherche des annonces...");
-  $("listings").innerHTML = "";
-
-  let query = db
-    .from("listings")
-    .select("id,title,description,price,city,created_at,categories(name)")
-    .eq("status", "active")
-    .order("created_at", { ascending: false })
-    .limit(60);
-
-  if (selectedCategory !== null) {
-    query = query.eq("category_id", selectedCategory);
-  }
-
-  const search = $("searchInput").value.trim();
-  if (search) query = query.ilike("title", `%${search}%`);
-
-  const { data, error } = await query;
-
-  if (error) {
-    console.error(error);
-    showMessage("Impossible de charger les annonces. Vérifiez la connexion et les autorisations.");
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    showMessage("Aucune annonce trouvée pour le moment.");
-    return;
-  }
-
-  showMessage(data.length + " annonce(s) trouvée(s).");
-
-  $("listings").innerHTML = data.map(item => `
-    <article class="card">
-      <div class="muted">${escapeHTML(item.categories?.name || "Annonce")}</div>
-      <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.description || "")}</p>
-      <div class="price">${Number(item.price).toLocaleString("fr-FR")} €</div>
-      <p class="muted">📍 ${escapeHTML(item.city)}</p>
-      <p class="muted">${new Date(item.created_at).toLocaleDateString("fr-FR")}</p>
-      <div class="actions">
-        <button onclick="addFavorite('${item.id}')">♡ Favori</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-async function updateAccount() {
-  if (!db) return;
-
-  const { data } = await db.auth.getSession();
-  currentUser = data.session?.user || null;
-
-  $("accountButton").textContent = currentUser
-    ? "Mon compte ✓"
-    : "Mon compte";
-
-  $("accountStatus").textContent = currentUser
-    ? "Connecté : " + currentUser.email
-    : "Vous n'êtes pas connecté.";
-}
-
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!db) return;
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const displayName = $("displayName").value.trim();
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { display_name: displayName }
-    }
-  });
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  alert(data.session
-    ? "Compte créé et connecté !"
-    : "Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");
-
-  await updateAccount();
-});
-
-async function signIn() {
-  if (!db) return;
-
-  const { error } = await db.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("password").value
-  });
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  await updateAccount();
-  alert("Connexion réussie !");
-}
-
-async function signOut() {
-  if (!db) return;
-
-  const { error } = await db.auth.signOut();
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  await updateAccount();
-}
-
-$("listingForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!db) return;
-  if (!currentUser) {
-    alert("Connectez-vous avant de publier une annonce.");
-    return;
-  }
-
-  const title = $("listingTitle").value.trim();
-  const description = $("listingDescription").value.trim();
-  const price = Number($("listingPrice").value);
-  const city = $("listingCity").value.trim();
-  const categoryId = Number($("listingCategory").value);
-
-  if (!title || !city || !categoryId || !Number.isFinite(price) || price < 0) {
-    alert("Vérifiez les informations de votre annonce.");
-    return;
-  }
-
-  const { error } = await db.from("listings").insert({
-    seller_id: currentUser.id,
-    category_id: categoryId,
-    title,
-    description,
-    price,
-    city,
-    status: "active"
-  });
-
-  if (error) {
-    alert("Erreur lors de la publication : " + error.message);
-    return;
-  }
-
-  alert("Votre annonce a été publiée !");
-  $("listingForm").reset();
-  $("publishPanel").classList.add("hidden");
-  await loadListings();
-});
-
-async function addFavorite(listingId) {
-  if (!db || !currentUser) {
-    alert("Connectez-vous pour ajouter un favori.");
-    return;
-  }
-
-  const { error } = await db.from("favorites").upsert({
-    user_id: currentUser.id,
-    listing_id: listingId
-  });
-
-  if (error) {
-    alert("Impossible d'ajouter ce favori : " + error.message);
-  } else {
-    alert("Annonce ajoutée aux favoris !");
-  }
-}
-
-async function start() {
-  if (!initSupabase()) return;
-
-  await updateAccount();
-
-  db.auth.onAuthStateChange(() => {
-    setTimeout(updateAccount, 0);
-  });
-
-  await loadCategories();
-  await loadListings();
-}
-
-start();
+async function updateAccount(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;$("accountButton").textContent=currentUser?"● Mon compte ✓":"● Mon compte";$("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté."}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName}}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
+async function signIn(){if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){alert(error.message);return}await updateAccount();alert("Connexion réussie !")}
+async function signOut(){if(!db)return;const {error}=await db.auth.signOut();if(error){alert(error.message);return}await updateAccount()}
+$("listingForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;if(!currentUser){alert("Connectez-vous avant de publier une annonce.");showAccount();return}const title=$("listingTitle").value.trim(),description=$("listingDescription").value.trim(),price=Number($("listingPrice").value),city=$("listingCity").value.trim(),categoryId=Number($("listingCategory").value);if(!title||!city||!categoryId||!Number.isFinite(price)||price<0){alert("Vérifiez les informations de votre annonce.");return}const {error}=await db.from("listings").insert({seller_id:currentUser.id,category_id:categoryId,title,description,price,city,status:"active"});if(error){alert("Erreur lors de la publication : "+error.message);return}alert("Votre annonce a été publiée !");$("listingForm").reset();$("publishPanel").classList.add("hidden");await loadListings()});
+async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings()});
+async function start(){if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadListings()}start();
 </script>
-</body>
-</html>
+</body></html>
