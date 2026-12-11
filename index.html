@@ -46,7 +46,16 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:22px;align-items:start}
 .detail-gallery{background:#eaffdf;border-radius:18px;overflow:hidden}.detail-main-photo{width:100%;height:min(58vw,470px);min-height:230px;object-fit:contain;background:#eaffdf;display:block}.detail-thumbs{display:flex;gap:8px;overflow:auto;padding:10px}.detail-thumbs img{width:76px;height:66px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}.detail-thumbs img.active{border-color:#65bd00}.detail-side{background:#fff;border:1px solid #d9e8d2;border-radius:18px;padding:20px;position:sticky;top:14px}.detail-title{font-size:clamp(23px,3vw,34px);margin:8px 0;color:#173b10}.detail-description{white-space:pre-wrap;line-height:1.6;color:#30442b}.detail-back{margin-bottom:14px}.detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.detail-spec{background:#f0ffe9;padding:10px;border-radius:10px}.detail-spec strong{display:block;font-size:12px;color:#60715b}.detail-spec span{font-weight:800;color:#173b10}.contact-main{width:100%;margin-top:14px;padding:15px!important}
 @media(max-width:700px){.detail-layout{grid-template-columns:1fr}.detail-side{position:static}.detail-main-photo{height:65vw;min-height:220px}}
-.menu-trigger{background:#102d0d;color:#fff;border:1px solid #65bd00;border-radius:12px;padding:10px 14px;font-size:16px;cursor:pointer}.member-menu{display:none;position:absolute;right:14px;top:66px;z-index:1000;width:min(330px,calc(100vw - 28px));background:#fff;border:1px solid #cfe5c4;border-radius:18px;box-shadow:0 18px 45px #00190035;padding:10px}.member-menu.open{display:block}.member-menu .menu-head{padding:12px;border-bottom:1px solid #e4efdf;margin-bottom:6px}.member-menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:#173b10;border:0;border-radius:10px;padding:13px;font-weight:700}.member-menu small{display:block;font-weight:400;color:#60715b;margin-top:3px}.member-area{margin-top:14px}.member-area .member-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e4efdf}.saved-search{padding:12px;border:1px solid #d9e8d2;border-radius:12px;margin:9px 0;background:#f8fff4}</style>
+.menu-trigger{background:#102d0d;color:#fff;border:1px solid #65bd00;border-radius:12px;padding:10px 14px;font-size:16px;cursor:pointer}.member-menu{display:none;position:absolute;right:14px;top:66px;z-index:1000;width:min(330px,calc(100vw - 28px));background:#fff;border:1px solid #cfe5c4;border-radius:18px;box-shadow:0 18px 45px #00190035;padding:10px}.member-menu.open{display:block}.member-menu .menu-head{padding:12px;border-bottom:1px solid #e4efdf;margin-bottom:6px}.member-menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:#173b10;border:0;border-radius:10px;padding:13px;font-weight:700}.member-menu small{display:block;font-weight:400;color:#60715b;margin-top:3px}.member-area{margin-top:14px}.member-area .member-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e4efdf}.saved-search{padding:12px;border:1px solid #d9e8d2;border-radius:12px;margin:9px 0;background:#f8fff4}.settings-block{border:1px solid #d8e9d0;border-radius:16px;padding:16px;margin:14px 0;background:#f8fff4}
+.settings-block h3{margin:0 0 12px;color:#173b10}
+.settings-block .field-label{display:block;margin:10px 0;font-weight:700}
+.settings-block input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px;border:1px solid #c9d9c2;border-radius:10px;background:white;color:#183313}
+
+
+.settings-block .field-label input{width:100%;margin-top:5px}
+.settings-block button{margin-top:8px}
+.settings-block .muted{line-height:1.45}
+\n</style>
 </head>
 <body>
 <header style="position:relative"><div class="top"><div class="logo">⚡ LABONAFFAIRE</div><button class="menu-trigger" onclick="toggleMemberMenu()">☰ Menu</button></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur LABONAFFAIRE</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
@@ -91,8 +100,38 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 <div class="geo-actions"><button class="neon" onclick="loadListings()">Afficher les résultats</button><button class="plain" onclick="resetFilters()">Réinitialiser les filtres</button></div>
 </section>
 
-<section class="panel hidden" id="accountPanel"><h2>Mon compte</h2><div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
-<form id="authForm"><input id="email" type="email" placeholder="Adresse e-mail" required><input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required><input id="displayName" placeholder="Votre pseudo (pour l'inscription)"><button class="dark" type="submit">Créer mon compte</button><button class="neon" type="button" onclick="signIn()">Me connecter</button><button type="button" class="plain" onclick="signOut()">Me déconnecter</button></form></section>
+<section class="panel hidden" id="accountPanel">
+<h2>⚙️ Paramètres du compte</h2>
+<div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
+<div id="authGuest">
+<form id="authForm">
+<input id="email" type="email" placeholder="Adresse e-mail" required>
+<input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required>
+<input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
+<button class="dark" type="submit">Créer mon compte</button>
+<button class="neon" type="button" onclick="signIn()">Me connecter</button><button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
+</form>
+</div>
+<div id="accountSettings" class="hidden">
+<div class="settings-block"><h3>👤 Mes informations personnelles</h3>
+<label class="field-label">Pseudo affiché<input id="settingsDisplayName" maxlength="60" placeholder="Votre pseudo"></label>
+<label class="field-label">Nom et prénom<input id="settingsFullName" maxlength="100" autocomplete="name" placeholder="Nom et prénom"></label>
+<label class="field-label">Téléphone<input id="settingsPhone" type="tel" maxlength="25" autocomplete="tel" placeholder="06 00 00 00 00"></label>
+<label class="field-label">Ville<input id="settingsCity" maxlength="100" autocomplete="address-level2" placeholder="Votre ville"></label>
+<button class="neon" type="button" onclick="saveProfileSettings()">Enregistrer mes informations</button>
+<p class="muted">Ces informations sont enregistrées dans le profil de votre compte.</p></div>
+<div class="settings-block"><h3>✉️ Adresse e-mail</h3>
+<label class="field-label">Nouvelle adresse e-mail<input id="settingsEmail" type="email" placeholder="nouvelle-adresse@exemple.fr"></label>
+<button class="neon" type="button" onclick="changeAccountEmail()">Modifier mon e-mail</button>
+<p class="muted">Une confirmation par e-mail peut être nécessaire.</p></div>
+<div class="settings-block"><h3>🔒 Sécurité</h3>
+<label class="field-label">Nouveau mot de passe<input id="settingsPassword" type="password" minlength="6" placeholder="6 caractères minimum"></label>
+<label class="field-label">Confirmer le nouveau mot de passe<input id="settingsPasswordConfirm" type="password" minlength="6" placeholder="Retapez le mot de passe"></label>
+<button class="neon" type="button" onclick="changeAccountPassword()">Modifier mon mot de passe</button></div>
+<div class="settings-block"><h3>Session</h3><button type="button" class="plain" onclick="signOut()">Me déconnecter</button></div>
+<div class="settings-block"><h3>🗑️ Suppression du compte</h3>
+<p class="muted">La suppression définitive doit passer par une opération sécurisée côté serveur pour protéger votre compte et vos annonces. Elle sera activée avec le service sécurisé dédié. Aucun bouton ici ne supprimera votre compte par erreur.</p></div>
+</div></section>
 
 <section class="panel hidden" id="publishPanel"><h2>＋ Déposer une annonce</h2><form id="listingForm">
 <div class="gridform">
@@ -143,7 +182,12 @@ const visuals={
 const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Centre-Val de Loire","Corse","Grand Est","Hauts-de-France","Normandie","Nouvelle-Aquitaine","Occitanie","Pays de la Loire","Provence-Alpes-Côte d'Azur","Île-de-France","Guadeloupe","Martinique","Guyane","La Réunion","Mayotte"];
 const DEPARTMENTS={"Auvergne-Rhône-Alpes":["01 - Ain","03 - Allier","07 - Ardèche","15 - Cantal","26 - Drôme","38 - Isère","42 - Loire","43 - Haute-Loire","63 - Puy-de-Dôme","69 - Rhône","73 - Savoie","74 - Haute-Savoie"],"Bourgogne-Franche-Comté":["21 - Côte-d'Or","25 - Doubs","39 - Jura","58 - Nièvre","70 - Haute-Saône","71 - Saône-et-Loire","89 - Yonne","90 - Territoire de Belfort"],"Bretagne":["22 - Côtes-d'Armor","29 - Finistère","35 - Ille-et-Vilaine","56 - Morbihan"],"Centre-Val de Loire":["18 - Cher","28 - Eure-et-Loir","36 - Indre","37 - Indre-et-Loire","41 - Loir-et-Cher","45 - Loiret"],"Corse":["2A - Corse-du-Sud","2B - Haute-Corse"],"Grand Est":["08 - Ardennes","10 - Aube","51 - Marne","52 - Haute-Marne","54 - Meurthe-et-Moselle","55 - Meuse","57 - Moselle","67 - Bas-Rhin","68 - Haut-Rhin","88 - Vosges"],"Hauts-de-France":["02 - Aisne","59 - Nord","60 - Oise","62 - Pas-de-Calais","80 - Somme"],"Normandie":["14 - Calvados","27 - Eure","50 - Manche","61 - Orne","76 - Seine-Maritime"],"Nouvelle-Aquitaine":["16 - Charente","17 - Charente-Maritime","19 - Corrèze","23 - Creuse","24 - Dordogne","33 - Gironde","40 - Landes","47 - Lot-et-Garonne","64 - Pyrénées-Atlantiques","79 - Deux-Sèvres","86 - Vienne","87 - Haute-Vienne"],"Occitanie":["09 - Ariège","11 - Aude","12 - Aveyron","30 - Gard","31 - Haute-Garonne","32 - Gers","34 - Hérault","46 - Lot","48 - Lozère","65 - Hautes-Pyrénées","66 - Pyrénées-Orientales","81 - Tarn","82 - Tarn-et-Garonne"],"Pays de la Loire":["44 - Loire-Atlantique","49 - Maine-et-Loire","53 - Mayenne","72 - Sarthe","85 - Vendée"],"Provence-Alpes-Côte d'Azur":["04 - Alpes-de-Haute-Provence","05 - Hautes-Alpes","06 - Alpes-Maritimes","13 - Bouches-du-Rhône","83 - Var","84 - Vaucluse"],"Île-de-France":["75 - Paris","77 - Seine-et-Marne","78 - Yvelines","91 - Essonne","92 - Hauts-de-Seine","93 - Seine-Saint-Denis","94 - Val-de-Marne","95 - Val-d'Oise"]};
 function showMessage(t){$("message").textContent=t}
-function showAccount(){$("accountPanel").classList.toggle("hidden");$("publishPanel").classList.add("hidden");$("accountPanel").scrollIntoView({behavior:"smooth"})}
+function showAccount(){
+ if(typeof closeMemberMenu==="function")closeMemberMenu();
+ showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.add("hidden");
+ $("accountPanel").classList.remove("hidden");updateAccount();
+ $("accountPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function showPublish(){$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initSupabase(){if(!window.supabase){showMessage("La bibliothèque Supabase n'a pas pu être chargée.");return false}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return true}
@@ -162,8 +206,65 @@ $("radius").addEventListener("input",e=>$("radiusValue").textContent=e.target.va
 function resetFilters(){["minPrice","maxPrice","conditionFilter","sellerTypeFilter","negotiableFilter","photoFilter","yearFilter","mileageFilter","fuelFilter","storageFilter","brandFilter","modelFilter"].forEach(id=>$(id).value="");$("sortFilter").value="newest";loadListings()}
 async function loadListings(){if(!db)return;showMessage("Recherche des annonces...");$("listings").innerHTML="";let q=db.from("listings").select("id,seller_id,title,description,price,city,created_at,categories(name),listing_images(image_url,position),condition,seller_type,negotiable,brand_id,model_id,year,mileage,fuel,storage,postal_code,department,region,latitude,longitude").eq("status","active").limit(100);if(selectedCategory!==null)q=q.eq("category_id",selectedCategory);const s=$("searchInput").value.trim();if(s)q=q.ilike("title",`%${s}%`);const min=$("minPrice").value,max=$("maxPrice").value;if(min!=="")q=q.gte("price",Number(min));if(max!=="")q=q.lte("price",Number(max));if($("conditionFilter").value)q=q.eq("condition",$("conditionFilter").value);if($("sellerTypeFilter").value)q=q.eq("seller_type",$("sellerTypeFilter").value);if($("negotiableFilter").value==="free")q=q.eq("price",0);if($("negotiableFilter").value==="negotiable")q=q.eq("negotiable",true);if($("brandFilter").value)q=q.eq("brand_id",Number($("brandFilter").value));if($("modelFilter").value)q=q.eq("model_id",Number($("modelFilter").value));if($("yearFilter").value)q=q.eq("year",Number($("yearFilter").value));if($("mileageFilter").value)q=q.lte("mileage",Number($("mileageFilter").value));if($("fuelFilter").value)q=q.eq("fuel",$("fuelFilter").value);if($("storageFilter").value)q=q.eq("storage",$("storageFilter").value);const sort=$("sortFilter").value;q=q.order(sort==="price_asc"||sort==="price_desc"?"price":"created_at",{ascending:sort==="price_asc"||sort==="newest"});const {data,error}=await q;if(error){console.error(error);showMessage("Impossible de charger les annonces. Appliquez d'abord le script SQL fourni, puis actualisez le site. Détail : "+error.message);return}let rows=data||[];if($("photoFilter").value==="yes")rows=rows.filter(x=>(x.listing_images||[]).length>0);if(geoActive){if(geoRegion)rows=rows.filter(x=>x.region===geoRegion);if(geoDepartment)rows=rows.filter(x=>String(x.department||"").startsWith(geoDepartment));if(geoText){const term=geoText.toLowerCase();rows=rows.filter(x=>(x.city||"").toLowerCase().includes(term)||(x.postal_code||"").includes(term))}if(searchCoords){const rad=geoRadius;rows=rows.filter(x=>x.latitude!=null&&x.longitude!=null&&distanceKm(searchCoords.latitude,searchCoords.longitude,Number(x.latitude),Number(x.longitude))<=rad)}}if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Élargissez votre recherche.");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo()">Effacer les filtres</button></div>';return}showMessage(rows.length+" annonce(s) affichée(s).");$("listings").innerHTML=rows.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';return `<article class="card"><div onclick="openListingDetail('${i.id}')" role="button" tabindex="0" style="cursor:pointer">${photo}</div><div class="content"><div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3 onclick="openListingDetail('${i.id}')" style="cursor:pointer">${esc(i.title)}</h3><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><p class="muted">📍 ${esc(i.city)} ${esc(i.postal_code||"")}</p>${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}<p class="muted">${new Date(i.created_at).toLocaleDateString("fr-FR")}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button onclick="openListingDetail('${i.id}')">Voir l'annonce</button><button onclick="addFavorite('${i.id}')">♡ Favori</button></div></div></article>`}).join("")}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-async function updateAccount(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;$("accountButton").textContent=currentUser?"● Mon compte ✓":"● Mon compte";$("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté."};const mt=$("menuMemberTitle"),ms=$("menuMemberSub");if(mt)mt.textContent=currentUser?"Mon espace personnel":"Bienvenue sur LABONAFFAIRE";if(ms)ms.textContent=currentUser?currentUser.email:"Connectez-vous pour accéder à votre espace personnel."
+async function updateAccount(){
+ if(!db)return;
+ const {data}=await db.auth.getSession();
+ currentUser=data.session?.user||null;
+ $("accountButton").textContent=currentUser?"● Mon compte ✓":"● Mon compte";
+ $("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté.";
+ $("authGuest").classList.toggle("hidden",!!currentUser);
+ $("accountSettings").classList.toggle("hidden",!currentUser);
+ const mt=$("menuMemberTitle"),ms=$("menuMemberSub");
+ if(mt)mt.textContent=currentUser?"Mon espace personnel":"Bienvenue sur LABONAFFAIRE";
+ if(ms)ms.textContent=currentUser?currentUser.email:"Connectez-vous pour accéder à votre espace personnel.";
+ if(currentUser){
+  $("settingsDisplayName").value=currentUser.user_metadata?.display_name||"";
+  $("settingsFullName").value=currentUser.user_metadata?.full_name||"";
+  $("settingsPhone").value=currentUser.user_metadata?.phone||"";
+  $("settingsCity").value=currentUser.user_metadata?.city||"";
+  $("settingsEmail").value=currentUser.email||"";
+ }
+}
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://seb505.github.io/labonaffaire/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
+async function saveProfileSettings(){
+ if(!currentUser){alert("Connectez-vous d'abord.");return}
+ const display_name=$("settingsDisplayName").value.trim();
+ const full_name=$("settingsFullName").value.trim();
+ const phone=$("settingsPhone").value.trim();
+ const city=$("settingsCity").value.trim();
+ if(!display_name){alert("Saisissez au moins un pseudo.");return}
+ const {error}=await db.auth.updateUser({data:{display_name,full_name,phone,city}});
+ if(error){alert("Impossible d'enregistrer vos informations : "+error.message);return}
+ await updateAccount();
+ alert("Vos informations personnelles ont été enregistrées.");
+}
+async function changeAccountEmail(){
+ if(!currentUser){alert("Connectez-vous d'abord.");return}
+ const email=$("settingsEmail").value.trim();
+ if(!email||email===currentUser.email){alert("Saisissez une nouvelle adresse e-mail.");return}
+ const {error}=await db.auth.updateUser({email});
+ if(error){alert("Impossible de modifier l'adresse e-mail : "+error.message);return}
+ alert("Demande de changement envoyée. Consultez votre boîte e-mail pour confirmer la nouvelle adresse.");
+ await updateAccount();
+}
+async function changeAccountPassword(){
+ if(!currentUser){alert("Connectez-vous d'abord.");return}
+ const password=$("settingsPassword").value,confirm=$("settingsPasswordConfirm").value;
+ if(password.length<6){alert("Le mot de passe doit contenir au moins 6 caractères.");return}
+ if(password!==confirm){alert("Les deux mots de passe ne correspondent pas.");return}
+ const {error}=await db.auth.updateUser({password});
+ if(error){alert("Impossible de modifier le mot de passe : "+error.message);return}
+ $("settingsPassword").value="";$("settingsPasswordConfirm").value="";
+ alert("Mot de passe modifié avec succès.");
+}
+async function sendPasswordReset(){
+ if(!db){alert("Le service de compte n'est pas disponible.");return}
+ const email=$("email").value.trim();
+ if(!email){alert("Saisissez d'abord votre adresse e-mail dans le champ de connexion.");return}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://seb505.github.io/labonaffaire/"});
+ if(error){alert("Impossible d'envoyer le lien : "+error.message);return}
+ alert("Si cette adresse correspond à un compte, un e-mail de réinitialisation vient d'être envoyé. Vérifiez aussi vos courriers indésirables.");
+}
 async function signIn(){if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){alert(error.message);return}await updateAccount();alert("Connexion réussie !")}
 async function signOut(){if(!db)return;const {error}=await db.auth.signOut();if(error){alert(error.message);return}await updateAccount()}
 $("listingForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;if(!currentUser){alert("Connectez-vous avant de publier une annonce.");showAccount();return}const title=$("listingTitle").value.trim(),description=$("listingDescription").value.trim(),price=Number($("listingPrice").value),city=$("listingCity").value.trim(),categoryId=Number($("listingCategory").value),files=$("listingPhotos").files||[];if(!title||!city||!categoryId||!Number.isFinite(price)||price<0){alert("Vérifiez les informations de votre annonce.");return}const payload={seller_id:currentUser.id,category_id:categoryId,title,description,price,city,status:"active",latitude:$("listingLatitude").value?Number($("listingLatitude").value):null,longitude:$("listingLongitude").value?Number($("listingLongitude").value):null,postal_code:$("listingPostalCode").value.trim()||null,region:$("listingRegion").value||null,department:$("listingDepartment").value||null,condition:$("listingCondition").value||null,seller_type:$("listingSellerType").value,negotiable:$("listingNegotiable").checked,brand_id:$("listingBrand").value?Number($("listingBrand").value):null,model_id:$("listingModel").value?Number($("listingModel").value):null,year:$("listingYear").value?Number($("listingYear").value):null,mileage:$("listingMileage").value?Number($("listingMileage").value):null,fuel:$("listingFuel").value||null,storage:$("listingStorage").value||null};const {data:listing,error}=await db.from("listings").insert(payload).select("id").single();if(error){alert("Erreur lors de la publication : "+error.message+"\nVérifiez que le script SQL a bien été exécuté.");return}for(let i=0;i<files.length;i++){const file=files[i];if(!file.type.startsWith("image/"))continue;const extension=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=`${currentUser.id}/${listing.id}/${Date.now()}-${i}.${extension}`;const {error:uploadError}=await db.storage.from("listing-photos").upload(path,file);if(uploadError){console.error(uploadError);alert("Annonce publiée, mais une photo n'a pas pu être envoyée : "+uploadError.message);continue}const {data:urlData}=db.storage.from("listing-photos").getPublicUrl(path);const {error:imageError}=await db.from("listing_images").insert({listing_id:listing.id,image_url:urlData.publicUrl,position:i});if(imageError){console.error(imageError);alert("La photo a été envoyée, mais son enregistrement a échoué.")}}alert("Votre annonce a été publiée !");$("listingForm").reset();$("publishPanel").classList.add("hidden");await loadListings()});
