@@ -113,7 +113,89 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)retu
 });if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
 async function signIn(){if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){alert(error.message);return}await updateAccount();alert("Connexion réussie !")}
 async function signOut(){if(!db)return;const {error}=await db.auth.signOut();if(error){alert(error.message);return}await updateAccount()}
-$("listingForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;if(!currentUser){alert("Connectez-vous avant de publier une annonce.");showAccount();return}const title=$("listingTitle").value.trim(),description=$("listingDescription").value.trim(),price=Number($("listingPrice").value),city=$("listingCity").value.trim(),categoryId=Number($("listingCategory").value);if(!title||!city||!categoryId||!Number.isFinite(price)||price<0){alert("Vérifiez les informations de votre annonce.");return}const {error}=await db.from("listings").insert({seller_id:currentUser.id,category_id:categoryId,title,description,price,city,status:"active"});if(error){alert("Erreur lors de la publication : "+error.message);return}alert("Votre annonce a été publiée !");$("listingForm").reset();$("publishPanel").classList.add("hidden");await loadListings()});
+$("listingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!db) return;
+
+  if (!currentUser) {
+    alert("Connectez-vous avant de publier une annonce.");
+    showAccount();
+    return;
+  }
+
+  const title = $("listingTitle").value.trim();
+  const description = $("listingDescription").value.trim();
+  const price = Number($("listingPrice").value);
+  const city = $("listingCity").value.trim();
+  const categoryId = Number($("listingCategory").value);
+  const files = $("listingPhotos")?.files || [];
+
+  if (!title || !city || !categoryId || !Number.isFinite(price) || price < 0) {
+    alert("Vérifiez les informations de votre annonce.");
+    return;
+  }
+
+  const { data: listing, error } = await db
+    .from("listings")
+    .insert({
+      seller_id: currentUser.id,
+      category_id: categoryId,
+      title,
+      description,
+      price,
+      city,
+      status: "active"
+    })
+    .select("id")
+    .single();
+
+  if (error) {
+    alert("Erreur lors de la publication : " + error.message);
+    return;
+  }
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+
+    if (!file.type.startsWith("image/")) continue;
+
+    const extension = file.name.split(".").pop();
+    const path = `${currentUser.id}/${listing.id}/${Date.now()}-${i}.${extension}`;
+
+    const { error: uploadError } = await db.storage
+      .from("listing-photos")
+      .upload(path, file);
+
+    if (uploadError) {
+      console.error(uploadError);
+      alert("Annonce publiée, mais une photo n'a pas pu être envoyée : " + uploadError.message);
+      continue;
+    }
+
+    const { data: urlData } = db.storage
+      .from("listing-photos")
+      .getPublicUrl(path);
+
+    const { error: imageError } = await db
+      .from("listing_images")
+      .insert({
+        listing_id: listing.id,
+        image_url: urlData.publicUrl,
+        position: i
+      });
+
+    if (imageError) {
+      console.error(imageError);
+      alert("La photo a été envoyée, mais son enregistrement a échoué.");
+    }
+  }
+
+  alert("Votre annonce a été publiée !");
+  $("listingForm").reset();
+  $("publishPanel").classList.add("hidden");
+  await loadListings();
+});
 async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings()});
 async function start(){if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadListings()}start();
