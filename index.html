@@ -210,6 +210,33 @@ $("listingForm").addEventListener("submit", async e => {
 });
 async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings()});
+function getListingLocation() {
+  const status = document.getElementById("locationStatus");
+
+  if (!navigator.geolocation) {
+    status.textContent = "La géolocalisation n'est pas disponible.";
+    return;
+  }
+
+  status.textContent = "Recherche de votre position...";
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      document.getElementById("listingLatitude").value =
+        position.coords.latitude;
+
+      document.getElementById("listingLongitude").value =
+        position.coords.longitude;
+
+      status.textContent = "Position GPS enregistrée !";
+    },
+    (error) => {
+      status.textContent =
+        "Position inaccessible. Autorisez la localisation dans votre navigateur.";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
+}
 async function start(){if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadListings()}start();
 </script>
 </body></html>
