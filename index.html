@@ -60,7 +60,19 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null,this)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 <section class="panel hidden" id="accountPanel"><h2>Mon compte</h2><div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
 <form id="authForm"><input id="email" type="email" placeholder="Adresse e-mail" required><input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required><input id="displayName" placeholder="Votre pseudo (pour l'inscription)"><button class="dark" type="submit">Créer mon compte</button><button class="neon" type="button" onclick="signIn()">Me connecter</button><button type="button" onclick="signOut()">Me déconnecter</button></form></section>
-<section class="panel hidden" id="publishPanel"><h2>＋ Déposer une annonce</h2><form id="listingForm"><div class="gridform"><input class="full" id="listingTitle" maxlength="120" placeholder="Titre de l'annonce" required><textarea class="full" id="listingDescription" placeholder="Décrivez votre article..." rows="4"></textarea><input class="full" id="listingPhotos" type="file" accept="image/*" multiple><input id="listingPrice" type="number" min="0" step="0.01" placeholder="Prix en euros" required><input id="listingCity" placeholder="Ville" required><select class="full" id="listingCategory" required><option value="">Choisir une catégorie</option></select></div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce.</p></section>
+<section class="panel hidden" id="publishPanel"><h2>＋ Déposer une annonce</h2><form id="listingForm"><div class="gridform"><input class="full" id="listingTitle" maxlength="120" placeholder="Titre de l'annonce" required><textarea class="full" id="listingDescription" placeholder="Décrivez votre article..." rows="4"></textarea><input class="full" id="listingPhotos" type="file" accept="image/*" multiple><input id="listingPrice" type="number" min="0" step="0.01" placeholder="Prix en euros" required><input id="listingCity" placeholder="Ville" required>
+
+<div class="full">
+  <button type="button" class="dark" onclick="getListingLocation()">
+    📍 Utiliser ma position GPS
+  </button>
+  <p id="locationStatus" class="muted">
+    Vous pouvez aussi saisir votre ville manuellement.
+  </p>
+</div>
+
+<input type="hidden" id="listingLatitude">
+<input type="hidden" id="listingLongitude"><select class="full" id="listingCategory" required><option value="">Choisir une catégorie</option></select></div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce.</p></section>
 <section class="panel"><h2>🔥 Les dernières annonces</h2><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 </main><footer>⚡ LABONAFFAIRE · Les bonnes affaires, autrement.</footer>
 <script>
