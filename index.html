@@ -132,7 +132,74 @@ function skipGeo(){clearGeo();$("geoPanel").classList.add("hidden")}
 function useSearchLocation(){if(!navigator.geolocation){$("geoStatus").textContent="Géolocalisation indisponible sur cet appareil.";return}$("geoStatus").textContent="Recherche de votre position...";navigator.geolocation.getCurrentPosition(p=>{searchCoords={latitude:p.coords.latitude,longitude:p.coords.longitude};geoActive=true;$("geoStatus").textContent="Position GPS obtenue. Cliquez sur Appliquer la zone.";},()=>{$("geoStatus").textContent="Position inaccessible. Autorisez la localisation dans les paramètres du navigateur."},{enableHighAccuracy:true,timeout:15000})}
 $("radius").addEventListener("input",e=>$("radiusValue").textContent=e.target.value);
 function resetFilters(){["minPrice","maxPrice","conditionFilter","sellerTypeFilter","negotiableFilter","photoFilter","yearFilter","mileageFilter","fuelFilter","storageFilter","brandFilter","modelFilter"].forEach(id=>$(id).value="");$("sortFilter").value="newest";loadListings()}
-async function loadListings(){if(!db)return;showMessage("Recherche des annonces...");$("listings").innerHTML="";let q=db.from("listings").select("id,title,description,price,city,created_at,categories(name),listing_images(image_url,position),condition,seller_type,negotiable,brand_id,model_id,year,mileage,fuel,storage,postal_code,department,region,latitude,longitude").eq("status","active").limit(100);if(selectedCategory!==null)q=q.eq("category_id",selectedCategory);const s=$("searchInput").value.trim();if(s)q=q.ilike("title",`%${s}%`);const min=$("minPrice").value,max=$("maxPrice").value;if(min!=="")q=q.gte("price",Number(min));if(max!=="")q=q.lte("price",Number(max));if($("conditionFilter").value)q=q.eq("condition",$("conditionFilter").value);if($("sellerTypeFilter").value)q=q.eq("seller_type",$("sellerTypeFilter").value);if($("negotiableFilter").value==="free")q=q.eq("price",0);if($("negotiableFilter").value==="negotiable")q=q.eq("negotiable",true);if($("brandFilter").value)q=q.eq("brand_id",Number($("brandFilter").value));if($("modelFilter").value)q=q.eq("model_id",Number($("modelFilter").value));if($("yearFilter").value)q=q.eq("year",Number($("yearFilter").value));if($("mileageFilter").value)q=q.lte("mileage",Number($("mileageFilter").value));if($("fuelFilter").value)q=q.eq("fuel",$("fuelFilter").value);if($("storageFilter").value)q=q.eq("storage",$("storageFilter").value);const sort=$("sortFilter").value;q=q.order(sort==="price_asc"||sort==="price_desc"?"price":"created_at",{ascending:sort==="price_asc"||sort==="newest"});const {data,error}=await q;if(error){console.error(error);showMessage("Impossible de charger les annonces. Appliquez d'abord le script SQL fourni, puis actualisez le site. Détail : "+error.message);return}let rows=data||[];if($("photoFilter").value==="yes")rows=rows.filter(x=>(x.listing_images||[]).length>0);if(geoActive){if(geoRegion)rows=rows.filter(x=>x.region===geoRegion);if(geoDepartment)rows=rows.filter(x=>String(x.department||"").startsWith(geoDepartment));if(geoText){const term=geoText.toLowerCase();rows=rows.filter(x=>(x.city||"").toLowerCase().includes(term)||(x.postal_code||"").includes(term))}if(searchCoords){const rad=geoRadius;rows=rows.filter(x=>x.latitude!=null&&x.longitude!=null&&distanceKm(searchCoords.latitude,searchCoords.longitude,Number(x.latitude),Number(x.longitude))<=rad)}}if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Élargissez votre recherche.");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo()">Effacer les filtres</button></div>';return}showMessage(rows.length+" annonce(s) affichée(s).");$("listings").innerHTML=rows.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';return `<article class="card">${photo}<div class="content"><div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3>${esc(i.title)}</h3><p>${esc(i.description||"")}</p><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><p class="muted">📍 ${esc(i.city)} ${esc(i.postal_code||"")}</p>${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}<p class="muted">${new Date(i.created_at).toLocaleDateString("fr-FR")}</p><button onclick="addFavorite('${i.id}')">♡ Favori</button></div></article>`}).join("")}
+function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function listingMatchesSearch(item,term){
+  if(!term)return true;
+  const category=normalizeSearch(item.categories?.name||"");
+  const brand=normalizeSearch(item.brands?.name||"");
+  const model=normalizeSearch(item.models?.name||"");
+  const haystack=normalizeSearch([item.title,item.description,item.city,item.postal_code,item.year,item.fuel,item.storage,category,brand,model].join(" "));
+  const tokens=normalizeSearch(term).split(/\s+/).filter(Boolean);
+  return tokens.every(token=>{
+    if(haystack.includes(token))return true;
+    if(["moto","motos","motocross","scooter","quad","quads"].includes(token))return /(moto|scooter|quad|cycle)/.test(category+" "+haystack);
+    if(["ps5","playstation","playstation5"].includes(token))return /(ps5|playstation 5|playstation5)/.test(haystack);
+    if(["ps4","playstation4"].includes(token))return /(ps4|playstation 4|playstation4)/.test(haystack);
+    return false;
+  });
+}
+async function loadListings(){
+  if(!db)return;
+  showMessage("Recherche des annonces...");
+  $("listings").innerHTML="";
+  let q=db.from("listings").select("id,title,description,price,city,created_at,categories(name),brands(name),models(name),listing_images(image_url,position),condition,seller_type,negotiable,brand_id,model_id,year,mileage,fuel,storage,postal_code,department,region,latitude,longitude").eq("status","active").limit(1000);
+  if(selectedCategory!==null)q=q.eq("category_id",selectedCategory);
+  const min=$("minPrice").value,max=$("maxPrice").value;
+  if(min!=="")q=q.gte("price",Number(min));
+  if(max!=="")q=q.lte("price",Number(max));
+  if($("conditionFilter").value)q=q.eq("condition",$("conditionFilter").value);
+  if($("sellerTypeFilter").value)q=q.eq("seller_type",$("sellerTypeFilter").value);
+  if($("negotiableFilter").value==="free")q=q.eq("price",0);
+  if($("negotiableFilter").value==="negotiable")q=q.eq("negotiable",true);
+  if($("brandFilter").value)q=q.eq("brand_id",Number($("brandFilter").value));
+  if($("modelFilter").value)q=q.eq("model_id",Number($("modelFilter").value));
+  if($("yearFilter").value)q=q.eq("year",Number($("yearFilter").value));
+  if($("mileageFilter").value)q=q.lte("mileage",Number($("mileageFilter").value));
+  if($("fuelFilter").value)q=q.eq("fuel",$("fuelFilter").value);
+  if($("storageFilter").value)q=q.eq("storage",$("storageFilter").value);
+  const sort=$("sortFilter").value;
+  q=q.order(sort==="price_asc"||sort==="price_desc"?"price":"created_at",{ascending:sort==="price_asc"||sort==="newest"});
+  const {data,error}=await q;
+  if(error){
+    console.error("Erreur de chargement des annonces",error);
+    showMessage("Erreur de chargement : "+error.message);
+    $("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><p>Les annonces ne peuvent pas être chargées. Vérifiez la connexion et les autorisations Supabase.</p></div>';
+    return;
+  }
+  let rows=data||[];
+  const term=$("searchInput").value.trim();
+  if(term)rows=rows.filter(item=>listingMatchesSearch(item,term));
+  if($("photoFilter").value==="yes")rows=rows.filter(x=>(x.listing_images||[]).length>0);
+  if(geoActive){
+    if(geoRegion)rows=rows.filter(x=>x.region===geoRegion);
+    if(geoDepartment)rows=rows.filter(x=>String(x.department||"").startsWith(geoDepartment));
+    if(geoText){const place=normalizeSearch(geoText);rows=rows.filter(x=>normalizeSearch(x.city).includes(place)||(x.postal_code||"").includes(geoText));}
+    if(searchCoords)rows=rows.filter(x=>x.latitude!=null&&x.longitude!=null&&distanceKm(searchCoords.latitude,searchCoords.longitude,Number(x.latitude),Number(x.longitude))<=geoRadius);
+  }
+  if(!rows.length){
+    showMessage("Aucune annonce trouvée avec ces critères. Essayez un autre mot ou élargissez la zone.");
+    $("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo();$(\'searchInput\').value=\'\'">Effacer les filtres et la recherche</button></div>';
+    $("listings").scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  showMessage(rows.length+" annonce(s) affichée(s)."+(rows.length===1000?" Affichage limité aux 1 000 annonces les plus récentes.":""));
+  $("listings").innerHTML=rows.map(i=>{
+    const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;
+    const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';
+    return `<article class="card">${photo}<div class="content"><div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3>${esc(i.title)}</h3><p>${esc(i.description||"")}</p><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><p class="muted">📍 ${esc(i.city)} ${esc(i.postal_code||"")}</p>${i.brands?.name?`<span class="pill">${esc(i.brands.name)}</span>`:""}${i.models?.name?`<span class="pill">${esc(i.models.name)}</span>`:""}${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}<p class="muted">${new Date(i.created_at).toLocaleDateString("fr-FR")}</p><button onclick="addFavorite('${i.id}')">♡ Favori</button></div></article>`;
+  }).join("");
+  $("listings").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 async function updateAccount(){if(!db)return;const {data}=await db.auth.getSession();currentUser=data.session?.user||null;$("accountButton").textContent=currentUser?"● Mon compte ✓":"● Mon compte";$("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté."}
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://seb505.github.io/labonaffaire/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
