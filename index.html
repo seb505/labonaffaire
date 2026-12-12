@@ -148,16 +148,48 @@ img,video,iframe{max-width:100%}
 
 
 /* Fenetre de résultats de recherche */
-.search-results-overlay{position:fixed;inset:0;z-index:3000;background:rgba(3,18,4,.78);display:none;align-items:flex-start;justify-content:center;padding: max(18px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom));overflow-y:auto}
+.search-results-overlay{position:fixed;inset:0;z-index:99999;background:#f4ffed;display:none;align-items:stretch;justify-content:stretch;padding:0;overflow:hidden}
 .search-results-overlay.open{display:flex}
-.search-results-dialog{width:min(760px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#f8fff4;border:2px solid #a6ff00;border-radius:22px;box-shadow:0 0 30px #a6ff0080;padding:16px;color:#173b10}
-.search-results-head{position:sticky;top:-16px;z-index:2;background:#f8fff4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 13px;border-bottom:1px solid #dcebd4;margin-bottom:14px}
-.search-results-head h2{font-size:20px;margin:0}
-.search-results-close{border:0;border-radius:50%;width:42px;height:42px;background:#102d0d;color:#b7ff36;font-size:26px;font-weight:900}
-.search-results-summary{background:#e8fbdc;border-radius:12px;padding:11px 13px;margin-bottom:13px;font-weight:800}
-.search-results-dialog .listings{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.search-results-dialog .photo{height:150px}
-@media(max-width:600px){.search-results-overlay{padding:10px 8px}.search-results-dialog{padding:12px;border-radius:18px;max-height:calc(100dvh - 20px)}.search-results-dialog .listings{grid-template-columns:minmax(0,1fr)}.search-results-dialog .photo{height:190px}.search-results-head h2{font-size:18px}}
+.search-results-dialog{width:100%;height:100%;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:#f4ffed;border:0;border-radius:0;box-shadow:none;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));color:#173b10}
+.search-results-head{position:sticky;top:calc(-14px - env(safe-area-inset-top));z-index:2;background:#f4ffed;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:1px solid #dcebd4;margin-bottom:14px}
+.search-results-head h2{font-size:22px;margin:0}
+.search-results-close{border:0;border-radius:999px;min-width:48px;height:44px;padding:0 15px;background:#102d0d;color:#b7ff36;font-size:16px;font-weight:900}
+.search-results-summary{background:#e8fbdc;border-radius:12px;padding:12px 14px;margin-bottom:15px;font-weight:800}
+.search-results-dialog .listings{width:100%;max-width:1180px;margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.search-results-dialog .photo{height:220px}
+.search-results-dialog .card{min-width:0}
+@media(max-width:900px){.search-results-dialog .listings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.search-results-dialog .photo{height:190px}}
+@media(max-width:600px){.search-results-dialog{padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}.search-results-head h2{font-size:19px}.search-results-dialog .listings{grid-template-columns:minmax(0,1fr);gap:14px}.search-results-dialog .photo{height:230px}.search-results-dialog .card{width:100%;max-width:none}}
+
+
+/* LABONAFFAIRE - navigation en pages independantes */
+body.app-page-mode{min-height:100vh;overflow-x:hidden}
+body.app-page-mode main{width:100%;max-width:none;margin:0;padding:0}
+body.app-page-mode main>.panel,
+body.app-page-mode main>section.panel{width:100%;max-width:none;margin:0 auto;border-radius:0;min-height:calc(100dvh - 150px);padding:clamp(16px,3vw,30px);box-shadow:none}
+body.app-page-mode main>.hero,
+body.app-page-mode main>.search,
+body.app-page-mode main>.quick-search-tools,
+body.app-page-mode main>.heading,
+body.app-page-mode main>#categories{display:none!important}
+body.app-page-mode #listingsPanel{display:block;width:100%;max-width:none;border-radius:0;margin:0;min-height:calc(100dvh - 150px)}
+body.app-page-mode #detailPanel,
+body.app-page-mode #memberArea,
+body.app-page-mode #publishPanel,
+body.app-page-mode #accountPanel,
+body.app-page-mode #filterPanel,
+body.app-page-mode #geoPanel{width:100%;max-width:none;margin:0;border-radius:0;min-height:calc(100dvh - 150px)}
+body.app-page-mode .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:5000}
+body.app-page-mode main{padding-bottom:80px}
+body.app-page-mode .panel.hidden{display:none!important}
+body.app-page-mode .search-results-overlay{z-index:99999}
+@media(max-width:600px){
+ body.app-page-mode main>.panel,body.app-page-mode main>section.panel{padding:16px 13px 90px}
+ body.app-page-mode #listingsPanel{padding:16px 12px 90px}
+ body.app-page-mode #detailPanel,body.app-page-mode #memberArea,body.app-page-mode #publishPanel,body.app-page-mode #accountPanel,body.app-page-mode #filterPanel,body.app-page-mode #geoPanel{padding:16px 13px 90px}
+ body.app-page-mode .listings{grid-template-columns:minmax(0,1fr)!important}
+ body.app-page-mode .listings .card{width:100%;max-width:none}
+}
 
 </style>
 </head>
@@ -264,7 +296,7 @@ img,video,iframe{max-width:100%}
 <section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🔥 Les dernières annonces</h2></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 </main>
-<div class="search-results-overlay" id="searchResultsOverlay" onclick="if(event.target===this)closeSearchResults()" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Fermer">×</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
+<div class="search-results-overlay" id="searchResultsOverlay" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Retour à l’accueil">← Retour</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
 
 <nav class="mobile-bottom-nav" aria-label="Navigation principale mobile">
 <button id="navSearch" class="active" type="button" onclick="mobileNavigate('search')"><span class="nav-icon">⌕</span><span>Rechercher</span></button>
@@ -315,6 +347,7 @@ const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Ce
 const DEPARTMENTS={"Auvergne-Rhône-Alpes":["01 - Ain","03 - Allier","07 - Ardèche","15 - Cantal","26 - Drôme","38 - Isère","42 - Loire","43 - Haute-Loire","63 - Puy-de-Dôme","69 - Rhône","73 - Savoie","74 - Haute-Savoie"],"Bourgogne-Franche-Comté":["21 - Côte-d'Or","25 - Doubs","39 - Jura","58 - Nièvre","70 - Haute-Saône","71 - Saône-et-Loire","89 - Yonne","90 - Territoire de Belfort"],"Bretagne":["22 - Côtes-d'Armor","29 - Finistère","35 - Ille-et-Vilaine","56 - Morbihan"],"Centre-Val de Loire":["18 - Cher","28 - Eure-et-Loir","36 - Indre","37 - Indre-et-Loire","41 - Loir-et-Cher","45 - Loiret"],"Corse":["2A - Corse-du-Sud","2B - Haute-Corse"],"Grand Est":["08 - Ardennes","10 - Aube","51 - Marne","52 - Haute-Marne","54 - Meurthe-et-Moselle","55 - Meuse","57 - Moselle","67 - Bas-Rhin","68 - Haut-Rhin","88 - Vosges"],"Hauts-de-France":["02 - Aisne","59 - Nord","60 - Oise","62 - Pas-de-Calais","80 - Somme"],"Normandie":["14 - Calvados","27 - Eure","50 - Manche","61 - Orne","76 - Seine-Maritime"],"Nouvelle-Aquitaine":["16 - Charente","17 - Charente-Maritime","19 - Corrèze","23 - Creuse","24 - Dordogne","33 - Gironde","40 - Landes","47 - Lot-et-Garonne","64 - Pyrénées-Atlantiques","79 - Deux-Sèvres","86 - Vienne","87 - Haute-Vienne"],"Occitanie":["09 - Ariège","11 - Aude","12 - Aveyron","30 - Gard","31 - Haute-Garonne","32 - Gers","34 - Hérault","46 - Lot","48 - Lozère","65 - Hautes-Pyrénées","66 - Pyrénées-Orientales","81 - Tarn","82 - Tarn-et-Garonne"],"Pays de la Loire":["44 - Loire-Atlantique","49 - Maine-et-Loire","53 - Mayenne","72 - Sarthe","85 - Vendée"],"Provence-Alpes-Côte d'Azur":["04 - Alpes-de-Haute-Provence","05 - Hautes-Alpes","06 - Alpes-Maritimes","13 - Bouches-du-Rhône","83 - Var","84 - Vaucluse"],"Île-de-France":["75 - Paris","77 - Seine-et-Marne","78 - Yvelines","91 - Essonne","92 - Hauts-de-Seine","93 - Seine-Saint-Denis","94 - Val-de-Marne","95 - Val-d'Oise"]};
 function showMessage(t){$("message").textContent=t}
 function showAccount(){
+ document.body.classList.add("app-page-mode");
  setMobileNav("account");
  if(typeof closeMemberMenu==="function")closeMemberMenu();
  showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.add("hidden");
@@ -325,12 +358,47 @@ function showPublish(){setMobileNav("publish");$("publishPanel").classList.toggl
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
 function mobileNavigate(where){
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
- if(where==="search"){selectedCategory=null;showHomeSections(true);setMobileNav("search");window.scrollTo({top:0,behavior:"smooth"});loadListings();return}
- if(where==="favorites"){setMobileNav("favorites");openMemberSection("favorites");return}
- if(where==="publish"){setMobileNav("publish");if(!currentUser){showAccount();return}showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.add("hidden");$("publishPanel").classList.remove("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"});return}
- if(where==="messages"){setMobileNav("messages");openMemberSection("messages");return}
- if(where==="account"){setMobileNav("account");showAccount();return}
+ document.body.classList.add("app-page-mode");
+ closeSearchResults();
+ const ids=["accountPanel","publishPanel","detailPanel","memberArea","filterPanel","geoPanel"];
+ ids.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
+ const homeParts=[document.querySelector(".hero"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")];
+ homeParts.forEach(el=>{if(el)el.classList.add("hidden")});
+ if(where==="search"){
+   homeParts.forEach(el=>{if(el)el.classList.remove("hidden")});
+   selectedCategory=null;
+   $("listingsPanel").classList.remove("hidden");
+   setMobileNav("search");
+   $("listingsHeading").textContent="🔥 Toutes les annonces";
+   window.scrollTo({top:0,behavior:"instant"});
+   loadListings();
+   return;
+ }
+ $("listingsPanel").classList.add("hidden");
+ if(where==="favorites"){
+   setMobileNav("favorites");
+   openMemberSection("favorites");
+   return;
+ }
+ if(where==="publish"){
+   setMobileNav("publish");
+   if(!currentUser){showAccount();return}
+   $("publishPanel").classList.remove("hidden");
+   $("publishPanel").scrollIntoView({behavior:"instant",block:"start"});
+   return;
+ }
+ if(where==="messages"){
+   setMobileNav("messages");
+   openMemberSection("messages");
+   return;
+ }
+ if(where==="account"){
+   setMobileNav("account");
+   showAccount();
+   return;
+ }
 }
+
 function openFiltersPage(){filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("filterPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeFiltersPage(){filtersPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function openGeoPage(){geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -376,9 +444,8 @@ rows.sort((a,b)=>{
  return new Date(b.created_at)-new Date(a.created_at);
 });
 if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Élargissez votre recherche.");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo()">Effacer les filtres</button></div>';if(openResults)openSearchResults(0);return}showMessage(rows.length+" annonce(s) affichée(s).");$("listings").innerHTML=rows.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';const featured=Boolean(i.is_featured&&i.featured_until&&new Date(i.featured_until).getTime()>Date.now());return `<article class="card listing-feed-card ${featured?'featured-active':''}"><div class="listing-photo-link" onclick="openListingDetail('${i.id}')" role="button" tabindex="0" aria-label="Voir ${esc(i.title)}">${photo}</div><button class="favorite-float" type="button" aria-label="Ajouter aux favoris" onclick="event.stopPropagation();addFavorite('${i.id}')">♡</button><div class="content">${featured?'<span class="featured-badge">⭐ À LA UNE</span>':''}<div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3 onclick="openListingDetail('${i.id}')" style="cursor:pointer">${esc(i.title)}</h3><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><div class="feed-pills">${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}</div>${(i.year||i.mileage!=null||i.fuel)?`<p class="feed-details">${[i.year?esc(i.year):"",i.mileage!=null?Number(i.mileage).toLocaleString("fr-FR")+" km":"",i.fuel?esc(i.fuel):""].filter(Boolean).join(" · ")}</p>`:""}<p class="feed-location">${esc(i.city||"")}${i.postal_code?" "+esc(i.postal_code):""}</p><button class="feed-view" onclick="openListingDetail('${i.id}')">Voir l'annonce</button></div></article>`}).join("");if(openResults)openSearchResults(rows.length)}
-function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Résultats des annonces";summary.textContent=count?count+" annonce(s) trouvée(s). Voici les résultats :":"Aucune annonce trouvée pour cette recherche. Essayez un autre mot-clé.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
-function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSearchResults()})
+function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
+function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 async function updateAccount(){
  if(!db)return;
