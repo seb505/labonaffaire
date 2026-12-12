@@ -556,6 +556,7 @@ let currentLightboxIndex=0;
 function showHomeSections(show){if(show)$("memberArea").classList.add("hidden");$("geoPanel").classList.toggle("hidden",!show||!geoPageActive);$("filterPanel").classList.toggle("hidden",!show||(!filtersPageActive&&!categoryPageActive));['accountPanel','publishPanel'].forEach(id=>$(id).classList.add('hidden'));const search=document.querySelector('.search');const quick=document.querySelector('.quick-search-tools');const hero=document.querySelector('.hero');const heading=document.querySelector('.heading');const cats=$('categories');const listingsPanel=$('listings').closest('.panel');[search,quick,hero,heading,cats].forEach(el=>{if(el)el.classList.toggle('hidden',!show||filtersPageActive||geoPageActive||categoryPageActive)});if(listingsPanel)listingsPanel.classList.toggle('hidden',!show||filtersPageActive||geoPageActive);}
 async function openListingDetail(id,updateUrl=true){
   closeSearchResults();
+  $("sellerProfilePanel")?.classList.add("hidden");
   if(!db)return;
   showMessage('Ouverture de l’annonce...');
   const {data:item,error}=await db.from('listings').select('id,seller_id,title,description,price,city,created_at,categories(name),listing_images(image_url,position),condition,seller_type,negotiable,year,mileage,fuel,storage,postal_code,department,region,is_featured,featured_until').eq('id',id).maybeSingle();
@@ -759,7 +760,7 @@ async function handleFeaturedPaymentReturn(){
  }
  url.searchParams.delete("payment");history.replaceState({},"",url);
 }
-function goHome(){closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;filtersPageActive=false;geoPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🔥 Les dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadBrands();loadListings()}
+function goHome(){$("sellerProfilePanel")?.classList.add("hidden");closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;filtersPageActive=false;geoPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🔥 Les dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadBrands();loadListings()}
 
 async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings(true)});
