@@ -25,7 +25,7 @@ main{width:min(1280px,96%);margin:auto;padding-bottom:35px}
 .panel{background:linear-gradient(145deg,#fff,#f0ffe9);border:1px solid #d6ffb5;border-radius:24px;padding:22px;margin:20px 8px;box-shadow:0 12px 32px #00330055}.panel h2{margin:0 0 16px;color:#102b0b;font-size:clamp(22px,3vw,30px)}
 .hidden{display:none!important}.notice{padding:15px;border-radius:14px;background:#eaffdf;color:#214a18;margin:12px 0;font-weight:700}
 form{display:grid;gap:12px}input,textarea,select{width:100%;border:1px solid #c9dfbd;border-radius:12px;padding:13px;background:white;color:#142511}.gridform{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
-.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 8px 26px}.category{position:relative;min-height:120px;border:3px solid var(--n);border-radius:22px;overflow:hidden;padding:0;background:#09210b;color:white;box-shadow:0 0 12px #8cff0077;isolation:isolate;transition:.2s}.category:before{content:"";position:absolute;inset:0;background-image:var(--img);background-position:center;background-size:cover;z-index:-2}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 90%);z-index:-1}.category:hover,.category.active{transform:translateY(-3px);box-shadow:0 0 12px #a6ff00aa,0 0 28px #68ed0066}.cat-label{position:absolute;bottom:0;left:0;right:0;padding:12px;background:#031507a8;display:flex;gap:10px;align-items:center;font-weight:900}.cat-icon{font-size:24px;color:var(--n)}
+.category-page-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:12px}.category-page-head h2{margin:0}.category-page-head button{border:1px solid #8cff00;border-radius:14px;padding:10px 14px;color:#d9ffad;background:#09210b;font-weight:800}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 8px 26px}.category{position:relative;min-height:120px;border:3px solid var(--n);border-radius:22px;overflow:hidden;padding:0;background:#09210b;color:white;box-shadow:0 0 12px #8cff0077;isolation:isolate;transition:.2s}.category:before{content:"";position:absolute;inset:0;background-image:var(--img);background-position:center;background-size:cover;z-index:-2}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 90%);z-index:-1}.category:hover,.category.active{transform:translateY(-3px);box-shadow:0 0 12px #a6ff00aa,0 0 28px #68ed0066}.cat-label{position:absolute;bottom:0;left:0;right:0;padding:12px;background:#031507a8;display:flex;gap:10px;align-items:center;font-weight:900}.cat-icon{font-size:24px;color:var(--n)}
 .geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.geo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.filter-grid label,.field-label{font-size:13px;font-weight:800;color:#31502a;display:grid;gap:5px}.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{overflow:hidden;background:white;border:1px solid #d9e8d2;border-radius:18px;box-shadow:0 6px 18px #183a1020}.photo{height:165px;background:linear-gradient(135deg,#eaffdf,#c9ff8c);display:grid;place-items:center;color:#3b861d;font-size:52px}.photo img{width:100%;height:100%;object-fit:cover}.content{padding:14px}.content h3{margin:7px 0;color:#173b10}.price{font-size:22px;font-weight:1000;color:#168d00;margin:9px 0}.muted{font-size:13px;color:#667264}.card button{border:0;border-radius:10px;padding:10px 12px;background:#e8ffd9;color:#174b0b;font-weight:800}.empty{text-align:center;padding:22px;color:#31552a}.empty-icon{font-size:48px;color:#7a9c70}
 footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 .pill{display:inline-block;background:#eaffd9;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;color:#245719;margin:3px 3px 0 0}
@@ -110,7 +110,7 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 
 <div class="search"><input id="searchInput" placeholder="Que recherchez-vous ? (ex : scooter, téléphone, maison...)"><button class="neon" onclick="loadListings()">RECHERCHER</button><button class="plain" onclick="saveCurrentSearch()">☆ Enregistrer</button></div>
 <div class="heading"><h2>♢ Explorer les catégories</h2><div class="line"></div></div>
-<div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null,this)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
+<div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
 <section class="panel" id="filterPanel">
 <h2>⚙️ Affiner les résultats</h2>
@@ -188,7 +188,7 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 <select class="full" id="listingDepartment"><option value="">Département (facultatif)</option></select>
 </div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce. Les coordonnées GPS ne sont enregistrées que si vous autorisez leur partage.</p></section>
 
-<section class="panel"><h2>🔥 Les dernières annonces</h2><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🔥 Les dernières annonces</h2></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 </main>
 
@@ -216,7 +216,7 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 <script>
 const SUPABASE_URL="https://rwxduaestfqqbybbhxbf.supabase.co";
 const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
-let db=null,currentUser=null,categories=[],selectedCategory=null,brands=[],models=[],searchCoords=null,geoActive=false,geoRadius=30,geoRegion="",geoDepartment="",geoText="";
+let db=null,currentUser=null,categories=[],selectedCategory=null,categoryPageActive=false,brands=[],models=[],searchCoords=null,geoActive=false,geoRadius=30,geoRegion="",geoDepartment="",geoText="";
 let activeConversationId=null,messagePollTimer=null;
 const $=id=>document.getElementById(id);
 const visuals={
@@ -235,8 +235,23 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function initSupabase(){if(!window.supabase){showMessage("La bibliothèque Supabase n'a pas pu être chargée.");return false}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return true}
 function fillRegionControls(){const opts='<option value="">Toutes les régions</option>'+REGIONS.map(r=>`<option>${esc(r)}</option>`).join("");$("regionSelect").innerHTML=opts;$("listingRegion").innerHTML='<option value="">Région (facultatif)</option>'+REGIONS.map(r=>`<option>${esc(r)}</option>`).join("");$("regionSelect").addEventListener("change",()=>fillDepartments($("regionSelect").value));$("listingRegion").addEventListener("change",()=>fillDepartments($("listingRegion").value,true))}
 function fillDepartments(region,publish=false){const el=$(publish?"listingDepartment":"departmentSelect");const list=DEPARTMENTS[region]||[];el.innerHTML=(publish?'<option value="">Département (facultatif)</option>':'<option value="">Tous les départements</option>')+list.map(d=>`<option value="${esc(d.slice(0,2))}">${esc(d)}</option>`).join("")}
-async function loadCategories(){const {data,error}=await db.from("categories").select("id,name,slug").order("name");if(error){console.error(error);return}categories=data||[];const all='<button class="category active" onclick="chooseCategory(null,this)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button>';$("categories").innerHTML=all+categories.map(c=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?`url('${v[1]}')`:"linear-gradient(135deg,#235c16,#071d0a)";return `<button class="category" onclick="chooseCategory(${Number(c.id)},this)" style="--img:${img}"><span class="cat-label"><span class="cat-icon">${v[0]}</span>${esc(c.name)}</span></button>`}).join("");$("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>`<option value="${Number(c.id)}">${esc(c.name)}</option>`).join("");}
-function chooseCategory(id,b){selectedCategory=id;document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));b.classList.add("active");loadBrands();loadListings()}
+async function loadCategories(){const {data,error}=await db.from("categories").select("id,name,slug").order("name");if(error){console.error(error);return}categories=data||[];const all='<button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button>';$("categories").innerHTML=all+categories.map(c=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?`url('${v[1]}')`:"linear-gradient(135deg,#235c16,#071d0a)";return `<button class="category" onclick="chooseCategory(${Number(c.id)})" style="--img:${img}"><span class="cat-label"><span class="cat-icon">${v[0]}</span>${esc(c.name)}</span></button>`}).join("");$("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>`<option value="${Number(c.id)}">${esc(c.name)}</option>`).join("");}
+function chooseCategory(id){
+  selectedCategory=id;categoryPageActive=true;
+  const category=id===null?null:categories.find(c=>Number(c.id)===Number(id));
+  $("listingsHeading").textContent=id===null?"Toutes les annonces":"Annonces : "+(category?.name||"Catégorie");
+  $("categoryBackButton").classList.remove("hidden");
+  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
+  $("filterPanel").classList.remove("hidden");$("listingsPanel").classList.remove("hidden");
+  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+  loadBrands();loadListings();window.scrollTo({top:0,behavior:"smooth"});
+}
+function returnToCategories(){
+  categoryPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🔥 Les dernières annonces";$("categoryBackButton").classList.add("hidden");
+  showHomeSections(true);document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+  const allButton=document.querySelector("#categories .category");if(allButton)allButton.classList.add("active");
+  loadBrands();loadListings();window.scrollTo({top:0,behavior:"smooth"});
+}
 async function loadBrands(){if(!db)return;const {data,error}=await db.from("brands").select("id,name,category_id").eq("active",true).order("name");if(error){console.warn("Catalogue de marques indisponible. Appliquez la migration SQL.",error.message);return}brands=data||[];const filtered=selectedCategory===null?brands:brands.filter(x=>x.category_id===null||Number(x.category_id)===Number(selectedCategory));const opts='<option value="">Toutes les marques</option>'+filtered.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("");$("brandFilter").innerHTML=opts;$("listingBrand").innerHTML='<option value="">Choisir une marque (facultatif)</option>'+filtered.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("");}
 async function loadModels(brandId,forPublish=false){const el=$(forPublish?"listingModel":"modelFilter");el.innerHTML=forPublish?'<option value="">Choisir un modèle (facultatif)</option>':'<option value="">Tous les modèles</option>';if(!brandId)return;const {data,error}=await db.from("models").select("id,name").eq("brand_id",brandId).eq("active",true).order("name");if(error){console.warn(error);return}models=data||[];el.innerHTML=(forPublish?'<option value="">Choisir un modèle (facultatif)</option>':'<option value="">Tous les modèles</option>')+models.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")}
 $("brandFilter").addEventListener("change",e=>loadModels(e.target.value,false));$("listingBrand").addEventListener("change",e=>loadModels(e.target.value,true));
@@ -473,7 +488,7 @@ async function handleFeaturedPaymentReturn(){
  }
  url.searchParams.delete("payment");history.replaceState({},"",url);
 }
-function goHome(){closeMemberMenu();closeListingDetail(false);closeMemberSection();showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadListings()}
+function goHome(){closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🔥 Les dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadBrands();loadListings()}
 
 async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings()});
