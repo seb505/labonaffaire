@@ -111,6 +111,41 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
  .filter-grid{grid-template-columns:1fr 1fr}
 }
 
+
+/* Correctifs d'affichage mobile et visionneuse photo */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+main,header,.top,.panel,#detailPanel,#detailContent,.detail-layout,.detail-gallery,.detail-side{min-width:0;max-width:100%}
+img,video,iframe{max-width:100%}
+.detail-gallery{width:100%;min-width:0}
+.detail-main-photo{width:100%;max-width:100%;cursor:zoom-in;object-fit:contain;touch-action:pan-y}
+.detail-thumbs{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+.detail-thumbs img{flex:0 0 76px}
+.photo-lightbox{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:56px 12px 70px;touch-action:pan-y}
+.photo-lightbox.open{display:flex}
+.photo-lightbox img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.photo-lightbox-close,.photo-lightbox-prev,.photo-lightbox-next{position:absolute;border:0;border-radius:50%;background:#ffffffdf;color:#10210d;font-weight:900;display:grid;place-items:center;z-index:2}
+.photo-lightbox-close{top:12px;right:14px;width:44px;height:44px;font-size:28px}
+.photo-lightbox-prev,.photo-lightbox-next{top:50%;transform:translateY(-50%);width:42px;height:42px;font-size:25px}
+.photo-lightbox-prev{left:10px}.photo-lightbox-next{right:10px}
+.photo-lightbox-count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:14px}
+@media(max-width:700px){
+  main{width:100%;padding-left:0;padding-right:0}
+  #detailPanel{width:calc(100% - 16px);margin:12px 8px;padding:12px;border-radius:18px}
+  .detail-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}
+  .detail-layout>div,.detail-side{width:100%;min-width:0}
+  .detail-gallery{border-radius:14px}
+  .detail-main-photo{height: min(78vw,420px);min-height:220px;max-height:420px}
+  .detail-side{padding:15px;position:static}
+  .detail-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-thumbs{gap:7px;padding:8px}
+  .detail-thumbs img{width:66px;height:58px;flex-basis:66px}
+  .detail-description{overflow-wrap:anywhere}
+  .photo-lightbox{padding:58px 8px 64px}
+  .photo-lightbox-prev{left:5px}.photo-lightbox-next{right:5px}
+  .photo-lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+}
+
 </style>
 </head>
 <body>
@@ -235,6 +270,13 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
       <button class="neon" type="button" onclick="showAccount()">Mon compte</button>
     </div>
   </div>
+</div>
+<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo" onclick="if(event.target===this)closePhotoLightbox()">
+ <button class="photo-lightbox-close" type="button" aria-label="Fermer" onclick="closePhotoLightbox()">×</button>
+ <button class="photo-lightbox-prev" type="button" aria-label="Photo précédente" onclick="stepPhotoLightbox(-1)">‹</button>
+ <img id="photoLightboxImage" alt="Photo agrandie">
+ <button class="photo-lightbox-next" type="button" aria-label="Photo suivante" onclick="stepPhotoLightbox(1)">›</button>
+ <div class="photo-lightbox-count" id="photoLightboxCount"></div>
 </div>
 
 <button class="ai-launch" id="aiLaunch" type="button" onclick="toggleAssistant()">✦ Assistant IA</button>
@@ -413,6 +455,8 @@ $("listingForm").addEventListener("submit",async e=>{
 });
 
 let currentDetailId=null;
+let currentDetailImages=[];
+let currentLightboxIndex=0;
 function showHomeSections(show){if(show)$("memberArea").classList.add("hidden");$("geoPanel").classList.toggle("hidden",!show||!geoPageActive);$("filterPanel").classList.toggle("hidden",!show||(!filtersPageActive&&!categoryPageActive));['accountPanel','publishPanel'].forEach(id=>$(id).classList.add('hidden'));const search=document.querySelector('.search');const quick=document.querySelector('.quick-search-tools');const hero=document.querySelector('.hero');const heading=document.querySelector('.heading');const cats=$('categories');const listingsPanel=$('listings').closest('.panel');[search,quick,hero,heading,cats].forEach(el=>{if(el)el.classList.toggle('hidden',!show||filtersPageActive||geoPageActive||categoryPageActive)});if(listingsPanel)listingsPanel.classList.toggle('hidden',!show||filtersPageActive||geoPageActive);}
 async function openListingDetail(id,updateUrl=true){
   if(!db)return;
@@ -421,9 +465,10 @@ async function openListingDetail(id,updateUrl=true){
   if(error||!item){alert('Cette annonce est introuvable ou n’est plus disponible.');return}
   currentDetailId=id;
   const images=(item.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0));
+  currentDetailImages=images.map(im=>im.image_url).filter(Boolean);
   const first=images[0]?.image_url;
-  const gallery=first?`<img id="detailMainPhoto" class="detail-main-photo" src="${esc(first)}" alt="${esc(item.title)}">`:'<div class="detail-main-photo" style="display:grid;place-items:center;font-size:76px">📦</div>';
-  const thumbs=images.length>1?`<div class="detail-thumbs">${images.map((im,n)=>`<img class="${n===0?'active':''}" src="${esc(im.image_url)}" alt="Photo ${n+1}" onclick="changeDetailPhoto(this,'${esc(im.image_url)}')">`).join('')}</div>`:'';
+  const gallery=first?`<img id="detailMainPhoto" class="detail-main-photo" src="${esc(first)}" alt="${esc(item.title)}" onclick="openPhotoLightbox(0)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoLightbox(0)}">`:'<div class="detail-main-photo" style="display:grid;place-items:center;font-size:76px">📦</div>';
+  const thumbs=images.length>1?`<div class="detail-thumbs">${images.map((im,n)=>`<img class="${n===0?'active':''}" src="${esc(im.image_url)}" alt="Photo ${n+1}" onclick="changeDetailPhoto(this,'${esc(im.image_url)}',${n})">`).join('')}</div>`:'';
   const specs=[['État',item.condition],['Vendeur',item.seller_type==='professionnel'?'Professionnel':item.seller_type==='particulier'?'Particulier':null],['Année',item.year],['Kilométrage',item.mileage!=null?Number(item.mileage).toLocaleString('fr-FR')+' km':null],['Carburant',item.fuel],['Stockage',item.storage],['Code postal',item.postal_code],['Département',item.department],['Région',item.region]].filter(x=>x[1]!==null&&x[1]!==undefined&&x[1]!=='');
   const isFeatured=Boolean(item.is_featured&&item.featured_until&&new Date(item.featured_until).getTime()>Date.now());
   const ownerActions=currentUser&&currentUser.id===item.seller_id?`<button class="neon contact-main" onclick="startFeaturedCheckout('${item.id}')">⭐ Mettre mon annonce à la une · 2,99 € / 7 jours</button>`:'';
@@ -431,7 +476,13 @@ async function openListingDetail(id,updateUrl=true){
   showHomeSections(false);$('detailPanel').classList.remove('hidden');$('detailPanel').scrollIntoView({behavior:'smooth',block:'start'});
   if(updateUrl){const u=new URL(location.href);u.searchParams.set('annonce',id);history.pushState({listingId:id},'',u)}
 }
-function changeDetailPhoto(el,url){const main=$('detailMainPhoto');if(main)main.src=url;document.querySelectorAll('.detail-thumbs img').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function changeDetailPhoto(el,url,index=0){const main=$('detailMainPhoto');if(main)main.src=url;currentLightboxIndex=index;document.querySelectorAll('.detail-thumbs img').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function renderLightboxPhoto(){const urls=currentDetailImages||[];if(!urls.length)return;currentLightboxIndex=(currentLightboxIndex+urls.length)%urls.length;$('photoLightboxImage').src=urls[currentLightboxIndex];$('photoLightboxCount').textContent=(currentLightboxIndex+1)+' / '+urls.length;$('photoLightbox').classList.add('open');document.body.style.overflow='hidden'}
+function openPhotoLightbox(index=0){if(!currentDetailImages.length)return;currentLightboxIndex=index;renderLightboxPhoto()}
+function stepPhotoLightbox(direction){if(!currentDetailImages.length)return;currentLightboxIndex+=direction;renderLightboxPhoto()}
+function closePhotoLightbox(){$('photoLightbox').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contains('open'))return;if(e.key==='Escape')closePhotoLightbox();if(e.key==='ArrowRight')stepPhotoLightbox(1);if(e.key==='ArrowLeft')stepPhotoLightbox(-1)});
+(()=>{let startX=0;const box=$('photoLightbox');if(!box)return;box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)stepPhotoLightbox(dx<0?1:-1)},{passive:true})})();
 function closeListingDetail(updateUrl=true){currentDetailId=null;$('detailPanel').classList.add('hidden');showHomeSections(true);if(updateUrl){const u=new URL(location.href);u.searchParams.delete('annonce');history.pushState({},'',u)}$('listings').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
 window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('annonce');if(id)openListingDetail(id,false);else if(currentDetailId)closeListingDetail(false)});
 async function contactSeller(listingId,title,sellerId){
