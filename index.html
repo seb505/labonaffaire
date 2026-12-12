@@ -346,7 +346,14 @@ const visuals={
 const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Centre-Val de Loire","Corse","Grand Est","Hauts-de-France","Normandie","Nouvelle-Aquitaine","Occitanie","Pays de la Loire","Provence-Alpes-Côte d'Azur","Île-de-France","Guadeloupe","Martinique","Guyane","La Réunion","Mayotte"];
 const DEPARTMENTS={"Auvergne-Rhône-Alpes":["01 - Ain","03 - Allier","07 - Ardèche","15 - Cantal","26 - Drôme","38 - Isère","42 - Loire","43 - Haute-Loire","63 - Puy-de-Dôme","69 - Rhône","73 - Savoie","74 - Haute-Savoie"],"Bourgogne-Franche-Comté":["21 - Côte-d'Or","25 - Doubs","39 - Jura","58 - Nièvre","70 - Haute-Saône","71 - Saône-et-Loire","89 - Yonne","90 - Territoire de Belfort"],"Bretagne":["22 - Côtes-d'Armor","29 - Finistère","35 - Ille-et-Vilaine","56 - Morbihan"],"Centre-Val de Loire":["18 - Cher","28 - Eure-et-Loir","36 - Indre","37 - Indre-et-Loire","41 - Loir-et-Cher","45 - Loiret"],"Corse":["2A - Corse-du-Sud","2B - Haute-Corse"],"Grand Est":["08 - Ardennes","10 - Aube","51 - Marne","52 - Haute-Marne","54 - Meurthe-et-Moselle","55 - Meuse","57 - Moselle","67 - Bas-Rhin","68 - Haut-Rhin","88 - Vosges"],"Hauts-de-France":["02 - Aisne","59 - Nord","60 - Oise","62 - Pas-de-Calais","80 - Somme"],"Normandie":["14 - Calvados","27 - Eure","50 - Manche","61 - Orne","76 - Seine-Maritime"],"Nouvelle-Aquitaine":["16 - Charente","17 - Charente-Maritime","19 - Corrèze","23 - Creuse","24 - Dordogne","33 - Gironde","40 - Landes","47 - Lot-et-Garonne","64 - Pyrénées-Atlantiques","79 - Deux-Sèvres","86 - Vienne","87 - Haute-Vienne"],"Occitanie":["09 - Ariège","11 - Aude","12 - Aveyron","30 - Gard","31 - Haute-Garonne","32 - Gers","34 - Hérault","46 - Lot","48 - Lozère","65 - Hautes-Pyrénées","66 - Pyrénées-Orientales","81 - Tarn","82 - Tarn-et-Garonne"],"Pays de la Loire":["44 - Loire-Atlantique","49 - Maine-et-Loire","53 - Mayenne","72 - Sarthe","85 - Vendée"],"Provence-Alpes-Côte d'Azur":["04 - Alpes-de-Haute-Provence","05 - Hautes-Alpes","06 - Alpes-Maritimes","13 - Bouches-du-Rhône","83 - Var","84 - Vaucluse"],"Île-de-France":["75 - Paris","77 - Seine-et-Marne","78 - Yvelines","91 - Essonne","92 - Hauts-de-Seine","93 - Seine-Saint-Denis","94 - Val-de-Marne","95 - Val-d'Oise"]};
 function showMessage(t){$("message").textContent=t}
-function showAccount(){
+let lbaHistoryReady=false,lbaRestoring=false;
+function lbaInitHistory(){if(lbaHistoryReady)return;lbaHistoryReady=true;const state=history.state||{};history.replaceState({...state,lbaPage:state.lbaPage||"home"},"",location.href)}
+function lbaPushPage(page,data={}){lbaInitHistory();if(lbaRestoring)return;history.pushState({lbaPage:page,...data},"",location.href)}
+async function lbaRestorePage(state){lbaRestoring=true;try{const page=state?.lbaPage||"home";if(page!=="search-results")closeSearchResults(false);if(page==="listing"&&state.id){await openListingDetail(state.id,false);return}if(page==="search-results"){openSearchResults($("listings").children.length,false);return}if(page.startsWith("member:")){await openMemberSection(page.slice(7),false);return}if(page.startsWith("mobile:")){mobileNavigate(page.slice(7),false);return}if(page==="account"){showAccount(false);return}if(page==="publish"){mobileNavigate("publish",false);return}if(page==="filters"){openFiltersPage(false);return}if(page==="geo"){openGeoPage(false);return}if(page.startsWith("category:")){chooseCategory(page.slice(9)==="all"?null:page.slice(9),false);return}goHome(false)}finally{lbaRestoring=false}}
+window.addEventListener("popstate",event=>{const state=event.state||{};if(state.lbaPage){lbaRestorePage(state);return}const id=new URL(location.href).searchParams.get("annonce");if(id){openListingDetail(id,false)}else{lbaRestorePage({lbaPage:"home"})}});
+
+function showAccount(pushHistory=true){
+ if(pushHistory)lbaPushPage("account");
  document.body.classList.add("app-page-mode");
  setMobileNav("account");
  if(typeof closeMemberMenu==="function")closeMemberMenu();
@@ -354,12 +361,13 @@ function showAccount(){
  $("accountPanel").classList.remove("hidden");updateAccount();
  $("accountPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function showPublish(){setMobileNav("publish");$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
+function showPublish(pushHistory=true){if(pushHistory)lbaPushPage("publish");setMobileNav("publish");$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
-function mobileNavigate(where){
+function mobileNavigate(where,pushHistory=true){
+ if(pushHistory)lbaPushPage("mobile:"+where);
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
  document.body.classList.add("app-page-mode");
- closeSearchResults();
+ closeSearchResults(false);
  const ids=["accountPanel","publishPanel","detailPanel","memberArea","filterPanel","geoPanel"];
  ids.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
  const homeParts=[document.querySelector(".hero"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")];
@@ -377,31 +385,31 @@ function mobileNavigate(where){
  $("listingsPanel").classList.add("hidden");
  if(where==="favorites"){
    setMobileNav("favorites");
-   openMemberSection("favorites");
+   openMemberSection("favorites",false);
    return;
  }
  if(where==="publish"){
    setMobileNav("publish");
-   if(!currentUser){showAccount();return}
+   if(!currentUser){showAccount(false);return}
    $("publishPanel").classList.remove("hidden");
    $("publishPanel").scrollIntoView({behavior:"instant",block:"start"});
    return;
  }
  if(where==="messages"){
    setMobileNav("messages");
-   openMemberSection("messages");
+   openMemberSection("messages",false);
    return;
  }
  if(where==="account"){
    setMobileNav("account");
-   showAccount();
+   showAccount(false);
    return;
  }
 }
 
-function openFiltersPage(){filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("filterPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function openFiltersPage(pushHistory=true){if(pushHistory)lbaPushPage("filters");filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("filterPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeFiltersPage(){filtersPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
-function openGeoPage(){geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function openGeoPage(pushHistory=true){if(pushHistory)lbaPushPage("geo");geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeGeoPage(){geoPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -409,7 +417,8 @@ function initSupabase(){if(!window.supabase){showMessage("La bibliothèque Supab
 function fillRegionControls(){const opts='<option value="">Toutes les régions</option>'+REGIONS.map(r=>`<option>${esc(r)}</option>`).join("");$("regionSelect").innerHTML=opts;$("listingRegion").innerHTML='<option value="">Région (facultatif)</option>'+REGIONS.map(r=>`<option>${esc(r)}</option>`).join("");$("regionSelect").addEventListener("change",()=>fillDepartments($("regionSelect").value));$("listingRegion").addEventListener("change",()=>fillDepartments($("listingRegion").value,true))}
 function fillDepartments(region,publish=false){const el=$(publish?"listingDepartment":"departmentSelect");const list=DEPARTMENTS[region]||[];el.innerHTML=(publish?'<option value="">Département (facultatif)</option>':'<option value="">Tous les départements</option>')+list.map(d=>`<option value="${esc(d.slice(0,2))}">${esc(d)}</option>`).join("")}
 async function loadCategories(){const {data,error}=await db.from("categories").select("id,name,slug").order("name");if(error){console.error(error);return}categories=data||[];const all='<button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button>';$("categories").innerHTML=all+categories.map(c=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?`url('${v[1]}')`:"linear-gradient(135deg,#235c16,#071d0a)";return `<button class="category" onclick="chooseCategory(${Number(c.id)})" style="--img:${img}"><span class="cat-label"><span class="cat-icon">${v[0]}</span>${esc(c.name)}</span></button>`}).join("");$("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>`<option value="${Number(c.id)}">${esc(c.name)}</option>`).join("");}
-function chooseCategory(id){
+function chooseCategory(id,pushHistory=true){
+  if(pushHistory)lbaPushPage("category:"+(id===null?"all":String(id)));
   selectedCategory=id;categoryPageActive=true;
   const category=id===null?null:categories.find(c=>Number(c.id)===Number(id));
   $("listingsHeading").textContent=id===null?"Toutes les annonces":"Annonces : "+(category?.name||"Catégorie");
@@ -444,8 +453,8 @@ rows.sort((a,b)=>{
  return new Date(b.created_at)-new Date(a.created_at);
 });
 if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Élargissez votre recherche.");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo()">Effacer les filtres</button></div>';if(openResults)openSearchResults(0);return}showMessage(rows.length+" annonce(s) affichée(s).");$("listings").innerHTML=rows.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';const featured=Boolean(i.is_featured&&i.featured_until&&new Date(i.featured_until).getTime()>Date.now());return `<article class="card listing-feed-card ${featured?'featured-active':''}"><div class="listing-photo-link" onclick="openListingDetail('${i.id}')" role="button" tabindex="0" aria-label="Voir ${esc(i.title)}">${photo}</div><button class="favorite-float" type="button" aria-label="Ajouter aux favoris" onclick="event.stopPropagation();addFavorite('${i.id}')">♡</button><div class="content">${featured?'<span class="featured-badge">⭐ À LA UNE</span>':''}<div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3 onclick="openListingDetail('${i.id}')" style="cursor:pointer">${esc(i.title)}</h3><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><div class="feed-pills">${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}</div>${(i.year||i.mileage!=null||i.fuel)?`<p class="feed-details">${[i.year?esc(i.year):"",i.mileage!=null?Number(i.mileage).toLocaleString("fr-FR")+" km":"",i.fuel?esc(i.fuel):""].filter(Boolean).join(" · ")}</p>`:""}<p class="feed-location">${esc(i.city||"")}${i.postal_code?" "+esc(i.postal_code):""}</p><button class="feed-view" onclick="openListingDetail('${i.id}')">Voir l'annonce</button></div></article>`}).join("");if(openResults)openSearchResults(rows.length)}
-function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
-function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
+function openSearchResults(count,pushHistory=true){if(pushHistory)lbaPushPage("search-results");const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
+function closeSearchResults(goBack=true){if(goBack&&history.state?.lbaPage==="search-results"){history.back();return}const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 async function updateAccount(){
  if(!db)return;
@@ -559,7 +568,7 @@ async function openListingDetail(id,updateUrl=true){
   const ownerActions=currentUser&&currentUser.id===item.seller_id?`<button class="neon contact-main" onclick="startFeaturedCheckout('${item.id}')">⭐ Mettre mon annonce à la une · 2,99 € / 7 jours</button>`:'';
   $('detailContent').innerHTML=`<div class="detail-layout"><div><div class="detail-gallery">${gallery}${thumbs}</div><section class="panel" style="margin:18px 0 0"><h2>Description</h2><div class="detail-description">${esc(item.description||'Aucune description fournie par le vendeur.')}</div></section>${specs.length?`<section class="panel" style="margin:18px 0 0"><h2>Caractéristiques</h2><div class="detail-specs">${specs.map(x=>`<div class="detail-spec"><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('')}</div></section>`:''}</div><aside class="detail-side">${isFeatured?'<span class="featured-badge">⭐ À LA UNE</span>':''}<div class="muted">${esc(item.categories?.name||'Annonce')}</div><h1 class="detail-title">${esc(item.title)}</h1><div class="price">${Number(item.price).toLocaleString('fr-FR')} € ${item.price===0?'<span class="pill">Gratuit</span>':''} ${item.negotiable?'<span class="pill">Négociable</span>':''}</div><p>📍 ${esc(item.city||'')} ${esc(item.postal_code||'')}</p><p class="muted">Publié le ${new Date(item.created_at).toLocaleDateString('fr-FR')}</p><button class="neon contact-main" onclick="contactSeller('${item.id}',decodeURIComponent('${encodeURIComponent(item.title)}'),'${item.seller_id||''}')">✉ Contacter le vendeur</button><button class="plain contact-main" onclick="addFavorite('${item.id}')">♡ Ajouter aux favoris</button>${ownerActions}<p class="muted" style="margin-top:14px">Ne communiquez jamais vos informations bancaires à un acheteur ou vendeur.</p></aside></div>`;
   showHomeSections(false);$('detailPanel').classList.remove('hidden');$('detailPanel').scrollIntoView({behavior:'smooth',block:'start'});
-  if(updateUrl){const u=new URL(location.href);u.searchParams.set('annonce',id);history.pushState({listingId:id},'',u)}
+  if(updateUrl){const u=new URL(location.href);u.searchParams.set('annonce',id);history.pushState({lbaPage:'listing',id},'',u);lbaInitHistory()}
 }
 function changeDetailPhoto(el,url,index=0){const main=$('detailMainPhoto');if(main)main.src=url;currentLightboxIndex=index;document.querySelectorAll('.detail-thumbs img').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
 function renderLightboxPhoto(){const urls=currentDetailImages||[];if(!urls.length)return;currentLightboxIndex=(currentLightboxIndex+urls.length)%urls.length;$('photoLightboxImage').src=urls[currentLightboxIndex];$('photoLightboxCount').textContent=(currentLightboxIndex+1)+' / '+urls.length;$('photoLightbox').classList.add('open');document.body.style.overflow='hidden'}
@@ -569,7 +578,7 @@ function closePhotoLightbox(){$('photoLightbox').classList.remove('open');docume
 document.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contains('open'))return;if(e.key==='Escape')closePhotoLightbox();if(e.key==='ArrowRight')stepPhotoLightbox(1);if(e.key==='ArrowLeft')stepPhotoLightbox(-1)});
 (()=>{let startX=0;const box=$('photoLightbox');if(!box)return;box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)stepPhotoLightbox(dx<0?1:-1)},{passive:true})})();
 function closeListingDetail(updateUrl=true){currentDetailId=null;$('detailPanel').classList.add('hidden');showHomeSections(true);if(updateUrl){const u=new URL(location.href);u.searchParams.delete('annonce');history.pushState({},'',u)}$('listings').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
-window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('annonce');if(id)openListingDetail(id,false);else if(currentDetailId)closeListingDetail(false)});
+
 async function contactSeller(listingId,title,sellerId){
   if(!db){alert("Le site n'est pas connecté à Supabase.");return}
   if(!currentUser){alert("Connectez-vous pour contacter le vendeur.");showAccount();return}
@@ -587,7 +596,7 @@ function toggleMemberMenu(){$("memberMenu").classList.toggle("open")}
 function closeMemberMenu(){$("memberMenu").classList.remove("open")}
 function closeMemberSection(){if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;$("memberArea").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"})}
 function requireMember(){if(!currentUser){alert("Connectez-vous pour accéder à votre espace personnel.");closeMemberMenu();showAccount();return false}return true}
-async function openMemberSection(section){setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")box.innerHTML='<div class="notice">Les alertes seront activées après les recherches enregistrées.</div>';else if(section==="saved")renderSavedSearches();else if(section==="favorites")loadMemberListings("favorites");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
+async function openMemberSection(section,pushHistory=true){if(pushHistory)lbaPushPage("member:"+section);setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")box.innerHTML='<div class="notice">Les alertes seront activées après les recherches enregistrées.</div>';else if(section==="saved")renderSavedSearches();else if(section==="favorites")loadMemberListings("favorites");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
 async function loadConversations(){
  const box=$("memberAreaContent");box.innerHTML='<div class="notice">Chargement de vos conversations...</div>';
  const {data:conversations,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,updated_at,listings(title,price,city)").order("updated_at",{ascending:false});
@@ -718,7 +727,7 @@ async function handleFeaturedPaymentReturn(){
  }
  url.searchParams.delete("payment");history.replaceState({},"",url);
 }
-function goHome(){closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;filtersPageActive=false;geoPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🔥 Les dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadBrands();loadListings()}
+function goHome(pushHistory=true){if(pushHistory)lbaPushPage("home");closeSearchResults(false);closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;filtersPageActive=false;geoPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🔥 Les dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadBrands();loadListings()}
 
 async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings(true)});
@@ -731,6 +740,6 @@ function addAiMessage(text,who="bot"){const box=$("aiMessages"),el=document.crea
 function renderAiResults(items){if(!items?.length)return;const box=$("aiMessages"),wrap=document.createElement("div");wrap.className="ai-results";for(const item of items){const a=document.createElement("a");a.className="ai-result";a.href="?annonce="+encodeURIComponent(item.id);const img=document.createElement("img");img.src=item.image_url||"";img.alt="Photo de l'annonce";if(!item.image_url)img.style.visibility="hidden";const info=document.createElement("span"),title=document.createElement("strong"),meta=document.createElement("small");title.textContent=item.title||"Annonce";meta.textContent=(Number(item.price).toLocaleString("fr-FR")+" € · "+(item.city||"Ville non précisée"));info.append(title,meta);a.append(img,info);a.addEventListener("click",()=>{try{sessionStorage.setItem("lba_ai_open_listing",item.id)}catch(e){}});wrap.appendChild(a)}box.appendChild(wrap);box.scrollTop=box.scrollHeight}
 $("aiForm").addEventListener("submit",async e=>{e.preventDefault();const input=$("aiInput"),message=input.value.trim();if(!message)return;addAiMessage(message,"user");input.value="";const wait=addAiMessage("Je regarde ça dans les annonces…");const send=$("aiForm").querySelector("button");send.disabled=true;try{const {data,error}=await db.functions.invoke("dynamic-endpoint",{body:{message}});if(error)throw error;wait.remove();if(!data)throw new Error("Réponse vide du serveur.");addAiMessage(data.answer||"Je n'ai pas pu traiter cette demande.");if(data.results?.length)renderAiResults(data.results);else if(data.search_performed)addAiMessage("Je n'ai trouvé aucune annonce active correspondant à ces critères. Essayez d'élargir le budget ou la recherche.");}catch(err){console.error("Assistant IA:",err);wait.textContent="Le moteur de recherche a rencontré une erreur : "+(err.message||"erreur inconnue");}finally{send.disabled=false;input.focus()}});
 
-async function start(){fillRegionControls();if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadBrands();await loadListings();await handleFeaturedPaymentReturn();const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
+async function start(){lbaInitHistory();fillRegionControls();if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadBrands();await loadListings();await handleFeaturedPaymentReturn();const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
 </script>
 </body></html>
