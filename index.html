@@ -277,8 +277,7 @@ function mobileNavigate(where){
 }
 function openFiltersPage(){filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("filterPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeFiltersPage(){filtersPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
-function openGeoPage(){geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}
-function closeGeoPage(){geoPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function openGeoPage(){geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}function closeGeoPage(){geoPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initSupabase(){if(!window.supabase){showMessage("La bibliothèque Supabase n'a pas pu être chargée.");return false}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return true}
@@ -559,3 +558,4 @@ $("aiForm").addEventListener("submit",async e=>{e.preventDefault();const input=$
 async function start(){fillRegionControls();if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadBrands();await loadListings();await handleFeaturedPaymentReturn();const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
 </script>
 </body></html>
+
