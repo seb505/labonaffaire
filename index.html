@@ -63,6 +63,11 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 .ai-panel{position:fixed;right:16px;bottom:82px;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100dvh - 110px));z-index:91;background:#f7fff2;border:2px solid #a6ff00;border-radius:20px;box-shadow:0 15px 50px #00190088;display:none;overflow:hidden;flex-direction:column}
 .ai-panel.open{display:flex}.ai-head{background:#08250b;color:#b7ff36;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:1000}.ai-head button{border:0;background:transparent;color:white;font-size:23px}.ai-sub{font-size:12px;color:#e3ffd3;font-weight:500;margin-top:3px}.ai-messages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}.ai-msg{max-width:92%;padding:11px 13px;border-radius:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.ai-msg.bot{align-self:flex-start;background:#e6f8dc;color:#173b10}.ai-msg.user{align-self:flex-end;background:#173b10;color:white}.ai-results{display:grid;gap:8px;margin-top:8px}.ai-result{display:grid;grid-template-columns:74px 1fr;gap:9px;background:white;border:1px solid #d7e8ce;border-radius:12px;padding:8px;color:#173b10;text-decoration:none}.ai-result img{width:74px;height:68px;object-fit:cover;border-radius:8px;background:#e8f5e1}.ai-result strong{display:block;font-size:13px}.ai-result small{display:block;color:#60715b;margin-top:4px}.ai-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #dcebd4;background:white}.ai-compose input{flex:1;min-width:0}.ai-compose button{border:0;border-radius:12px;background:#a6ff00;color:#10210d;padding:0 16px;font-weight:1000}.ai-hint{padding:0 13px 10px;color:#65745f;font-size:11px;background:white}
 
+
+/* Messagerie privée */
+.messaging{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);gap:14px;min-height:360px}.conversation-list{border:1px solid #d8e9d0;border-radius:15px;background:#f8fff4;padding:10px;max-height:560px;overflow:auto}.conversation-item{width:100%;display:block;text-align:left;border:1px solid #dcebd4;background:white;border-radius:12px;padding:12px;margin:0 0 8px;color:#173b10}.conversation-item.active{border:2px solid #65bd00;background:#efffe7}.conversation-item strong,.conversation-item small{display:block}.conversation-item small{color:#60715b;margin-top:5px;line-height:1.35}.conversation-thread{border:1px solid #d8e9d0;border-radius:15px;background:white;display:flex;flex-direction:column;min-height:360px;overflow:hidden}.thread-head{padding:13px 15px;background:#efffe7;border-bottom:1px solid #dcebd4}.thread-head strong{display:block;color:#173b10}.thread-head small{color:#60715b}.thread-messages{padding:14px;display:flex;flex-direction:column;gap:9px;overflow:auto;flex:1;max-height:440px;background:#fbfff8}.message-bubble{max-width:84%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}.message-bubble.mine{align-self:flex-end;background:#173b10;color:white;border-bottom-right-radius:4px}.message-bubble.theirs{align-self:flex-start;background:#e8f6df;color:#173b10;border-bottom-left-radius:4px}.message-time{display:block;font-size:10px;opacity:.72;margin-top:5px}.thread-compose{display:flex;gap:8px;padding:10px;border-top:1px solid #dcebd4;background:white}.thread-compose textarea{min-height:44px;max-height:120px;resize:vertical;flex:1}.thread-compose button{align-self:stretch}.messaging-empty{display:grid;place-items:center;text-align:center;padding:30px;color:#60715b;min-height:300px}.unread-pill{display:inline-block;background:#a6ff00;color:#10210d;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:900;margin-left:5px}
+@media(max-width:700px){.messaging{grid-template-columns:1fr}.conversation-list{max-height:220px}.conversation-thread{min-height:380px}.thread-messages{max-height:360px}.message-bubble{max-width:92%}}
+
 </style>
 </head>
 <body>
@@ -193,6 +198,7 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 const SUPABASE_URL="https://rwxduaestfqqbybbhxbf.supabase.co";
 const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
 let db=null,currentUser=null,categories=[],selectedCategory=null,brands=[],models=[],searchCoords=null,geoActive=false,geoRadius=30,geoRegion="",geoDepartment="",geoText="";
+let activeConversationId=null,messagePollTimer=null;
 const $=id=>document.getElementById(id);
 const visuals={
 "automobile":["🚘","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"],"motos-scooters":["🏍️","https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"],"immobilier":["⌂","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80"],"maison-jardin":["🌿","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"],"informatique":["💻","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"],"telephones":["📱","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"],"mode-vetements":["👕","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],"loisirs-sports":["🚴","https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"],"emploi":["🏭","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80"],"services":["🛠️","https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80"],"animaux":["🐾","https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"],"autres":["📦","https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80"]};
@@ -317,22 +323,60 @@ async function openListingDetail(id,updateUrl=true){
 function changeDetailPhoto(el,url){const main=$('detailMainPhoto');if(main)main.src=url;document.querySelectorAll('.detail-thumbs img').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
 function closeListingDetail(updateUrl=true){currentDetailId=null;$('detailPanel').classList.add('hidden');showHomeSections(true);if(updateUrl){const u=new URL(location.href);u.searchParams.delete('annonce');history.pushState({},'',u)}$('listings').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
 window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('annonce');if(id)openListingDetail(id,false);else if(currentDetailId)closeListingDetail(false)});
-function contactSeller(listingId,title,sellerId){
+async function contactSeller(listingId,title,sellerId){
   if(!db){alert("Le site n'est pas connecté à Supabase.");return}
-  if(!currentUser){alert("Connectez-vous pour contacter le vendeur.");if(currentDetailId)closeListingDetail();showAccount();return}
-  if(sellerId && currentUser.id===sellerId){alert("C'est votre propre annonce. Un acheteur pourra vous contacter depuis cette annonce.");return}
-  $("contactListingTitle").textContent="Annonce : "+title;
-  $("contactModalInfo").textContent="Le bouton de contact est installé. À l'étape 2, nous activerons l'envoi et la réception des messages dans votre messagerie privée LABONAFFAIRE.";
-  $("contactModal").classList.add("open");
+  if(!currentUser){alert("Connectez-vous pour contacter le vendeur.");showAccount();return}
+  if(sellerId && currentUser.id===sellerId){alert("Vous êtes le vendeur de cette annonce.");return}
+  const {data:conversationId,error}=await db.rpc("start_listing_conversation",{p_listing_id:listingId});
+  if(error){console.error("Ouverture messagerie:",error);alert("Impossible d'ouvrir la conversation : "+error.message+"\nVérifiez que le script SQL de la messagerie a bien été exécuté dans Supabase.");return}
+  closeContactModal();
+  await openMemberSection("messages");
+  await openConversation(conversationId);
 }
 function closeContactModal(){$("contactModal").classList.remove("open")}
 $("contactModal").addEventListener("click",e=>{if(e.target.id==="contactModal")closeContactModal()});
 
 function toggleMemberMenu(){$("memberMenu").classList.toggle("open")}
 function closeMemberMenu(){$("memberMenu").classList.remove("open")}
-function closeMemberSection(){$("memberArea").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"})}
+function closeMemberSection(){if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;$("memberArea").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"})}
 function requireMember(){if(!currentUser){alert("Connectez-vous pour accéder à votre espace personnel.");closeMemberMenu();showAccount();return false}return true}
-function openMemberSection(section){closeMemberMenu();if(!requireMember())return;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")box.innerHTML='<div class="notice">La messagerie privée sera activée à la prochaine étape.</div>';else if(section==="alerts")box.innerHTML='<div class="notice">Les alertes seront activées après les recherches enregistrées.</div>';else if(section==="saved")renderSavedSearches();else if(section==="favorites")loadMemberListings("favorites");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
+async function openMemberSection(section){closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")box.innerHTML='<div class="notice">Les alertes seront activées après les recherches enregistrées.</div>';else if(section==="saved")renderSavedSearches();else if(section==="favorites")loadMemberListings("favorites");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
+async function loadConversations(){
+ const box=$("memberAreaContent");box.innerHTML='<div class="notice">Chargement de vos conversations...</div>';
+ const {data:conversations,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,updated_at,listings(title,price,city)").order("updated_at",{ascending:false});
+ if(error){box.innerHTML='<div class="notice">Impossible de charger la messagerie : '+esc(error.message)+'. Vérifiez le script SQL de la messagerie dans Supabase.</div>';return}
+ if(!conversations?.length){box.innerHTML='<div class="messaging-empty"><div><div style="font-size:44px">✉️</div><strong>Aucune conversation pour le moment.</strong><p>Ouvrez une annonce et appuyez sur « Contacter le vendeur » pour démarrer un échange privé.</p></div></div>';return}
+ const rows=await Promise.all(conversations.map(async c=>{const [{data:msgs},{count}]=await Promise.all([db.from("listing_messages").select("body,sender_id,created_at").eq("conversation_id",c.id).order("created_at",{ascending:false}).limit(1),db.from("listing_messages").select("id",{count:"exact",head:true}).eq("conversation_id",c.id).neq("sender_id",currentUser.id).is("read_at",null)]);return {...c,last:msgs?.[0]||null,unread:count||0}}));
+ box.innerHTML='<div class="messaging"><div><h3 style="margin:0 0 9px;color:#173b10">Conversations</h3><div class="conversation-list">'+rows.map(c=>{const title=c.listings?.title||"Annonce indisponible",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";return `<button class="conversation-item ${activeConversationId===c.id?'active':''}" onclick="openConversation('${c.id}')"><strong>${esc(title)} ${c.unread?`<span class="unread-pill">${c.unread}</span>`:""}</strong><small>${esc(preview.slice(0,95))}</small><small>${new Date(c.updated_at).toLocaleString("fr-FR")}</small></button>`}).join("")+'</div></div><div class="conversation-thread" id="conversationThread"><div class="messaging-empty">Sélectionnez une conversation pour lire vos messages.</div></div></div>';
+}
+async function openConversation(id){
+ if(!currentUser)return;
+ activeConversationId=id;
+ const thread=$("conversationThread");if(thread)thread.innerHTML='<div class="messaging-empty">Ouverture de la conversation...</div>';
+ const {data:c,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,listings(title,price,city)").eq("id",id).single();
+ if(error){if(thread)thread.innerHTML='<div class="messaging-empty">Conversation inaccessible : '+esc(error.message)+'</div>';return}
+ const {error:readError}=await db.rpc("set_listing_conversation_read",{p_conversation_id:id});if(readError)console.warn("Marquage lecture:",readError.message);
+ await renderConversationThread(c);
+ if(messagePollTimer)clearInterval(messagePollTimer);
+ messagePollTimer=setInterval(()=>{if(activeConversationId===id)renderConversationThread(c,true)},6000);
+}
+async function renderConversationThread(c,keepScroll=false){
+ const thread=$("conversationThread");if(!thread)return;
+ const previous=thread.querySelector(".thread-messages"),wasNearBottom=previous?previous.scrollHeight-previous.scrollTop-previous.clientHeight<80:true;
+ const {data:messages,error}=await db.from("listing_messages").select("id,sender_id,body,created_at,read_at").eq("conversation_id",c.id).order("created_at",{ascending:true}).limit(300);
+ if(error){thread.innerHTML='<div class="messaging-empty">Erreur de lecture : '+esc(error.message)+'</div>';return}
+ const listing=c.listings||{},isBuyer=c.buyer_id===currentUser.id,role=isBuyer?"Vendeur":"Acheteur";
+ thread.innerHTML=`<div class="thread-head"><strong>${esc(listing.title||"Conversation")}</strong><small>${Number(listing.price||0).toLocaleString("fr-FR")} € · ${esc(listing.city||"")} · Vous êtes ${role.toLowerCase()}</small></div><div class="thread-messages" id="threadMessages">${(messages||[]).length?messages.map(m=>`<div class="message-bubble ${m.sender_id===currentUser.id?'mine':'theirs'}">${esc(m.body)}<span class="message-time">${new Date(m.created_at).toLocaleString("fr-FR")}${m.sender_id===currentUser.id&&m.read_at?' · Lu':''}</span></div>`).join(""):'<div class="messaging-empty">Écrivez le premier message de cette conversation.</div>'}</div><form class="thread-compose" onsubmit="sendConversationMessage(event,'${c.id}')"><textarea id="messageDraft" maxlength="4000" rows="2" placeholder="Écrivez votre message..." required></textarea><button class="neon" type="submit">Envoyer</button></form><p class="muted" style="padding:0 12px 8px;margin:0">Ne partagez jamais vos coordonnées bancaires ni vos codes de sécurité.</p>`;
+ const scroller=$("threadMessages");if(scroller&&(!keepScroll||wasNearBottom))scroller.scrollTop=scroller.scrollHeight;
+ if(!keepScroll){await db.rpc("set_listing_conversation_read",{p_conversation_id:c.id})}
+}
+async function sendConversationMessage(event,id){
+ event.preventDefault();const input=$("messageDraft"),body=input?.value.trim();if(!body)return;
+ const button=event.submitter;if(button)button.disabled=true;
+ const {error}=await db.from("listing_messages").insert({conversation_id:id,sender_id:currentUser.id,body});
+ if(error){alert("Le message n'a pas pu être envoyé : "+error.message);if(button)button.disabled=false;return}
+ await loadConversations();await openConversation(id);
+}
 function getSavedSearches(){try{return JSON.parse(localStorage.getItem("lba_saved_searches")||"[]")}catch(e){return []}}
 function saveCurrentSearch(){if(!requireMember())return;const x={id:Date.now(),term:$("searchInput").value.trim(),category:selectedCategory,region:$("regionSelect").value,department:$("departmentSelect").value,city:$("geoCity").value.trim(),min:$("minPrice").value,max:$("maxPrice").value};if(!x.term&&!x.region&&!x.department&&!x.city&&!x.min&&!x.max&&x.category===null){alert("Choisissez au moins un critère.");return}const a=getSavedSearches();a.unshift(x);localStorage.setItem("lba_saved_searches",JSON.stringify(a.slice(0,30)));alert("Recherche enregistrée sur cet appareil.")}
 function renderSavedSearches(){const box=$("memberAreaContent"),a=getSavedSearches();if(!a.length){box.innerHTML='<div class="notice">Aucune recherche enregistrée. Lancez une recherche puis appuyez sur ☆ Enregistrer.</div>';return}box.innerHTML=a.map(x=>`<div class="saved-search"><strong>${esc(x.term||"Recherche sans mot-clé")}</strong><p class="muted">${[x.city,x.department,x.region,x.min?"Dès "+x.min+" €":"",x.max?"Jusqu'à "+x.max+" €":""].filter(Boolean).map(esc).join(" · ")}</p><button onclick="applySavedSearch(${x.id})">Relancer</button> <button class="plain" onclick="deleteSavedSearch(${x.id})">Supprimer</button></div>`).join("")}
