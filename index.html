@@ -364,11 +364,20 @@ async function renderConversationThread(c,keepScroll=false){
  const thread=$("conversationThread");if(!thread)return;
  const previous=thread.querySelector(".thread-messages"),wasNearBottom=previous?previous.scrollHeight-previous.scrollTop-previous.clientHeight<80:true;
  const {data:messages,error}=await db.from("listing_messages").select("id,sender_id,body,created_at,read_at").eq("conversation_id",c.id).order("created_at",{ascending:true}).limit(300);
- if(error){thread.innerHTML='<div class="messaging-empty">Erreur de lecture : '+esc(error.message)+'</div>';return}
+ if(error){if(!keepScroll)thread.innerHTML='<div class="messaging-empty">Erreur de lecture : '+esc(error.message)+'</div>';else console.warn("Actualisation des messages :",error.message);return}
  const listing=c.listings||{},isBuyer=c.buyer_id===currentUser.id,role=isBuyer?"Vendeur":"Acheteur";
- thread.innerHTML=`<div class="thread-head"><strong>${esc(listing.title||"Conversation")}</strong><small>${Number(listing.price||0).toLocaleString("fr-FR")} € · ${esc(listing.city||"")} · Vous êtes ${role.toLowerCase()}</small></div><div class="thread-messages" id="threadMessages">${(messages||[]).length?messages.map(m=>`<div class="message-bubble ${m.sender_id===currentUser.id?'mine':'theirs'}">${esc(m.body)}<span class="message-time">${new Date(m.created_at).toLocaleString("fr-FR")}${m.sender_id===currentUser.id&&m.read_at?' · Lu':''}</span></div>`).join(""):'<div class="messaging-empty">Écrivez le premier message de cette conversation.</div>'}</div><form class="thread-compose" onsubmit="sendConversationMessage(event,'${c.id}')"><textarea id="messageDraft" maxlength="4000" rows="2" placeholder="Écrivez votre message..." required></textarea><button class="neon" type="submit">Envoyer</button></form><p class="muted" style="padding:0 12px 8px;margin:0">Ne partagez jamais vos coordonnées bancaires ni vos codes de sécurité.</p>`;
- const scroller=$("threadMessages");if(scroller&&(!keepScroll||wasNearBottom))scroller.scrollTop=scroller.scrollHeight;
- if(!keepScroll){await db.rpc("set_listing_conversation_read",{p_conversation_id:c.id})}
+ const messagesHtml=(messages||[]).length?messages.map(m=>`<div class="message-bubble ${m.sender_id===currentUser.id?'mine':'theirs'}">${esc(m.body)}<span class="message-time">${new Date(m.created_at).toLocaleString("fr-FR")}${m.sender_id===currentUser.id&&m.read_at?' · Lu':''}</span></div>`).join(""):'<div class="messaging-empty">Écrivez le premier message de cette conversation.</div>';
+ if(keepScroll){
+  // En actualisation automatique, on ne remplace QUE la liste des messages.
+  // Le textarea reste le même élément : le curseur et le clavier mobile ne perdent plus le focus.
+  const scroller=$("threadMessages");if(!scroller)return;
+  scroller.innerHTML=messagesHtml;
+  if(wasNearBottom)scroller.scrollTop=scroller.scrollHeight;
+  return;
+ }
+ thread.innerHTML=`<div class="thread-head"><strong>${esc(listing.title||"Conversation")}</strong><small>${Number(listing.price||0).toLocaleString("fr-FR")} € · ${esc(listing.city||"")} · Vous êtes ${role.toLowerCase()}</small></div><div class="thread-messages" id="threadMessages">${messagesHtml}</div><form class="thread-compose" onsubmit="sendConversationMessage(event,'${c.id}')"><textarea id="messageDraft" maxlength="4000" rows="2" placeholder="Écrivez votre message..." required></textarea><button class="neon" type="submit">Envoyer</button></form><p class="muted" style="padding:0 12px 8px;margin:0">Ne partagez jamais vos coordonnées bancaires ni vos codes de sécurité.</p>`;
+ const scroller=$("threadMessages");if(scroller)scroller.scrollTop=scroller.scrollHeight;
+ await db.rpc("set_listing_conversation_read",{p_conversation_id:c.id});
 }
 async function sendConversationMessage(event,id){
  event.preventDefault();const input=$("messageDraft"),body=input?.value.trim();if(!body)return;
