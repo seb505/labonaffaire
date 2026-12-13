@@ -680,6 +680,14 @@ footer{padding:16px!important;text-align:center;color:#e8d7f7!important;font-wei
 @media(min-width:700px){.hero{height:620px!important}.hero-copy{bottom:42px!important}.search{max-width:950px}.miami-benefits,.categories{max-width:1100px}.listings{max-width:1120px;margin:auto}}
 @media(max-width:650px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.hero{height:clamp(560px,155vw,660px)!important;min-height:560px!important;background-position:center 42%!important}.hero-scene-brand{top:43%;font-size:clamp(36px,10vw,50px)}.hero-copy{bottom:23px!important}.miami-benefits{width:96%;margin:12px auto 20px}.miami-benefits>div{gap:4px;padding:4px 3px}.miami-benefits strong{font-size:23px}.miami-benefits span{font-size:9px}.categories{gap:7px!important;margin:0 3% 18px!important}.category{min-height:clamp(78px,20vw,100px)!important;border-radius:12px!important}.cat-label{font-size:9px!important;padding:5px 2px!important}.listings{gap:7px!important;padding:0 2.5%!important}.listing-feed-card{padding:5px!important;border-radius:13px!important}.listing-feed-card .listing-photo-link{height:clamp(90px,29vw,122px)!important}.listing-feed-card .content h3{font-size:11px!important}.listing-feed-card .price{font-size:12px!important;padding:3px 6px}.listing-feed-card .feed-details,.listing-feed-card .feed-location{font-size:9px!important}.listing-feed-card .favorite-float{width:26px;height:26px;font-size:15px}.miami-deposit-wrap{padding:13px 5% 18px!important}.miami-deposit{padding:12px!important;font-size:20px!important}.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 2px calc(6px + env(safe-area-inset-bottom))!important}.mobile-bottom-nav button{font-size:10px!important;gap:2px!important}.mobile-bottom-nav button .nav-icon{font-size:23px!important}}
 
+
+/* Alignements précis de la maquette : 8 tuiles, sans bouton "Toutes" */
+.heading{display:none!important}
+.categories .category:first-child{display:none!important}
+.categories .category:nth-child(n+10){display:none!important}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:650px){.categories .category{min-height:clamp(82px,21vw,112px)!important}}
+
 </style>
 </head>
 <body>
@@ -701,7 +709,7 @@ footer{padding:16px!important;text-align:center;color:#e8d7f7!important;font-wei
 <div id="geoStatus" class="muted" style="margin-top:9px">Aucune zone imposée : les annonces de toute la France sont affichées.</div>
 </section>
 
-<div class="search"><input id="searchInput" placeholder="Que recherchez-vous ? (ex : scooter, téléphone, maison...)"><button class="neon" onclick="loadListings(true)">RECHERCHER</button><button class="plain" onclick="saveCurrentSearch()">☆ Enregistrer</button></div>
+<div class="search"><input id="searchInput" placeholder="Que cherches-tu ? (ex : moto, PS5, iPhone...)"><button class="neon" onclick="loadListings(true)">RECHERCHER</button><button class="plain" onclick="saveCurrentSearch()">☆ Enregistrer</button></div>
 <div class="quick-search-tools"><button class="primary" type="button" onclick="openFiltersPage()">☷ Filtres</button><button type="button" onclick="openGeoPage()">📍 Autour de moi</button><button type="button" onclick="saveCurrentSearch()">☆ Sauvegarder la recherche</button></div>
 <div class="miami-benefits"><div><strong>ϟ</strong><span>100%<br>Gratuit</span></div><div><strong>♢</strong><span>Annonces<br>sécurisées</span></div><div><strong>🚀</strong><span>Rapide<br>& simple</span></div><div><strong>♧</strong><span>Communauté<br>active</span></div></div>
 <div class="heading"><h2>✦ Explorer les catégories</h2><div class="line"></div></div>
