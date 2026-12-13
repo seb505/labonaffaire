@@ -880,6 +880,44 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
 .community-sendrow button{width:48px;flex:none;border:0;border-radius:13px;background:linear-gradient(120deg,#f019a6,#8434df);color:white;font-size:23px;font-weight:900;box-shadow:0 0 12px #e51cb988}
 .community-sendrow button:disabled{opacity:.55}
 .community-compose small{color:#aa96bd;font-size:10px}
+.community-tabs{display:flex;gap:8px;padding:12px 13px 0}
+.community-tab{flex:1;border:1px solid #68417d;border-radius:12px;padding:10px 8px;background:#1a142c;color:#cbb8da;font-weight:900}
+.community-tab.active{border-color:#ff5acb;background:linear-gradient(110deg,#a91482,#6830ad);color:#fff;box-shadow:0 0 12px #e51cb944}
+.community-groups-view{flex:1;min-height:0;overflow-y:auto;padding:13px;overscroll-behavior:contain}
+.community-groups-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.community-groups-toolbar strong,.community-create-form strong{display:block;color:#fff;font-size:16px}
+.community-groups-toolbar small{display:block;color:#bda9ce;font-size:11px;margin-top:3px}
+.community-groups-toolbar button,.community-create-actions button,.community-join-invite button,.community-room-head button{border:1px solid #ff5acb;border-radius:12px;padding:10px 13px;background:linear-gradient(110deg,#e817a5,#8132df);color:white;font-weight:900}
+.community-groups-list{display:grid;gap:9px}
+.community-group-card{border:1px solid #70438a;border-radius:15px;padding:12px;background:linear-gradient(130deg,#28193c,#171128);display:grid;gap:7px}
+.community-group-card h3{margin:0;color:white;font-size:15px}
+.community-group-card p{margin:0;color:#c9b8d9;font-size:12px;line-height:1.4}
+.community-group-card .meta{display:flex;justify-content:space-between;align-items:center;color:#a994bc;font-size:11px}
+.community-group-card button{border:1px solid #ff5acb;border-radius:10px;padding:9px 12px;background:#361744;color:white;font-weight:800}
+.community-group-card button.primary{background:linear-gradient(110deg,#e817a5,#8132df)}
+.community-create-form{display:grid;gap:9px;margin-bottom:13px;padding:13px;border:1px solid #b64ca6;border-radius:15px;background:#251735}
+.community-create-form input,.community-create-form select,.community-join-invite input{width:100%;min-width:0;border:1px solid #76518f;border-radius:11px;background:#100d20;color:white;padding:11px}
+.community-create-actions{display:flex;justify-content:flex-end;gap:8px}
+.community-create-actions .community-cancel{background:#21172f;border-color:#65417d}
+.community-create-form small,.community-join-invite small{color:#bda9ce;font-size:10px}
+.community-join-invite{margin-top:14px;padding:12px;border:1px solid #5b3b71;border-radius:13px;background:#1c152d}
+.community-join-invite label{display:block;color:#e8d8f1;font-weight:800;font-size:12px;margin-bottom:7px}
+.community-join-invite>div{display:flex;gap:7px}
+.community-join-invite button{flex:none;padding:9px}
+.community-room-head{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid #70438a;background:#211632}
+.community-room-head>div{flex:1;min-width:0}
+.community-room-head strong,.community-room-head small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.community-room-head strong{color:white;font-size:14px}
+.community-room-head small{color:#bda9ce;font-size:10px;margin-top:2px}
+.community-room-head button{padding:8px 10px}
+.community-group-room{flex:1;min-height:0;display:flex;flex-direction:column}
+.community-group-room .community-feed{flex:1}
+@media(max-width:650px){.community-tabs{padding-top:10px}.community-room-head{gap:6px}.community-room-head button{font-size:11px;padding:8px}}
+
+.community-invite-created{display:grid;gap:8px;padding:12px;border:1px solid #ff5acb;border-radius:13px;background:#28183b;margin-bottom:10px;color:#fff}
+.community-invite-created input{width:100%;padding:9px;border-radius:8px;background:#100d20;color:#fff;border:1px solid #76518f;font-size:11px}
+.community-invite-created button{padding:9px;border:1px solid #ff5acb;border-radius:9px;background:#8b2bc4;color:#fff;font-weight:800}
+
 @media(max-width:650px){
  .miami-header .top{grid-template-columns:38px minmax(0,1fr) 126px!important;gap:5px!important}
  .header-tools{grid-column:3!important;grid-row:1!important;width:126px!important;justify-content:flex-end!important;gap:6px!important}
@@ -1026,13 +1064,40 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
    <div><div class="community-kicker">✦ BAZARAMA SOCIAL</div><h2 id="communityTitle">Communauté Bazarama</h2><div class="community-status"><i id="communityStatusDot"></i><span id="communityStatusText">Connexion…</span><b id="communityOnline">0 en ligne</b></div></div>
    <button type="button" class="community-close" onclick="closeCommunity()" aria-label="Fermer">×</button>
   </div>
-  <div class="community-notice">Salon public : tout le monde peut lire les messages. Évite de partager ton numéro, ton adresse ou des informations personnelles.</div>
-  <div class="community-feed" id="communityFeed" aria-live="polite"><div class="community-empty">Chargement des discussions…</div></div>
-  <form class="community-compose" id="communityForm" onsubmit="sendCommunityMessage(event)">
-   <div class="community-identity"><label for="communityNickname">Ton pseudo public</label><input id="communityNickname" maxlength="24" minlength="2" placeholder="Ex. Alex90" autocomplete="nickname" required></div>
-   <div class="community-sendrow"><input id="communityInput" maxlength="500" placeholder="Écris un message à la communauté…" autocomplete="off" required><button type="submit" id="communitySend">➤</button></div>
-   <small id="communityHint">500 caractères maximum · Respecte les autres membres.</small>
-  </form>
+  <div class="community-tabs">
+   <button type="button" class="community-tab active" id="communityTabGlobal" onclick="showCommunityView('global')">💬 Salon général</button>
+   <button type="button" class="community-tab" id="communityTabGroups" onclick="showCommunityView('groups')">👥 Groupes</button>
+  </div>
+  <div id="communityGlobalView">
+   <div class="community-notice">Salon public : tout le monde peut lire les messages. Évite de partager ton numéro, ton adresse ou des informations personnelles.</div>
+   <div class="community-feed" id="communityFeed" aria-live="polite"><div class="community-empty">Chargement des discussions…</div></div>
+   <form class="community-compose" id="communityForm" onsubmit="sendCommunityMessage(event)">
+    <div class="community-identity"><label for="communityNickname">Ton pseudo public</label><input id="communityNickname" maxlength="24" minlength="2" placeholder="Ex. Alex90" autocomplete="nickname" required></div>
+    <div class="community-sendrow"><input id="communityInput" maxlength="500" placeholder="Écris un message à la communauté…" autocomplete="off" required><button type="submit" id="communitySend">➤</button></div>
+    <small id="communityHint">500 caractères maximum · Respecte les autres membres.</small>
+   </form>
+  </div>
+  <div id="communityGroupsView" class="community-groups-view hidden">
+   <div class="community-groups-toolbar"><div><strong>Les groupes Bazarama</strong><small>Choisis ton sujet et échange avec les bonnes personnes.</small></div><button type="button" onclick="showCreateCommunityGroup()">＋ Créer</button></div>
+   <form id="communityCreateGroupForm" class="community-create-form hidden" onsubmit="createCommunityGroup(event)">
+    <strong>Créer un groupe</strong>
+    <input id="communityGroupName" maxlength="40" minlength="3" placeholder="Nom du groupe (ex. Passion moto)" required>
+    <input id="communityGroupDescription" maxlength="180" placeholder="Description (facultatif)">
+    <select id="communityGroupVisibility"><option value="public">Public · Tout le monde peut rejoindre</option><option value="private">Privé · Invitation nécessaire</option></select>
+    <div class="community-create-actions"><button type="button" class="community-cancel" onclick="hideCreateCommunityGroup()">Annuler</button><button type="submit" id="communityCreateGroupButton">Créer le groupe</button></div>
+    <small id="communityCreateHint">La création de groupe nécessite un compte Bazarama.</small>
+   </form>
+   <div id="communityGroupsList" class="community-groups-list"><div class="community-empty">Chargement des groupes…</div></div>
+   <div class="community-join-invite"><label for="communityInviteInput">Rejoindre avec une invitation privée</label><div><input id="communityInviteInput" placeholder="Colle le lien d’invitation"><button type="button" onclick="joinCommunityInvite()">Rejoindre</button></div><small id="communityInviteHint">Les groupes privés sont accessibles uniquement sur invitation.</small></div>
+  </div>
+  <div id="communityGroupRoom" class="community-group-room hidden">
+   <div class="community-room-head"><button type="button" onclick="backToCommunityGroups()">‹ Groupes</button><div><strong id="communityRoomName">Groupe</strong><small id="communityRoomMeta">Discussion privée au groupe</small></div><button type="button" id="communityRoomInvite" class="hidden" onclick="shareCommunityGroupInvite()">Inviter</button></div>
+   <div id="communityGroupFeed" class="community-feed" aria-live="polite"><div class="community-empty">Chargement…</div></div>
+   <form class="community-compose" onsubmit="sendCommunityGroupMessage(event)">
+    <div class="community-sendrow"><input id="communityGroupInput" maxlength="500" placeholder="Écris au groupe…" autocomplete="off" required><button type="submit" id="communityGroupSend">➤</button></div>
+    <small id="communityGroupHint">Messages visibles uniquement par les membres du groupe.</small>
+   </form>
+  </div>
  </div>
 </section>
 <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
@@ -1595,6 +1660,150 @@ async function sendCommunityMessage(event){
  $("communityInput").focus({preventScroll:true});
 }
 
-async function start(){fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
+
+/* Groupes communautaires Bazarama : salons publics/privés, adhésion et messages temps réel */
+let communityGroupChannel=null,communityCurrentGroup=null,communityGroupMessages=[],communityGroupInviteCode=null,communityGroupsCache=[];
+function communityGroupNickname(){
+ const n=(currentUser?.user_metadata?.display_name||communityNickname||currentUser?.email?.split("@")[0]||"Membre").trim().replace(/[\\u0000-\\u001f\\u007f]/g,"").slice(0,24);
+ return n.length>=2?n:"Membre";
+}
+function showCommunityView(view){
+ const groups=view==="groups";
+ $("communityTabGlobal").classList.toggle("active",!groups);
+ $("communityTabGroups").classList.toggle("active",groups);
+ $("communityGlobalView").classList.toggle("hidden",groups);
+ $("communityGroupsView").classList.toggle("hidden",!groups);
+ $("communityGroupRoom").classList.add("hidden");
+ if(groups)loadCommunityGroups();
+ else if(!communityChannel)initCommunityChat();
+}
+function showCreateCommunityGroup(){
+ if(!currentUser){$("communityCreateHint").textContent="Connecte-toi à ton compte Bazarama pour créer ou rejoindre des groupes.";showAccount();return}
+ $("communityCreateGroupForm").classList.remove("hidden");
+ $("communityGroupName").focus();
+}
+function hideCreateCommunityGroup(){$("communityCreateGroupForm").classList.add("hidden")}
+async function createCommunityGroup(event){
+ event.preventDefault();
+ if(!currentUser){showAccount();return}
+ const name=$("communityGroupName").value.trim(),description=$("communityGroupDescription").value.trim(),visibility=$("communityGroupVisibility").value;
+ const code=visibility==="private"?(crypto.randomUUID?crypto.randomUUID()+crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)):null;
+ const btn=$("communityCreateGroupButton");btn.disabled=true;btn.textContent="Création…";
+ const {data,error}=await db.rpc("create_community_group",{p_name:name,p_description:description,p_visibility:visibility,p_invite_code:code,p_nickname:communityGroupNickname()});
+ btn.disabled=false;btn.textContent="Créer le groupe";
+ if(error){$("communityCreateHint").textContent=error.message;return}
+ $("communityGroupName").value="";$("communityGroupDescription").value="";hideCreateCommunityGroup();
+ communityGroupInviteCode=code;
+ await loadCommunityGroups();
+ if(visibility==="private"){
+   const invite=buildCommunityInvite(data,code);
+   $("communityCreateHint").textContent="Groupe privé créé. Partage ce lien uniquement avec les personnes que tu souhaites inviter.";
+   showCommunityView("groups");
+   $("communityGroupsList").insertAdjacentHTML("afterbegin",'<div class="community-invite-created"><strong>🔐 Ton invitation privée</strong><input readonly value="'+esc(invite)+'" id="communityCreatedInvite"><button type="button" onclick="copyCommunityInvite()">Copier le lien</button></div>');
+ }else{
+   await openCommunityGroup(data);
+ }
+}
+function buildCommunityInvite(groupId,code){
+ const u=new URL(location.href);u.searchParams.set("community_group",groupId);u.searchParams.set("community_invite",code);return u.toString();
+}
+async function copyCommunityInvite(){
+ const el=$("communityCreatedInvite");if(!el)return;
+ try{await navigator.clipboard.writeText(el.value);$("communityCreateHint").textContent="Lien copié. Tu peux l'envoyer aux membres que tu veux inviter."}
+ catch(e){el.focus();el.select();$("communityCreateHint").textContent="Sélectionne et copie le lien affiché."}
+}
+async function loadCommunityGroups(){
+ const list=$("communityGroupsList");if(!list)return;
+ list.innerHTML='<div class="community-empty">Chargement des groupes…</div>';
+ const {data,error}=await db.from("community_groups").select("id,name,description,visibility,owner_id,created_at").order("created_at",{ascending:false}).limit(80);
+ if(error){list.innerHTML='<div class="community-empty">Impossible de charger les groupes pour le moment.</div>';console.error("Groupes Bazarama:",error.message);return}
+ let memberships=[];
+ if(currentUser){
+   const m=await db.from("community_group_members").select("group_id,role").eq("user_id",currentUser.id);
+   if(m.error)console.warn(m.error.message);else memberships=m.data||[];
+ }
+ communityGroupsCache=(data||[]).map(g=>({...g,membership:memberships.find(m=>m.group_id===g.id)||null}));
+ if(!communityGroupsCache.length){list.innerHTML='<div class="community-empty">Aucun groupe pour le moment.<br>Crée le premier groupe Bazarama ! ✨</div>';return}
+ list.innerHTML=communityGroupsCache.map(g=>{
+   const joined=!!g.membership,kind=g.visibility==="private"?"🔒 Privé":"🌐 Public";
+   const action=!currentUser?'<button onclick="showAccount()">Se connecter</button>':joined?'<button class="primary" onclick="openCommunityGroup(\''+g.id+'\')">Ouvrir le groupe</button>':g.visibility==="public"?'<button class="primary" onclick="joinCommunityGroup(\''+g.id+'\')">Rejoindre</button>':'';
+   const owner=g.owner_id===currentUser?.id;
+   const invite=joined&&owner&&g.visibility==="private"?'<button onclick="shareCommunityGroupInvite(\''+g.id+'\')">Inviter des membres</button>':"";
+   return '<article class="community-group-card"><div class="meta"><span>'+kind+'</span><span>'+(joined?'✓ Membre':'')+'</span></div><h3>'+esc(g.name)+'</h3><p>'+esc(g.description||"Aucune description.")+'</p><div class="meta"><span>'+(owner?'Ton groupe':joined?'Tu as rejoint ce groupe':'Groupe Bazarama')+'</span><span>'+(g.visibility==="private"?"Sur invitation":"Accès libre")+'</span></div><div style="display:flex;gap:7px;flex-wrap:wrap">'+action+invite+'</div></article>';
+ }).join("");
+}
+async function joinCommunityGroup(groupId,inviteCode=null){
+ if(!currentUser){showAccount();return}
+ const {error}=await db.rpc("join_community_group",{p_group_id:groupId,p_invite_code:inviteCode,p_nickname:communityGroupNickname()});
+ if(error){alert(error.message);return}
+ await loadCommunityGroups();await openCommunityGroup(groupId);
+}
+async function joinCommunityInvite(){
+ if(!currentUser){$("communityInviteHint").textContent="Connecte-toi pour utiliser une invitation.";showAccount();return}
+ const raw=$("communityInviteInput").value.trim();let u;
+ try{u=new URL(raw,location.href)}catch(e){$("communityInviteHint").textContent="Lien d’invitation invalide.";return}
+ const groupId=u.searchParams.get("community_group"),code=u.searchParams.get("community_invite");
+ if(!groupId||!code){$("communityInviteHint").textContent="Ce lien ne contient pas d’invitation Bazarama valide.";return}
+ const {error}=await db.rpc("join_community_group",{p_group_id:groupId,p_invite_code:code,p_nickname:communityGroupNickname()});
+ if(error){$("communityInviteHint").textContent=error.message;return}
+ $("communityInviteInput").value="";$("communityInviteHint").textContent="Tu as rejoint le groupe !";
+ await loadCommunityGroups();await openCommunityGroup(groupId);
+}
+async function handlePendingCommunityInvite(){
+ const u=new URL(location.href),groupId=u.searchParams.get("community_group"),code=u.searchParams.get("community_invite");
+ if(!groupId||!code||!currentUser)return;
+ const {error}=await db.rpc("join_community_group",{p_group_id:groupId,p_invite_code:code,p_nickname:communityGroupNickname()});
+ u.searchParams.delete("community_group");u.searchParams.delete("community_invite");history.replaceState({}, "",u.toString());
+ if(error){console.warn("Invitation Bazarama:",error.message);return}
+ $("communityModal").classList.add("open");document.body.style.overflow="hidden";showCommunityView("groups");await loadCommunityGroups();await openCommunityGroup(groupId);
+}
+async function openCommunityGroup(groupId){
+ if(!currentUser){showAccount();return}
+ const group=communityGroupsCache.find(g=>g.id===groupId)||(await db.from("community_groups").select("id,name,description,visibility,owner_id").eq("id",groupId).maybeSingle()).data;
+ if(!group)return;
+ const membership=await db.from("community_group_members").select("group_id,role").eq("group_id",groupId).eq("user_id",currentUser.id).maybeSingle();
+ if(!membership.data){$("communityInviteHint").textContent="Rejoins ce groupe avant d’ouvrir ses messages.";return}
+ communityCurrentGroup={...group,role:membership.data.role};communityGroupMessages=[];
+ $("communityGroupsView").classList.add("hidden");$("communityGlobalView").classList.add("hidden");$("communityGroupRoom").classList.remove("hidden");
+ $("communityRoomName").textContent=group.name;$("communityRoomMeta").textContent=group.visibility==="private"?"Groupe privé · Membres uniquement":"Groupe public · Membres uniquement";
+ $("communityRoomInvite").classList.toggle("hidden",!(membership.data.role==="owner"&&group.visibility==="private"));
+ $("communityGroupFeed").innerHTML='<div class="community-empty">Chargement des messages…</div>';
+ if(communityGroupChannel){await db.removeChannel(communityGroupChannel);communityGroupChannel=null}
+ const {data,error}=await db.from("community_group_messages").select("id,group_id,user_id,nickname,body,created_at").eq("group_id",groupId).order("created_at",{ascending:false}).limit(80);
+ if(error){$("communityGroupFeed").innerHTML='<div class="community-empty">Impossible de charger les messages du groupe.</div>';console.error(error.message);return}
+ communityGroupMessages=(data||[]).reverse();renderCommunityGroupMessages();
+ communityGroupChannel=db.channel("bazarama-group-"+groupId)
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"community_group_messages",filter:"group_id=eq."+groupId},payload=>addCommunityGroupMessage(payload.new))
+ .subscribe(status=>{if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")$("communityGroupHint").textContent="Connexion interrompue. Réessaie d’ouvrir le groupe."});
+}
+function renderCommunityGroupMessages(){
+ const feed=$("communityGroupFeed");if(!feed)return;
+ if(!communityGroupMessages.length){feed.innerHTML='<div class="community-empty">Ce groupe vient d’ouvrir ses portes.<br>Lance la première discussion ! ✨</div>';return}
+ feed.innerHTML=communityGroupMessages.map(m=>'<article class="community-message '+(m.user_id===currentUser?.id?'mine':'')+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");feed.scrollTop=feed.scrollHeight;
+}
+function addCommunityGroupMessage(m){
+ if(!m||communityGroupMessages.some(x=>x.id===m.id))return;
+ communityGroupMessages.push(m);communityGroupMessages.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));if(communityGroupMessages.length>100)communityGroupMessages=communityGroupMessages.slice(-100);renderCommunityGroupMessages();
+}
+async function sendCommunityGroupMessage(event){
+ event.preventDefault();if(!currentUser||!communityCurrentGroup)return;
+ const body=$("communityGroupInput").value.trim();if(!body||body.length>500)return;
+ const button=$("communityGroupSend");button.disabled=true;
+ const {data,error}=await db.from("community_group_messages").insert({group_id:communityCurrentGroup.id,user_id:currentUser.id,nickname:communityGroupNickname(),body}).select("id,group_id,user_id,nickname,body,created_at").single();
+ button.disabled=false;
+ if(error){$("communityGroupHint").textContent="Message non envoyé : "+error.message;return}
+ addCommunityGroupMessage(data);$("communityGroupInput").value="";$("communityGroupHint").textContent="Message envoyé en direct.";
+}
+async function backToCommunityGroups(){
+ if(communityGroupChannel){await db.removeChannel(communityGroupChannel);communityGroupChannel=null}
+ communityCurrentGroup=null;$("communityGroupRoom").classList.add("hidden");$("communityGroupsView").classList.remove("hidden");await loadCommunityGroups();
+}
+async function shareCommunityGroupInvite(groupId){
+ const groupIdToShare=groupId||communityCurrentGroup?.id;if(!groupIdToShare)return;
+ const code=communityGroupInviteCode||((crypto.randomUUID?crypto.randomUUID()+crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)));
+ const {error}=await db.from("private.community_group_invites").select("*").limit(1);
+ if(error){alert("Pour des raisons de sécurité, seul le lien privé créé avec le groupe est disponible. Utilise le lien affiché lors de la création.");return}
+}
+async function start(){fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
 </script>
 </body></html>
