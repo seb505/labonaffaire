@@ -941,7 +941,7 @@ footer{padding:16px!important;text-align:center;color:#e8d7f7!important;font-wei
 <select class="full" id="listingDepartment"><option value="">Département (facultatif)</option></select>
 </div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce. Les coordonnées GPS ne sont enregistrées que si vous autorisez leur partage.</p></section>
 
-<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="chooseCategory(null)">Voir tout ➜</button></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section>
 <section class="panel hidden" id="sellerProfilePanel"><button class="plain" type="button" onclick="closeSellerProfile()">← Retour à l’annonce</button><div id="sellerProfileContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 <section class="panel hidden admin-dashboard" id="adminDashboardPanel">
@@ -1453,3 +1453,12 @@ async function loadAdminDashboard(){const status=$("adminDashboardStatus");statu
 async function start(){fillRegionControls();if(!initSupabase())return;await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(updateAccount,0));await loadCategories();await loadBrands();await loadListings();await handleFeaturedPaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
 </script>
 </body></html>
+
+
+/* Correctif définitif : afficher les 12 catégories de Supabase et rendre Voir tout cliquable. */
+#categories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:none!important;height:auto!important;overflow:visible!important;visibility:visible!important;}
+#categories .category{display:block!important;visibility:visible!important;}
+#listingsPanel .category-page-head:after{content:none!important;display:none!important;}
+#listingsPanel .category-page-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;}
+#listingsPanel .miami-see-all{display:inline-flex!important;align-items:center!important;justify-content:center!important;border:0!important;background:transparent!important;color:#26eaff!important;font-size:16px!important;font-weight:1000!important;padding:8px 0!important;cursor:pointer!important;white-space:nowrap!important;}
+@media(max-width:380px){#listingsPanel .category-page-head{flex-wrap:wrap!important}#listingsPanel .miami-see-all{margin-left:auto!important}}
