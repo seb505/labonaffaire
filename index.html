@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100d29">
+<meta property="og:url" content="https://bazarama.fr/">
 <link rel="preconnect" href="https://rwxduaestfqqbybbhxbf.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="//images.unsplash.com">
 <title>BAZARAMA | Achetez. Vendez. Trouvez.</title>
+<link rel="canonical" href="https://bazarama.fr/">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--n:#a6ff00;--g:#20d400;--d:#041a08;--ink:#10210d;--p:#efffe9;--muted:#60715b}
@@ -1356,7 +1358,7 @@ async function updateAccount(){
   $("settingsEmail").value=currentUser.email||"";
  }
 }
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://seb505.github.io/labonaffaire/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama.fr/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
 async function saveProfileSettings(){
  if(!currentUser){alert("Connectez-vous d'abord.");return}
  const display_name=$("settingsDisplayName").value.trim();
@@ -1392,7 +1394,7 @@ async function sendPasswordReset(){
  if(!db){alert("Le service de compte n'est pas disponible.");return}
  const email=$("email").value.trim();
  if(!email){alert("Saisissez d'abord votre adresse e-mail dans le champ de connexion.");return}
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://seb505.github.io/labonaffaire/"});
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://bazarama.fr/"});
  if(error){alert("Impossible d'envoyer le lien : "+error.message);return}
  alert("Si cette adresse correspond à un compte, un e-mail de réinitialisation vient d'être envoyé. Vérifiez aussi vos courriers indésirables.");
 }
