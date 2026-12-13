@@ -1608,7 +1608,7 @@ function openCommunity(){
  $("communityInput").focus({preventScroll:true});
  initCommunityChat();
 }
-function closeCommunity(){$("communityModal").classList.remove("open");document.body.style.overflow=""}
+function closeCommunity(){if(communityGroupChannel){db.removeChannel(communityGroupChannel);communityGroupChannel=null}communityCurrentGroup=null;$("communityModal").classList.remove("open");document.body.style.overflow=""}
 function setCommunityStatus(online,connected){
  $("communityStatusDot").classList.toggle("connected",!!connected);
  $("communityStatusText").textContent=connected?"Connecté en direct":"Reconnexion…";
@@ -1668,6 +1668,7 @@ function communityGroupNickname(){
  return n.length>=2?n:"Membre";
 }
 function showCommunityView(view){
+ if(communityGroupChannel){db.removeChannel(communityGroupChannel);communityGroupChannel=null}communityCurrentGroup=null;
  const groups=view==="groups";
  $("communityTabGlobal").classList.toggle("active",!groups);
  $("communityTabGroups").classList.toggle("active",groups);
