@@ -960,7 +960,28 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
  #communityGlobalView{height:0!important;flex:1 1 0!important}
  #communityGlobalView>.community-compose{padding-bottom:calc(10px + env(safe-area-inset-bottom) + 4px)!important}
 }
-.growth-hub{margin:22px 0;padding:22px;border:1px solid #9866c4;border-radius:22px;background:linear-gradient(145deg,#241333,#100d25);color:#fff}.growth-hub h2{color:#ff83db}.growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.growth-grid article{padding:16px;border:1px solid #61447e;border-radius:16px;background:#211735}.growth-grid p{color:#ddd0e9;font-size:14px}.growth-grid button{border:0;border-radius:30px;padding:10px 14px;background:linear-gradient(100deg,#e414a4,#7437ec);color:white;font-weight:bold}@media(max-width:650px){.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.growth-grid{grid-template-columns:1fr}}</style>
+.growth-hub{margin:22px 0;padding:22px;border:1px solid #9866c4;border-radius:22px;background:linear-gradient(145deg,#241333,#100d25);color:#fff}.growth-hub h2{color:#ff83db}.growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.growth-grid article{padding:16px;border:1px solid #61447e;border-radius:16px;background:#211735}.growth-grid p{color:#ddd0e9;font-size:14px}.growth-grid button{border:0;border-radius:30px;padding:10px 14px;background:linear-gradient(100deg,#e414a4,#7437ec);color:white;font-weight:bold}@media(max-width:650px){.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.growth-grid{grid-template-columns:1fr}}
+/* BAZARAMA_INTERACTION_RECOVERY: les panneaux fermes ne doivent jamais bloquer les clics */
+#communityModal:not(.open),
+#searchResultsOverlay:not(.open),
+#photoLightbox:not(.open),
+#contactModal:not(.open),
+#aiPanel:not(.open),
+#memberMenu:not(.open){
+ display:none!important;
+ pointer-events:none!important;
+}
+#communityModal.open,
+#searchResultsOverlay.open,
+#photoLightbox.open,
+#contactModal.open,
+#aiPanel.open,
+#memberMenu.open{pointer-events:auto!important}
+header.miami-header,.miami-header .top,.miami-header .menu-trigger{
+ pointer-events:auto!important;
+}
+.miami-header{z-index:10081!important}
+</style>
 </head>
 <body>
 <header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo">Bazarama</div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
