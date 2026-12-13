@@ -519,7 +519,7 @@ footer{color:#e9ddff}
 html,body{background:#100d29;color:#fff}
 body{background:radial-gradient(ellipse at 50% 0%,#3a155c 0,#17102e 44%,#0d1026 100%);background-attachment:fixed}
 header.miami-header{position:absolute!important;top:0;left:0;right:0;z-index:100;background:linear-gradient(180deg,#10091b9c,transparent);border:0;box-shadow:none;padding:12px 18px 0}
-.miami-header .top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;min-height:54px}
+.miami-header .top{display:grid;grid-template-columns:48px minmax(0,1fr) 136px;align-items:center;gap:8px;min-height:54px}
 .miami-header .logo{grid-column:2;text-align:center;font-size:clamp(29px,7vw,54px);font-style:italic;font-weight:1000;letter-spacing:-2px;color:#fff;text-shadow:3px 4px 0 #111,0 0 8px #fff,0 0 18px #ff22b9;white-space:nowrap}
 .miami-header .logo:after{content:".fr";color:#ff35c3;text-shadow:0 0 12px #ff35c3}
 .miami-header .menu-trigger,.miami-header .account-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#150d2b88;border:1.5px solid #fff;box-shadow:0 0 12px #ff2bbf55;font-size:23px;padding:0}
@@ -849,7 +849,7 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
 
 /* Communauté publique BAZARAMA */
 .header-tools{display:flex;align-items:center;gap:8px}
-.community-trigger{width:36px;height:36px;display:grid;place-items:center;border:1px solid #ff5acb;border-radius:50%;background:#211333;color:#ff65d2;font-size:23px;line-height:1;box-shadow:0 0 12px #ed22b588}
+.community-trigger{min-width:108px;height:38px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border:1px solid #ff5acb;border-radius:999px;background:linear-gradient(110deg,#32113e,#211333);color:#fff;font-size:12px;font-weight:900;line-height:1;white-space:nowrap;box-shadow:0 0 12px #ed22b588}.community-trigger-icon{font-size:19px;line-height:1;color:#ff65d2}.community-trigger-label{font-size:11px;letter-spacing:.1px}
 .community-trigger:active{transform:scale(.94)}
 .community-modal{display:none;position:fixed;inset:0;z-index:10080;background:#080516d9;backdrop-filter:blur(8px);padding:16px;align-items:center;justify-content:center}
 .community-modal.open{display:flex}
@@ -881,10 +881,10 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
 .community-sendrow button:disabled{opacity:.55}
 .community-compose small{color:#aa96bd;font-size:10px}
 @media(max-width:650px){
- .miami-header .top{grid-template-columns:42px minmax(0,1fr) 78px!important}
- .header-tools{grid-column:3!important;grid-row:1!important;width:78px!important;justify-content:flex-end!important;gap:7px!important}
- .community-trigger{width:34px;height:34px;font-size:21px}
- .miami-header .account-orb{width:34px!important;height:34px!important;min-width:34px!important}
+ .miami-header .top{grid-template-columns:38px minmax(0,1fr) 126px!important;gap:5px!important}
+ .header-tools{grid-column:3!important;grid-row:1!important;width:126px!important;justify-content:flex-end!important;gap:6px!important}
+ .community-trigger{min-width:88px;height:34px;padding:0 7px!important;gap:4px!important;font-size:11px!important}\n .community-trigger-icon{font-size:17px!important}.community-trigger-label{font-size:10px!important}
+ .miami-header .account-orb{width:30px!important;height:30px!important;min-width:30px!important}
  .community-modal{padding:0;align-items:stretch}
  .community-window{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
  .community-head{padding-top:calc(14px + env(safe-area-inset-top))}
@@ -894,7 +894,7 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
 </style>
 </head>
 <body>
-<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo">Bazarama</div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Communauté Bazarama" onclick="openCommunity()">☷</button><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
+<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo">Bazarama</div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
 <div class="actions" aria-hidden="true"></div></header>
 <main>
 <section class="hero" aria-label="Bazarama à Miami"><div class="hero-scene-brand">Bazarama.fr</div><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
