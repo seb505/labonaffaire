@@ -944,6 +944,22 @@ body.app-page-mode.home-page-mode main>#categories{display:grid!important}
  #communityGlobalView,#communityGroupRoom{min-height:0}
  .community-feed,.community-groups-view{overscroll-behavior-y:contain}
 }
+
+/* Correctif structurel mobile salon : zone messages + saisie toujours visible */
+.community-window{min-height:0!important}
+#communityGlobalView{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;flex:1 1 0!important;min-height:0!important;height:0;overflow:hidden}
+#communityGlobalView.hidden{display:none!important}
+#communityGlobalView>.community-notice{min-height:0}
+#communityGlobalView>.community-feed{height:100%;min-height:0!important;max-height:none!important;overflow-y:scroll!important;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#communityGlobalView>.community-compose{display:grid!important;position:relative!important;flex:none!important;min-height:max-content;z-index:5;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#communityGroupRoom{flex:1 1 0!important;min-height:0!important;height:0;overflow:hidden}
+#communityGroupRoom>.community-feed{min-height:0!important;overflow-y:scroll!important;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+@media(max-width:650px){
+ .community-modal{position:fixed!important;inset:0!important;height:100dvh!important;height:100svh!important;padding:0!important;overflow:hidden!important}
+ .community-window{display:flex!important;flex-direction:column!important;width:100%!important;height:100dvh!important;height:100svh!important;max-height:100dvh!important;max-height:100svh!important;min-height:0!important;overflow:hidden!important}
+ #communityGlobalView{height:0!important;flex:1 1 0!important}
+ #communityGlobalView>.community-compose{padding-bottom:calc(10px + env(safe-area-inset-bottom) + 4px)!important}
+}
 </style>
 </head>
 <body>
