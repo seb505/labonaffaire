@@ -838,6 +838,14 @@ footer{padding:16px!important;text-align:center;color:#e8d7f7!important;font-wei
  .hero p{font-size:clamp(13px,3.5vw,16px)!important}
 }
 
+
+/* FIX NAVIGATION : Accueil réaffiche réellement le haut de page et les catégories */
+body.app-page-mode.home-page-mode main>.hero{display:flex!important}
+body.app-page-mode.home-page-mode main>.search{display:flex!important}
+body.app-page-mode.home-page-mode main>.quick-search-tools{display:flex!important}
+body.app-page-mode.home-page-mode main>.heading{display:flex!important}
+body.app-page-mode.home-page-mode main>#categories{display:grid!important}
+@media(max-width:650px){body.app-page-mode.home-page-mode main>.search{display:grid!important}}
 </style>
 </head>
 <body>
@@ -1024,6 +1032,7 @@ function showPublish(){setMobileNav("publish");$("publishPanel").classList.toggl
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
 function mobileNavigate(where){
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
+ document.body.classList.toggle("home-page-mode",where==="search");
  document.body.classList.add("app-page-mode");
  closeSearchResults();
  const ids=["accountPanel","publishPanel","detailPanel","memberArea","filterPanel","geoPanel"];
@@ -1031,13 +1040,7 @@ function mobileNavigate(where){
  const homeParts=[document.querySelector(".hero"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")];
  homeParts.forEach(el=>{if(el)el.classList.add("hidden")});
  if(where==="search"){
-   homeParts.forEach(el=>{if(el)el.classList.remove("hidden")});
-   selectedCategory=null;
-   $("listingsPanel").classList.remove("hidden");
-   setMobileNav("search");
-   $("listingsHeading").textContent="🔥 Toutes les annonces";
-   window.scrollTo({top:0,behavior:"instant"});
-   loadListings();
+   goHome();
    return;
  }
  $("listingsPanel").classList.add("hidden");
@@ -1437,7 +1440,7 @@ async function handleFeaturedPaymentReturn(){
  }
  url.searchParams.delete("payment");history.replaceState({},"",url);
 }
-function goHome(){$("adminDashboardPanel")?.classList.add("hidden");$("sellerProfilePanel")?.classList.add("hidden");closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;filtersPageActive=false;geoPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🌴 Dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"});loadBrands();loadLatestListings()}
+function goHome(){document.body.classList.add("app-page-mode","home-page-mode");setMobileNav("search");$("adminDashboardPanel")?.classList.add("hidden");$("sellerProfilePanel")?.classList.add("hidden");closeMemberMenu();closeListingDetail(false);closeMemberSection();categoryPageActive=false;filtersPageActive=false;geoPageActive=false;selectedCategory=null;$("listingsHeading").textContent="🌴 Dernières annonces";$("categoryBackButton").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"instant"});loadBrands();loadLatestListings()}
 
 async function addFavorite(id){if(!db||!currentUser){alert("Connectez-vous pour ajouter un favori.");showAccount();return}const {error}=await db.from("favorites").upsert({user_id:currentUser.id,listing_id:id});if(error)alert("Impossible d'ajouter ce favori : "+error.message);else alert("Annonce ajoutée aux favoris !")}
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")loadListings(true)});
