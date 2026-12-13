@@ -1495,28 +1495,9 @@ function closeMemberMenu(){$("memberMenu").classList.remove("open")}
 /* BAZARAMA_GROWTH_V1 */
 async function saveSearchAlert(){
  if(!requireMember())return;
- const filters={
-  term:$("searchInput").value.trim(),
-  category:selectedCategory===null?"":String(selectedCategory),
-  min:$("minPrice").value.trim(),
-  max:$("maxPrice").value.trim(),
-  region:$("regionSelect").value,
-  department:$("departmentSelect").value,
-  city:$("geoCity").value.trim()
- };
- if(!Object.values(filters).some(v=>String(v||"").trim())){
-  const term=prompt("Quelle recherche veux-tu surveiller ?\\nExemple : moto, iPhone, canapé…");
-  if(term===null)return;
-  filters.term=term.trim();
- }
- if(!Object.values(filters).some(v=>String(v||"").trim()))return alert("Saisis un mot-clé ou choisis une catégorie, un prix ou une zone pour créer ton alerte.");
- const cat=categories.find(c=>String(c.id)===filters.category);
- const label=filters.term||cat?.name||filters.city||filters.department||filters.region||"Recherche enregistrée";
- try{
-  const {error}=await db.from("saved_search_alerts").insert({user_id:currentUser.id,label,filters,active:true});
-  if(error){console.error("Création alerte:",error);return alert("Impossible de créer l’alerte : "+error.message);}
-  alert("Alerte créée ! Tu la retrouveras dans Mon compte > Mes alertes.");
- }catch(error){console.error(error);alert("Une erreur a empêché la création de l’alerte. Réessaie dans un instant.");}
+ openMemberSection("favorites");
+ renderFavoritesHub("recherches");
+ toggleFavoriteSearchForm();
 }
 async function loadMyAlerts(){const box=$("memberAreaContent");box.innerHTML="<p>Chargement…</p>";const [{data:a,error:ae},{data:e,error:ee}]=await Promise.all([db.from("saved_search_alerts").select("id,label,filters,active").order("created_at",{ascending:false}),db.from("saved_search_alert_events").select("id,listing_id,read_at").order("created_at",{ascending:false}).limit(100)]);if(ae||ee)return box.textContent=(ae||ee).message;const ids=[...new Set((e||[]).map(x=>x.listing_id))];let l=[];if(ids.length){const q=await db.from("listings").select("id,title,price,city,status").in("id",ids);l=q.data||[]}const by=Object.fromEntries(l.map(x=>[x.id,x]));const aa=(a||[]).filter(x=>x.active).map(x=>"<p><b>"+esc(x.label)+"</b> <button onclick=\"deleteSearchAlert('"+x.id+"')\">Supprimer</button></p>").join("");const mm=(e||[]).filter(x=>by[x.listing_id]?.status==="active").map(x=>{const z=by[x.listing_id];return "<p>"+esc(z.title)+" · "+Number(z.price).toLocaleString("fr-FR")+" € <button onclick=\"openListingDetail('"+z.id+"')\">Voir</button></p>"}).join("");box.innerHTML="<h3>Mes alertes</h3>"+(aa||"Aucune alerte.")+"<h3>Nouvelles correspondances</h3>"+(mm||"Aucune nouvelle annonce.");const unread=(e||[]).filter(x=>!x.read_at).map(x=>x.id);if(unread.length)await db.from("saved_search_alert_events").update({read_at:new Date().toISOString()}).in("id",unread);}
 async function deleteSearchAlert(id){const {error}=await db.from("saved_search_alerts").delete().eq("id",id);if(error)alert(error.message);else loadMyAlerts();}
