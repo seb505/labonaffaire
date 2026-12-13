@@ -1728,7 +1728,7 @@ async function loadCommunityGroups(){
  if(!communityGroupsCache.length){list.innerHTML='<div class="community-empty">Aucun groupe pour le moment.<br>Crée le premier groupe Bazarama ! ✨</div>';return}
  list.innerHTML=communityGroupsCache.map(g=>{
    const joined=!!g.membership,kind=g.visibility==="private"?"🔒 Privé":"🌐 Public";
-   const action=!currentUser?'<button onclick="showAccount()">Se connecter</button>':joined?'<button class="primary" onclick="openCommunityGroup(\''+g.id+'\')">Ouvrir le groupe</button>':g.visibility==="public"?'<button class="primary" onclick="joinCommunityGroup(\''+g.id+'\')">Rejoindre</button>':'';
+   const action=!currentUser?'<button onclick="closeCommunity();showAccount()">Se connecter</button>':joined?'<button class="primary" onclick="openCommunityGroup(\''+g.id+'\')">Ouvrir le groupe</button>':g.visibility==="public"?'<button class="primary" onclick="joinCommunityGroup(\''+g.id+'\')">Rejoindre</button>':'';
    const owner=g.owner_id===currentUser?.id;
    const invite=joined&&owner&&g.visibility==="private"?'<button onclick="shareCommunityGroupInvite(\''+g.id+'\')">Inviter des membres</button>':"";
    return '<article class="community-group-card"><div class="meta"><span>'+kind+'</span><span>'+(joined?'✓ Membre':'')+'</span></div><h3>'+esc(g.name)+'</h3><p>'+esc(g.description||"Aucune description.")+'</p><div class="meta"><span>'+(owner?'Ton groupe':joined?'Tu as rejoint ce groupe':'Groupe Bazarama')+'</span><span>'+(g.visibility==="private"?"Sur invitation":"Accès libre")+'</span></div><div style="display:flex;gap:7px;flex-wrap:wrap">'+action+invite+'</div></article>';
@@ -1760,7 +1760,7 @@ async function handlePendingCommunityInvite(){
  $("communityModal").classList.add("open");document.body.style.overflow="hidden";showCommunityView("groups");await loadCommunityGroups();await openCommunityGroup(groupId);
 }
 async function openCommunityGroup(groupId){
- if(!currentUser){showAccount();return}
+ if(!currentUser){closeCommunity();showAccount();return}
  const group=communityGroupsCache.find(g=>g.id===groupId)||(await db.from("community_groups").select("id,name,description,visibility,owner_id").eq("id",groupId).maybeSingle()).data;
  if(!group)return;
  const membership=await db.from("community_group_members").select("group_id,role").eq("group_id",groupId).eq("user_id",currentUser.id).maybeSingle();
