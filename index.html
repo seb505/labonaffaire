@@ -684,7 +684,7 @@ footer{padding:16px!important;text-align:center;color:#e8d7f7!important;font-wei
 /* Alignements précis de la maquette : 8 tuiles, sans bouton "Toutes" */
 .heading{display:none!important}
 .categories .category:first-child{display:none!important}
-.categories .category:nth-child(n+10){display:none!important}
+/* Toutes les catégories actives sont désormais affichées, sans limite artificielle. */
 .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:650px){.categories .category{min-height:clamp(82px,21vw,112px)!important}}
 
