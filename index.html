@@ -1678,14 +1678,14 @@ function showCommunityView(view){
  else if(!communityChannel)initCommunityChat();
 }
 function showCreateCommunityGroup(){
- if(!currentUser){$("communityCreateHint").textContent="Connecte-toi à ton compte Bazarama pour créer ou rejoindre des groupes.";showAccount();return}
+ if(!currentUser){closeCommunity();showAccount();return}
  $("communityCreateGroupForm").classList.remove("hidden");
  $("communityGroupName").focus();
 }
 function hideCreateCommunityGroup(){$("communityCreateGroupForm").classList.add("hidden")}
 async function createCommunityGroup(event){
  event.preventDefault();
- if(!currentUser){showAccount();return}
+ if(!currentUser){closeCommunity();showAccount();return}
  const name=$("communityGroupName").value.trim(),description=$("communityGroupDescription").value.trim(),visibility=$("communityGroupVisibility").value;
  const code=visibility==="private"?(crypto.randomUUID?crypto.randomUUID()+crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)):null;
  const btn=$("communityCreateGroupButton");btn.disabled=true;btn.textContent="Création…";
@@ -1733,13 +1733,13 @@ async function loadCommunityGroups(){
  }).join("");
 }
 async function joinCommunityGroup(groupId,inviteCode=null){
- if(!currentUser){showAccount();return}
+ if(!currentUser){closeCommunity();showAccount();return}
  const {error}=await db.rpc("join_community_group",{p_group_id:groupId,p_invite_code:inviteCode,p_nickname:communityGroupNickname()});
  if(error){alert(error.message);return}
  await loadCommunityGroups();await openCommunityGroup(groupId);
 }
 async function joinCommunityInvite(){
- if(!currentUser){$("communityInviteHint").textContent="Connecte-toi pour utiliser une invitation.";showAccount();return}
+ if(!currentUser){closeCommunity();showAccount();return}
  const raw=$("communityInviteInput").value.trim();let u;
  try{u=new URL(raw,location.href)}catch(e){$("communityInviteHint").textContent="Lien d’invitation invalide.";return}
  const groupId=u.searchParams.get("community_group"),code=u.searchParams.get("community_invite");
@@ -1801,10 +1801,10 @@ async function backToCommunityGroups(){
 async function shareCommunityGroupInvite(groupId){
  const groupIdToShare=groupId||communityCurrentGroup?.id;if(!groupIdToShare)return;
  const {data,error}=await db.rpc("get_community_group_invite",{p_group_id:groupIdToShare});
- if(error||!data){$("communityGroupHint").textContent=error?.message||"Impossible de créer le lien d’invitation.";return}
+ if(error||!data){const hint=$("communityGroupHint")||$("communityInviteHint")||$("communityCreateHint");if(hint)hint.textContent=error?.message||"Impossible de créer le lien d’invitation.";return}
  const invite=buildCommunityInvite(groupIdToShare,data);
- try{await navigator.clipboard.writeText(invite);$("communityGroupHint").textContent="Lien d’invitation copié. Envoie-le aux personnes que tu souhaites inviter."}
- catch(e){$("communityGroupHint").textContent="Lien d’invitation : "+invite;alert(invite)}
+ const hint=$("communityGroupHint")||$("communityInviteHint")||$("communityCreateHint");try{await navigator.clipboard.writeText(invite);if(hint)hint.textContent="Lien d’invitation copié. Envoie-le aux personnes que tu souhaites inviter."}
+ catch(e){if(hint)hint.textContent="Lien d’invitation prêt à copier.";prompt("Copie ce lien d’invitation :",invite)}
 }
 async function start(){fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
 </script>
