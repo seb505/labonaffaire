@@ -607,13 +607,86 @@ footer{padding:20px;text-align:center;color:#e8d7f7;font-weight:800;background:#
  .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
  .mobile-bottom-nav button{font-size:10px;gap:2px}.mobile-bottom-nav button .nav-icon{font-size:23px}
 }
+
+/* MAQUETTE BAZARAMA — reproduction serrée de la référence mobile */
+:root{--miami-pink:#ff16a8;--miami-cyan:#26eaff;--miami-violet:#9b35ff;--miami-night:#100d29}
+html,body{background:#100d29!important;color:#fff!important}
+body{background:radial-gradient(ellipse at 50% 0%,#3b165d 0,#17102e 44%,#0b1027 100%)!important;background-attachment:fixed}
+header.miami-header{position:absolute!important;z-index:20;top:0;left:0;right:0;width:100%;padding:10px 18px 0!important;background:linear-gradient(180deg,#10091bc9 0%,#10091b44 75%,transparent)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.miami-header .top{display:grid!important;grid-template-columns:48px 1fr 48px!important;align-items:center;min-height:60px;max-width:none!important;gap:8px}
+.miami-header .logo{grid-column:2;text-align:center;font-size:clamp(34px,8vw,60px)!important;font-style:italic;font-weight:1000;letter-spacing:-2px;color:#fff!important;white-space:nowrap;text-shadow:3px 4px 0 #090516,0 0 10px #fff,0 0 22px #ff22b9!important}
+.miami-header .logo:before{content:"♛";position:absolute;top:-3px;left:50%;transform:translateX(-50%) translateY(-13px);font-size:27px;color:#ffd83d;text-shadow:0 0 12px #ffca31}
+.miami-header .logo:after{content:".fr";color:#ff35c3!important;text-shadow:0 0 12px #ff35c3}
+.miami-header .menu-trigger,.miami-header .account-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff!important;background:#150d2b88!important;border:1.5px solid #fff!important;box-shadow:0 0 12px #ff2bbf55;font-size:25px;padding:0}
+.miami-header .menu-trigger{grid-column:1;grid-row:1;border:0!important;background:transparent!important;box-shadow:none!important;font-size:32px}
+.header-tools{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.notification-bell{position:relative;font-size:26px;color:#fff;text-shadow:0 0 8px #fff}
+.notification-bell i{position:absolute;right:-8px;top:-8px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ff174f;color:#fff;font-size:12px;font-style:normal;font-weight:900;border:1px solid #fff}
+.miami-header .actions{display:none!important}
+.member-menu{top:64px!important;background:#1a1235f5!important;border:1px solid #ff46c9!important;box-shadow:0 12px 35px #08051acc!important}
+main{width:100%!important;max-width:1180px!important;padding:0 0 25px!important;margin:0 auto!important}
+.hero{height:clamp(560px,160vw,720px)!important;min-height:560px!important;margin:0!important;border:0!important;border-radius:0 0 24px 24px!important;overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(0deg,#100d29 0%,#100d2900 33%,#100d2920 100%),url('https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=1600&q=88') center 43%/cover no-repeat!important;box-shadow:0 12px 34px #06031399!important}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10071d20 0%,transparent 42%,#100d2950 75%,#100d29 100%)!important;z-index:0}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,#ff21b7,#9a35ff,#20e9ff);z-index:1}
+.hero-scene-brand{position:absolute;left:5%;right:5%;top:43%;transform:translateY(-50%);z-index:2;text-align:center;font-size:clamp(40px,10vw,76px);font-weight:1000;font-style:italic;letter-spacing:-2px;color:#fff;text-shadow:4px 5px 0 #080516,0 0 12px #fff,0 0 24px #ff2bbf;white-space:nowrap}
+.hero-copy{position:absolute!important;z-index:2!important;left:5%!important;right:5%!important;bottom:24px!important;width:auto!important;margin:0!important;padding:0!important;text-align:center!important}
+.hero h1{font-size:clamp(27px,7vw,46px)!important;line-height:1!important;letter-spacing:-1px;color:#fff!important;text-shadow:3px 4px 0 #080516,0 0 12px #ff3bcf!important;margin:0 0 8px!important}
+.hero h1:after{content:"";display:block;width:55%;height:6px;margin:9px auto 0;background:linear-gradient(90deg,transparent,#ff1bb4,#8d32ff,transparent);transform:skewX(-25deg)}
+.hero p{font-size:clamp(15px,3.8vw,23px)!important;font-weight:1000;font-style:italic;color:#fff!important;letter-spacing:1px;text-shadow:0 2px 9px #080516!important;margin:0}
+.hero p b{color:#ff2bbd}
+.search{position:relative;z-index:4;display:flex;width:92%!important;margin:-20px auto 10px!important;padding:6px!important;border-radius:999px!important;background:#fff!important;border:2px solid #ff42c5!important;box-shadow:0 0 12px #ff27bbaa,0 0 26px #a438ff55!important;gap:4px!important}
+.search input{min-width:0;flex:1;background:transparent!important;border:0!important;border-radius:999px!important;color:#211638!important;font-size:15px!important;padding:11px 13px!important}
+.search input::placeholder{color:#6b6378!important}
+.search .neon{min-width:46px!important;width:48px;height:46px;padding:0!important;border-radius:50%!important;font-size:0!important;position:relative}
+.search .neon:after{content:"⌕";font-size:31px;line-height:1;color:white}
+.search .plain{display:none!important}
+.quick-search-tools{display:none!important}
+.miami-benefits{width:94%;margin:12px auto 23px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:center}
+.miami-benefits>div{display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 6px;border-right:1px solid #ff42c9}
+.miami-benefits>div:last-child{border:0}
+.miami-benefits strong{font-size:clamp(23px,5vw,36px);color:#ff50ce;text-shadow:0 0 12px #ff2bbf}
+.miami-benefits span{font-size:clamp(9px,2.1vw,15px);font-weight:900;line-height:1.1;color:#fff}
+.heading{margin:17px 4% 12px!important;color:#fff!important;display:flex;align-items:center;gap:10px}
+.heading h2{font-size:clamp(22px,5vw,32px)!important;font-style:italic;font-weight:1000;color:#fff!important;text-shadow:0 0 12px #ff3bc4!important;white-space:nowrap}
+.heading .line{height:3px!important;flex:1;background:linear-gradient(90deg,#ff22b8,#8e3cff,#23dff7,transparent)!important;box-shadow:0 0 9px #ff2bbf}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:0 3% 18px!important}
+.category{min-height:clamp(82px,21vw,135px)!important;border:2px solid #ff5acb!important;border-radius:15px!important;background:var(--img) center/cover no-repeat!important;box-shadow:0 0 9px #ff2bbf77,0 5px 15px #05031388!important;overflow:hidden}
+.category:after{background:linear-gradient(0deg,#0d0820ed 0%,#0d082000 88%)!important}
+.category.active,.category:hover{border-color:#28eaff!important;box-shadow:0 0 13px #ff2bbf,0 0 20px #28eaff66!important}
+.cat-label{position:absolute;inset:auto 0 0!important;display:flex;justify-content:center;align-items:center;text-align:center;padding:7px 3px!important;background:transparent!important;color:#fff!important;font-size:clamp(9px,2.2vw,15px)!important;font-weight:1000;text-shadow:0 2px 5px #000!important}
+.cat-icon{display:none!important}
+#listingsPanel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 20px!important;margin:0!important}
+#listingsPanel .category-page-head{display:flex;align-items:center;justify-content:space-between;margin:16px 4% 11px!important}
+#listingsHeading{margin:0!important;color:#fff!important;font-size:clamp(22px,5vw,32px)!important;font-style:italic;font-weight:1000;text-shadow:0 0 12px #ff3bc4!important}
+#listingsPanel .category-page-head:after{content:"Voir tout  ➜";color:#26eaff;font-weight:1000;white-space:nowrap}
+#listingsPanel #message{margin:0 3% 10px!important;background:#25173d!important;border:1px solid #8748b7!important;color:#fff!important}
+.listings{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:0 2.5%!important}
+.listing-feed-card{min-width:0;padding:5px!important;border:1.5px solid #c8b7ef!important;border-radius:15px!important;background:linear-gradient(150deg,#24183d,#111128)!important;box-shadow:0 5px 16px #050313aa,0 0 9px #ff2bbf33!important}
+.listing-feed-card .listing-photo-link{height:clamp(100px,29vw,220px)!important;border:0!important;border-radius:10px!important;overflow:hidden}
+.listing-feed-card .content{padding:7px 3px 3px!important}
+.listing-feed-card .content h3{font-size:clamp(10px,2.8vw,18px)!important;line-height:1.15;color:#fff!important;margin:3px 0 5px!important}
+.listing-feed-card .price{display:inline-block;color:#fff!important;background:linear-gradient(100deg,#ff149f,#b21dff)!important;font-size:clamp(12px,3vw,20px)!important;padding:3px 8px;border-radius:999px;text-shadow:none!important}
+.listing-feed-card .feed-details,.listing-feed-card .feed-location{font-size:clamp(9px,2.1vw,13px)!important;color:#e1d7f0!important;line-height:1.2}
+.listing-feed-card .favorite-float{width:30px;height:30px;right:6px;top:6px;background:#120d25d9!important;color:#fff!important;border:1px solid #fff!important;font-size:18px}
+.panel{color:#fff!important;background:linear-gradient(145deg,#24183e,#17122e)!important;border-color:#754a9c!important}
+.panel h2,.panel h3{color:#fff!important}
+.mobile-bottom-nav{background:#100c24f5!important;border-top:1px solid #ff42c8!important;box-shadow:0 -6px 25px #050313cc,0 0 15px #ff2bbf44!important}
+.mobile-bottom-nav button{color:#e6d9f4!important}
+.mobile-bottom-nav button.active{color:#ff63d0!important;text-shadow:0 0 12px #ff2bbf}
+.mobile-bottom-nav button.active .nav-icon{color:#ff63d0!important}
+.miami-deposit-wrap{width:100%;padding:15px 5% 22px!important;background:linear-gradient(0deg,#100d29,#100d2900),url('https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=1400&q=80') center 88%/cover!important}
+.miami-deposit{width:100%;max-width:620px;display:block;margin:auto;padding:14px 18px!important;border-radius:999px!important;border:2px solid #ffb0e8!important;background:linear-gradient(100deg,#ff169f,#c31bff,#922cff)!important;color:#fff!important;font-size:clamp(18px,4.5vw,29px)!important;font-weight:1000;box-shadow:0 0 12px #ff2bbf,0 0 28px #b52cff88!important;text-shadow:0 2px 4px #80105e}
+footer{padding:16px!important;text-align:center;color:#e8d7f7!important;font-weight:800;background:#100d29!important}
+@media(min-width:700px){.hero{height:620px!important}.hero-copy{bottom:42px!important}.search{max-width:950px}.miami-benefits,.categories{max-width:1100px}.listings{max-width:1120px;margin:auto}}
+@media(max-width:650px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.hero{height:clamp(560px,155vw,660px)!important;min-height:560px!important;background-position:center 42%!important}.hero-scene-brand{top:43%;font-size:clamp(36px,10vw,50px)}.hero-copy{bottom:23px!important}.miami-benefits{width:96%;margin:12px auto 20px}.miami-benefits>div{gap:4px;padding:4px 3px}.miami-benefits strong{font-size:23px}.miami-benefits span{font-size:9px}.categories{gap:7px!important;margin:0 3% 18px!important}.category{min-height:clamp(78px,20vw,100px)!important;border-radius:12px!important}.cat-label{font-size:9px!important;padding:5px 2px!important}.listings{gap:7px!important;padding:0 2.5%!important}.listing-feed-card{padding:5px!important;border-radius:13px!important}.listing-feed-card .listing-photo-link{height:clamp(90px,29vw,122px)!important}.listing-feed-card .content h3{font-size:11px!important}.listing-feed-card .price{font-size:12px!important;padding:3px 6px}.listing-feed-card .feed-details,.listing-feed-card .feed-location{font-size:9px!important}.listing-feed-card .favorite-float{width:26px;height:26px;font-size:15px}.miami-deposit-wrap{padding:13px 5% 18px!important}.miami-deposit{padding:12px!important;font-size:20px!important}.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 2px calc(6px + env(safe-area-inset-bottom))!important}.mobile-bottom-nav button{font-size:10px!important;gap:2px!important}.mobile-bottom-nav button .nav-icon{font-size:23px!important}}
+
 </style>
 </head>
 <body>
-<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo">Bazarama</div><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">●</button></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
+<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo">Bazarama</div><div class="header-tools"><span class="notification-bell" aria-label="Notifications">♧<i>3</i></span><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
 <div class="actions" aria-hidden="true"></div></header>
 <main>
-<section class="hero"><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
+<section class="hero" aria-label="Bazarama à Miami"><div class="hero-scene-brand">Bazarama.fr</div><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
 
 <section class="panel hidden" id="geoPanel">
 <div class="filter-page-title"><button type="button" onclick="closeGeoPage()" aria-label="Retour">←</button><h2>📍 Où cherchez-vous ?</h2></div>
