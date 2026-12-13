@@ -1694,14 +1694,14 @@ async function createCommunityGroup(event){
  if(error){$("communityCreateHint").textContent=error.message;return}
  $("communityGroupName").value="";$("communityGroupDescription").value="";hideCreateCommunityGroup();
  communityGroupInviteCode=code;
- await loadCommunityGroups();
  if(visibility==="private"){
+   $("communityTabGlobal").classList.remove("active");$("communityTabGroups").classList.add("active");
+   $("communityGlobalView").classList.add("hidden");$("communityGroupsView").classList.remove("hidden");$("communityGroupRoom").classList.add("hidden");
+   await loadCommunityGroups();
    const invite=buildCommunityInvite(data,code);
-   $("communityCreateHint").textContent="Groupe privé créé. Partage ce lien uniquement avec les personnes que tu souhaites inviter.";
-   showCommunityView("groups");
    $("communityGroupsList").insertAdjacentHTML("afterbegin",'<div class="community-invite-created"><strong>🔐 Ton invitation privée</strong><input readonly value="'+esc(invite)+'" id="communityCreatedInvite"><button type="button" onclick="copyCommunityInvite()">Copier le lien</button></div>');
  }else{
-   await openCommunityGroup(data);
+   await loadCommunityGroups();await openCommunityGroup(data);
  }
 }
 function buildCommunityInvite(groupId,code){
@@ -1800,9 +1800,11 @@ async function backToCommunityGroups(){
 }
 async function shareCommunityGroupInvite(groupId){
  const groupIdToShare=groupId||communityCurrentGroup?.id;if(!groupIdToShare)return;
- const code=communityGroupInviteCode||((crypto.randomUUID?crypto.randomUUID()+crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)));
- const {error}=await db.from("private.community_group_invites").select("*").limit(1);
- if(error){alert("Pour des raisons de sécurité, seul le lien privé créé avec le groupe est disponible. Utilise le lien affiché lors de la création.");return}
+ const {data,error}=await db.rpc("get_community_group_invite",{p_group_id:groupIdToShare});
+ if(error||!data){$("communityGroupHint").textContent=error?.message||"Impossible de créer le lien d’invitation.";return}
+ const invite=buildCommunityInvite(groupIdToShare,data);
+ try{await navigator.clipboard.writeText(invite);$("communityGroupHint").textContent="Lien d’invitation copié. Envoie-le aux personnes que tu souhaites inviter."}
+ catch(e){$("communityGroupHint").textContent="Lien d’invitation : "+invite;alert(invite)}
 }
 async function start(){fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
 </script>
