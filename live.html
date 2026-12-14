@@ -137,7 +137,7 @@ async function requestGuest(){
  try{const {data,error}=await sb.rpc("baza_request_live_guest",{p_live_session_id:currentLive.id});if(error)throw error;
  $("guestState").textContent="Demande envoyée. En attente de l’hôte…";say("Ta demande a été envoyée.");
  if(requestPoll)clearInterval(requestPoll);
- const {data:{user:requester}}=await sb.auth.getUser();requestPoll=setInterval(async()=>{const {data:r}=await sb.from("baza_live_guest_requests").select("status").eq("live_session_id",currentLive.id).eq("requester_id",requester.id).maybeSingle();if(r?.status==="accepted"){clearInterval(requestPoll);requestPoll=null;try{const d=await api("guest-join",{liveId:currentLive.id});await room?.disconnect();await connectRoom(d,true,false);say("L’hôte a accepté ta demande. Tu as rejoint le LIVE !");}catch(e){say(e.message)}}else if(r?.status==="rejected"){clearInterval(requestPoll);requestPoll=null;$("guestState").textContent="L’hôte a refusé la demande.";}}
+ const {data:{user:requester}}=await sb.auth.getUser();requestPoll=setInterval(async()=>{const {data:r}=await sb.from("baza_live_guest_requests").select("status").eq("live_session_id",currentLive.id).eq("requester_id",requester.id).maybeSingle();if(r?.status==="accepted"){clearInterval(requestPoll);requestPoll=null;try{const d=await api("guest-join",{liveId:currentLive.id});await room?.disconnect();await connectRoom(d,true,false);$("guestPanel").classList.add("hidden");say("L’hôte a accepté ta demande. Tu as rejoint le LIVE !");}catch(e){say(e.message)}}else if(r?.status==="rejected"){clearInterval(requestPoll);requestPoll=null;$("guestState").textContent="L’hôte a refusé la demande.";}}
  ,3000);
  }catch(e){say(e.message||"Impossible d’envoyer la demande.");}
 }
