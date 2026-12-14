@@ -74,13 +74,13 @@ async function api(action,extra={}){
  const data=await res.json();if(!res.ok)throw new Error(data.error||"Erreur du service LIVE.");return data;
 }
 function attachTrack(track){if(track.kind===Track.Kind.Video){const el=track.attach();el.id="remote-video";el.autoplay=true;el.playsInline=true;el.style.cssText="width:100%;height:100%;object-fit:contain;background:#090713";$("video").replaceWith(el);el.id="video";$("placeholder").classList.add("hidden")} }
-async function connectRoom(data,isHost){
+async function connectRoom(data,canPublish,isHost=canPublish){
  room=new Room({adaptiveStream:true,dynacast:true});
  room.on(RoomEvent.TrackSubscribed,(track)=>attachTrack(track));
  room.on(RoomEvent.TrackUnsubscribed,(track)=>track.detach().forEach(el=>el.remove()));
  room.on(RoomEvent.Disconnected,()=>say("Le direct est déconnecté."));
  await room.connect(data.serverUrl,data.token);
- if(isHost){await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);const pubs=room.localParticipant.videoTrackPublications;for(const p of pubs.values())if(p.track)attachTrack(p.track);$("video").muted=true}
+ if(canPublish){await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);const pubs=room.localParticipant.videoTrackPublications;for(const p of pubs.values())if(p.track)attachTrack(p.track);$("video").muted=true}
  $("livePill").style.display="block";$("chatPanel").classList.remove("hidden");
  say(isHost?"Tu es en direct. La caméra et le micro sont actifs.":"Tu regardes le direct.");
 }
@@ -92,7 +92,7 @@ async function loadLives(){
 }
 async function startLive(){
  try{if(!session)throw new Error("Connecte-toi d'abord.");const title=$("title").value.trim();if(!title)throw new Error("Ajoute un titre au direct.");
- const data=await api("start",{title,goal:$("goal").value.trim()});currentLive=data.live;await connectRoom(data,true);$("startBtn").disabled=true;$("endBtn").disabled=false;await subscribeChat(currentLive.id);await watchRequests(currentLive.id);await loadLives();
+ const data=await api("start",{title,goal:$("goal").value.trim()});currentLive=data.live;currentLive.host_id=session.user.id;await connectRoom(data,true,true);$("startBtn").disabled=true;$("endBtn").disabled=false;await subscribeChat(currentLive.id);await watchRequests(currentLive.id);await loadLives();
  }catch(e){say(e.message||"Impossible de démarrer le LIVE.");}
 }
 async function joinLive(id){
@@ -137,7 +137,7 @@ async function requestGuest(){
  try{const {data,error}=await sb.rpc("baza_request_live_guest",{p_live_session_id:currentLive.id});if(error)throw error;
  $("guestState").textContent="Demande envoyée. En attente de l’hôte…";say("Ta demande a été envoyée.");
  if(requestPoll)clearInterval(requestPoll);
- requestPoll=setInterval(async()=>{const {data:r}=await sb.from("baza_live_guest_requests").select("status").eq("live_session_id",currentLive.id).maybeSingle();if(r?.status==="accepted"){clearInterval(requestPoll);requestPoll=null;try{const d=await api("guest-join",{liveId:currentLive.id});await room?.disconnect();await connectRoom(d,true);say("L’hôte a accepté ta demande. Tu as rejoint le LIVE !");}catch(e){say(e.message)}}else if(r?.status==="rejected"){clearInterval(requestPoll);requestPoll=null;$("guestState").textContent="L’hôte a refusé la demande.";}}
+ const {data:{user:requester}}=await sb.auth.getUser();requestPoll=setInterval(async()=>{const {data:r}=await sb.from("baza_live_guest_requests").select("status").eq("live_session_id",currentLive.id).eq("requester_id",requester.id).maybeSingle();if(r?.status==="accepted"){clearInterval(requestPoll);requestPoll=null;try{const d=await api("guest-join",{liveId:currentLive.id});await room?.disconnect();await connectRoom(d,true,false);say("L’hôte a accepté ta demande. Tu as rejoint le LIVE !");}catch(e){say(e.message)}}else if(r?.status==="rejected"){clearInterval(requestPoll);requestPoll=null;$("guestState").textContent="L’hôte a refusé la demande.";}}
  ,3000);
  }catch(e){say(e.message||"Impossible d’envoyer la demande.");}
 }
