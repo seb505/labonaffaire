@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20102f"><title>Baza Vibe Live | Bazarama</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--pink:#ff4fb8;--violet:#8e62ff;--cyan:#62eaff;--glass:#160f2bbd;--line:#ffffff26}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#5a3264 0,#28183d 40%,#100d24 100%);color:#fff;font-family:Inter,system-ui,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.19;background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=70") center/cover}
+header{height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#170e29b8;backdrop-filter:blur(16px);position:relative;z-index:2}
+.brand{font-weight:1000;font-size:21px;letter-spacing:-.7px}.brand span{color:#ff83cf}.back{color:white;text-decoration:none;background:#ffffff16;border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:13px}
+main{width:min(1120px,100%);margin:auto;padding:20px 14px 40px;position:relative;z-index:1}.intro{text-align:center;padding:12px 0 18px}.eyebrow{font-size:11px;letter-spacing:3px;color:#ff9bd9;font-weight:900}.intro h1{font-size:clamp(34px,8vw,56px);line-height:1;margin:10px 0}.intro p{color:#d7cce4;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:16px;align-items:start}
+.panel{background:#1b1230d9;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 50px #09051355;backdrop-filter:blur(14px)}
+h2{font-size:18px;margin:0 0 12px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:#d9cce8}.field input{width:100%;background:#100c20;border:1px solid #ffffff30;color:white;padding:13px;border-radius:12px;font:inherit;outline:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:13px;padding:12px 14px;font-weight:850;font:inherit;cursor:pointer;color:#fff;background:#ffffff1a}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(110deg,var(--pink),var(--violet));box-shadow:0 8px 24px #a442a744}.soft{border:1px solid var(--line)}.danger{background:#a82d58}
+.note{font-size:12px;color:#cbbddc;line-height:1.5}.status{font-size:13px;min-height:20px;color:#9ceeff;margin-top:10px}.video-wrap{position:relative;background:#090713;border-radius:18px;overflow:hidden;aspect-ratio:9/16;max-height:70vh;min-height:280px;display:grid;place-items:center}
+#video{width:100%;height:100%;object-fit:contain;background:#090713}.video-placeholder{position:absolute;text-align:center;padding:22px;color:#d9cce8}.live-pill{position:absolute;top:12px;left:12px;background:#ed315e;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:1px;display:none}
+.chat{height:260px;overflow:auto;background:#100b20;border:1px solid var(--line);border-radius:14px;padding:10px;margin:12px 0}.msg{font-size:13px;line-height:1.4;margin:7px 0;color:#f8edf9;overflow-wrap:anywhere}.msg b{color:#ff9bd9}.composer{display:flex;gap:7px}.composer input{flex:1;min-width:0;background:#100b20;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;font:inherit}
+.live-list{display:grid;gap:8px}.live-item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff0b}.live-item strong{display:block;margin-bottom:4px}.live-item small{display:block;color:#cbbddc;margin-bottom:9px}
+.hidden{display:none!important}.foot{color:#b9a9cc;text-align:center;font-size:11px;padding:22px 0}
+@media(max-width:760px){main{padding:12px 10px 30px}.layout{grid-template-columns:1fr}.intro{padding:18px 0}.video-wrap{max-height:64vh;min-height:360px}.panel{padding:13px}}
+</style></head>
+<body>
+<header><div class="brand">BAZARAMA <span>VIBE</span></div><a class="back" href="/">← Marketplace</a></header>
+<main>
+<section class="intro"><div class="eyebrow">LIVE · COMMUNAUTÉ · CRÉATEURS</div><h1>Ton moment.<br><span style="color:#ff83cf">En direct.</span></h1><p>Retrouve les directs Baza Vibe et lance le tien.</p></section>
+<div class="layout">
+<section class="panel">
+<div id="authPanel">
+<h2>Connexion Bazarama</h2>
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" placeholder="ton@email.fr"></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Mot de passe"></div>
+<div class="actions"><button class="primary" id="loginBtn">Se connecter</button><button class="soft" id="logoutBtn" disabled>Déconnexion</button></div>
+<p class="note">Utilise ton compte Bazarama existant. Cette page ne crée pas de compte séparé.</p>
+</div>
+<div id="creatorPanel" class="hidden">
+<h2>Créer ton LIVE</h2>
+<div class="field"><label for="title">Titre du direct</label><input id="title" maxlength="70" placeholder="On discute en direct !"></div>
+<div class="field"><label for="goal">Objectif (facultatif)</label><input id="goal" maxlength="55" placeholder="Objectif de la soirée"></div>
+<div class="actions"><button class="primary" id="startBtn">● Démarrer mon LIVE</button><button class="danger" id="endBtn" disabled>Terminer le LIVE</button></div>
+<p class="note">La caméra et le micro sont demandés uniquement au démarrage. Aucun zoom automatique n'est appliqué.</p>
+</div>
+<div class="video-wrap" style="margin-top:14px"><video id="video" autoplay playsinline muted></video><div class="video-placeholder" id="placeholder">📹<br><br>La vidéo du direct apparaîtra ici.</div><div class="live-pill" id="livePill">● EN DIRECT</div></div>
+<div id="chatPanel" class="hidden" style="margin-top:14px"><h2>Commentaires en direct</h2><div class="chat" id="chat"></div><form class="composer" id="chatForm"><input id="chatInput" maxlength="300" placeholder="Saisis ton message…" autocomplete="off"><button class="primary">Envoyer</button></form></div>
+<div class="status" id="status">Connecte-toi pour lancer ou rejoindre un direct.</div>
+</section>
+<aside class="panel"><h2>🔴 Lives en cours</h2><div class="live-list" id="liveList"><p class="note">Chargement des directs…</p></div><div class="foot">Baza Vibe · Bazarama</div></aside>
+</div>
+</main>
+<script type="module">
+import { Room, RoomEvent, Track } from "https://esm.sh/livekit-client@2.15.6";
+const SUPABASE_URL="https://rwxduaestfqqbybbhxbf.supabase.co";
+const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let session=null,room=null,currentLive=null,chatChannel=null,requestChannel=null;
+function say(t){$("status").textContent=t}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function refreshAuth(){
+ const {data}=await sb.auth.getSession();session=data.session;
+ $("authPanel").classList.toggle("hidden",!!session);$("creatorPanel").classList.toggle("hidden",!session);
+ $("logoutBtn").disabled=!session;
+ await loadLives();
+}
+async function api(action,extra={}){
+ const {data:{session:s}}=await sb.auth.getSession();if(!s)throw new Error("Connecte-toi à Bazarama.");
+ const res=await fetch(SUPABASE_URL+"/functions/v1/vibe-live-token",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token,"apikey":SUPABASE_KEY},body:JSON.stringify({action,...extra})});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||"Erreur du service LIVE.");return data;
+}
+function attachTrack(track){if(track.kind===Track.Kind.Video){const el=track.attach();el.id="remote-video";el.autoplay=true;el.playsInline=true;el.style.cssText="width:100%;height:100%;object-fit:contain;background:#090713";$("video").replaceWith(el);el.id="video";$("placeholder").classList.add("hidden")} }
+async function connectRoom(data,isHost){
+ room=new Room({adaptiveStream:true,dynacast:true});
+ room.on(RoomEvent.TrackSubscribed,(track)=>attachTrack(track));
+ room.on(RoomEvent.TrackUnsubscribed,(track)=>track.detach().forEach(el=>el.remove()));
+ room.on(RoomEvent.Disconnected,()=>say("Le direct est déconnecté."));
+ await room.connect(data.serverUrl,data.token);
+ if(isHost){await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);const pubs=room.localParticipant.videoTrackPublications;for(const p of pubs.values())if(p.track)attachTrack(p.track);$("video").muted=true}
+ $("livePill").style.display="block";$("chatPanel").classList.remove("hidden");
+ say(isHost?"Tu es en direct. La caméra et le micro sont actifs.":"Tu regardes le direct.");
+}
+async function loadLives(){
+ const {data,error}=await sb.from("vibe_live_sessions").select("id,title,goal,started_at,host_id").eq("status","live").order("started_at",{ascending:false});
+ if(error){$("liveList").innerHTML='<p class="note">Impossible de charger les directs.</p>';return}
+ $("liveList").innerHTML=data.length?data.map(x=>'<div class="live-item"><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.goal||"En direct sur Baza Vibe")+'</small><button class="primary" data-join="'+x.id+'">Regarder</button></div>').join(""):'<p class="note">Aucun LIVE pour le moment. Lance le premier !</p>';
+ $("liveList").querySelectorAll("[data-join]").forEach(b=>b.addEventListener("click",()=>joinLive(b.dataset.join)));
+}
+async function startLive(){
+ try{if(!session)throw new Error("Connecte-toi d'abord.");const title=$("title").value.trim();if(!title)throw new Error("Ajoute un titre au direct.");
+ const data=await api("start",{title,goal:$("goal").value.trim()});currentLive=data.live;await connectRoom(data,true);$("startBtn").disabled=true;$("endBtn").disabled=false;await subscribeChat(currentLive.id);await loadLives();
+ }catch(e){say(e.message||"Impossible de démarrer le LIVE.");}
+}
+async function joinLive(id){
+ try{if(!session)throw new Error("Connecte-toi pour regarder et commenter.");const data=await api("join",{liveId:id});currentLive=data.live;await connectRoom(data,false);await subscribeChat(id);
+ }catch(e){say(e.message||"Impossible de rejoindre ce LIVE.");}
+}
+async function endLive(){
+ try{if(!currentLive) return;await api("end",{liveId:currentLive.id});if(room){await room.disconnect();room=null}currentLive=null;$("startBtn").disabled=false;$("endBtn").disabled=true;$("livePill").style.display="none";$("chatPanel").classList.add("hidden");$("video").srcObject=null;$("placeholder").classList.remove("hidden");say("Ton LIVE est terminé.");await loadLives();
+ }catch(e){say(e.message||"Impossible de terminer le LIVE.");}
+}
+async function subscribeChat(id){
+ if(chatChannel){await sb.removeChannel(chatChannel);chatChannel=null}
+ $("chat").innerHTML="";
+ const {data}=await sb.from("baza_live_chat_messages").select("id,user_id,body,created_at").eq("live_session_id",id).order("created_at",{ascending:true}).limit(80);
+ for(const m of data||[])appendMessage("Membre",m.body);
+ chatChannel=sb.channel("live-chat-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"baza_live_chat_messages",filter:"live_session_id=eq."+id},payload=>appendMessage("Membre",payload.new.body)).subscribe();
+}
+function appendMessage(name,body){const div=document.createElement("div");div.className="msg";const b=document.createElement("b");b.textContent=name+": ";div.append(b,document.createTextNode(body));$("chat").append(div);$("chat").scrollTop=$("chat").scrollHeight}
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();const body=$("chatInput").value.trim();if(!body||!currentLive)return;const {error}=await sb.rpc("baza_send_live_chat_message",{p_live_session_id:currentLive.id,p_body:body});if(error)say("Message non envoyé : "+error.message);else $("chatInput").value=""});
+$("loginBtn").addEventListener("click",async()=>{const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)say(error.message);else{say("Connexion réussie.");await refreshAuth()}});
+$("logoutBtn").addEventListener("click",async()=>{if(room){await room.disconnect();room=null}await sb.auth.signOut();await refreshAuth();say("Déconnecté.")});
+$("startBtn").addEventListener("click",startLive);$("endBtn").addEventListener("click",endLive);
+sb.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+await refreshAuth();
+</script></body></html>
