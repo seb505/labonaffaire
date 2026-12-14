@@ -241,7 +241,13 @@ $("stageRequestsBtn").addEventListener("click",()=>{$("stageDrawer").classList.t
 $("stageGuestBtn").addEventListener("click",()=>{$("stageDrawer").classList.toggle("open");$("guestPanel").classList.remove("hidden");$("giftPanel").classList.add("hidden");});
 $("stageShareBtn").addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:"Baza Vibe LIVE",text:"Rejoins mon direct sur Bazarama",url:location.href});else{await navigator.clipboard.writeText(location.href);say("Lien du direct copié.");}}catch{}});
 $("stageFollow").addEventListener("click",()=>say("La fonction Suivre sera reliée aux abonnements Bazarama."));
-$("startBtn").addEventListener("click",startLive);$("endBtn").addEventListener("click",endLive);$("requestGuestBtn").addEventListener("click",requestGuest);$("buyCoinsBtn").addEventListener("click",buyCoins);
+function launchDedicatedLive(){
+ const title=$("title").value.trim(),goal=$("goal").value.trim();
+ if(!title){say("Ajoute un titre au direct.");return}
+ sessionStorage.setItem("baza_vibe_pending_live",JSON.stringify({title,goal}));
+ location.href="./live-room.html?dedicated=1&v=20261214-room1";
+}
+$("startBtn").addEventListener("click",launchDedicatedLive);$("endBtn").addEventListener("click",endLive);$("requestGuestBtn").addEventListener("click",requestGuest);$("buyCoinsBtn").addEventListener("click",buyCoins);
 sb.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 await refreshAuth();
 </script></body></html>
