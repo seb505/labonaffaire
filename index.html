@@ -1009,6 +1009,60 @@ header.miami-header,.miami-header .top,.miami-header .menu-trigger{
 #memberArea>h2{color:#fff!important;text-shadow:0 0 10px #f019a6,0 0 22px #8434df}
 
 .baza-vibe-menu{background:linear-gradient(100deg,#ff36b8,#8b45ff)!important;color:#fff!important;font-weight:900!important;border:1px solid #ff9add!important;box-shadow:0 0 14px #ef35c477!important;border-radius:12px!important}
+
+/* BAZARAMA SOCIAL — page Messages premium */
+#memberArea.messages-mode{padding:0!important;margin:0!important;overflow:hidden;background:transparent!important;border:0!important;box-shadow:none!important}
+#memberArea.messages-mode>button:first-child{display:inline-flex;align-items:center;justify-content:center;margin:18px 22px 14px;padding:13px 22px;border:1px solid #27eaff;border-radius:999px;background:#17112b;color:#fff;font-weight:900;box-shadow:0 0 16px #27eaff55}
+#memberArea.messages-mode>h2{display:none!important}
+#memberArea.messages-mode #memberAreaContent{padding:0 18px 100px}
+.messages-page-shell{width:100%;max-width:980px;margin:0 auto;color:#fff}
+.messages-banner{height:clamp(190px,35vw,310px);width:100%;overflow:hidden;border:1px solid #35eaff;border-radius:24px;background:#15102b;box-shadow:0 0 22px #ed27d255;position:relative}
+.messages-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.05)}
+.messages-heading{display:flex;align-items:center;gap:15px;margin:22px 4px 16px;padding:0 4px 17px;border-bottom:1px solid #693c80}
+.messages-heading-icon{width:78px;height:78px;flex:0 0 78px;display:grid;place-items:center;border:1px solid #ff4dce;border-radius:22px;color:#fff;font-size:34px;background:linear-gradient(145deg,#25153d,#17112d);box-shadow:0 0 18px #f32bb866}
+.messages-heading h2{margin:0;color:#fff;font-size:clamp(20px,4vw,32px);font-weight:1000;letter-spacing:.4px;text-shadow:0 0 12px #ec29b5}
+.messages-heading p{margin:5px 0 0;color:#d4c4e6;font-size:15px}
+.messages-search{height:64px;display:flex;align-items:center;gap:13px;padding:0 18px;margin:18px 0 15px;border:1px solid #78539a;border-radius:18px;background:#1a1531;box-shadow:inset 0 0 16px #09071b66}
+.messages-search>span{font-size:30px;color:#35edff;text-shadow:0 0 12px #35edff}
+.messages-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;font-size:16px!important;box-shadow:none!important;padding:8px 0!important}
+.messages-search input::placeholder{color:#b9adc9}
+.messages-page-shell .message-tabs{display:flex;gap:10px;overflow-x:auto;padding:5px 0 14px;scrollbar-width:none}
+.messages-page-shell .message-tabs button{flex:0 0 auto;padding:12px 22px;border:1px solid #76509b;border-radius:999px;background:#1d1735;color:#eee4fa;font-weight:900;white-space:nowrap}
+.messages-page-shell .message-tabs button.active{background:linear-gradient(105deg,#ff159f,#8e37ff);border-color:#ff8ce0;color:#fff;box-shadow:0 0 18px #ec25b877}
+.messages-quick-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:2px 0 16px}
+.messages-quick-actions button{border:1px solid #ff8cde;border-radius:999px;padding:11px 17px;color:#fff;font-weight:900;background:linear-gradient(105deg,#e915a2,#8635e8);box-shadow:0 0 15px #e92ab766}
+.messages-quick-actions .message-ai-button{border-color:#35eaff;background:linear-gradient(105deg,#1b9dd2,#8734e8)}
+.messages-page-shell .messaging{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-height:0}
+.messages-page-shell .conversation-list{display:grid;gap:10px;max-height:none;overflow:visible;padding:0;border:0;background:transparent}
+.message-conversation-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:8px;padding:13px;border:1px solid #76509b;border-radius:22px;background:linear-gradient(115deg,#21183c,#17132d);box-shadow:0 8px 20px #08051366}
+.message-conversation-card[hidden]{display:none!important}
+.messages-page-shell .conversation-item{min-width:0;margin:0;padding:7px 9px;border:0;background:transparent;text-align:left;color:#fff}
+.message-card-top{display:flex;align-items:center;gap:8px}
+.message-card-top strong{font-size:17px}
+.message-card-meta{color:#67eaff!important;font-weight:800}
+.message-card-preview{font-size:14px;color:#d2c4e3!important}
+.message-card-date{font-size:12px;color:#b9aaca!important}
+.message-archive-button{align-self:center;max-width:94px;padding:8px 10px;border:1px solid #76509b;border-radius:12px;background:#2a2045;color:#e8d9f4;font-size:11px;font-weight:800}
+.messages-page-shell .conversation-thread{min-height:320px;background:#17132d;border-color:#76509b}
+@media(min-width:850px){.messages-page-shell .messaging{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr)}.messages-page-shell .conversation-list{max-height:620px;overflow:auto}.messages-page-shell .conversation-thread{position:sticky;top:12px}}
+@media(max-width:700px){
+ #memberArea.messages-mode>button:first-child{margin:15px 16px 13px}
+ #memberArea.messages-mode #memberAreaContent{padding:0 13px calc(105px + env(safe-area-inset-bottom))}
+ .messages-banner{height:clamp(190px,45vw,285px);border-radius:20px}
+ .messages-heading{gap:12px;margin:19px 2px 13px;padding-bottom:15px}
+ .messages-heading-icon{width:68px;height:68px;flex-basis:68px;border-radius:19px;font-size:29px}
+ .messages-heading h2{font-size:22px}
+ .messages-heading p{font-size:13px}
+ .messages-search{height:58px;border-radius:15px}
+ .messages-page-shell .message-tabs button{padding:11px 18px}
+ .messages-quick-actions{justify-content:flex-end}
+ .message-conversation-card{grid-template-columns:minmax(0,1fr) auto;padding:10px;border-radius:18px}
+ .messages-page-shell .conversation-item{padding:7px 5px}
+ .message-card-top strong{font-size:15px}
+ .message-archive-button{font-size:10px;padding:7px}
+ .messages-page-shell .conversation-thread{min-height:380px}
+}
+
 </style>
 </head>
 <body>
@@ -1219,6 +1273,9 @@ const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
 let db=null,currentUser=null,categories=[],selectedCategory=null,categoryPageActive=false,brands=[],models=[],searchCoords=null,geoActive=false,geoRadius=30,geoRegion="",geoDepartment="",geoText="";
 let activeConversationId=null,messagePollTimer=null;
 let filtersPageActive=false,geoPageActive=false,conversationRows=[],conversationFilter="all",favoritesTab="annonces";
+let messageSearchQuery="",bazaramaInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();bazaramaInstallPrompt=event});
+async function installBazaramaApp(){if(!bazaramaInstallPrompt){alert("Pour installer BAZARAMA : ouvre le menu de ton navigateur puis choisis « Ajouter à l’écran d’accueil » ou « Installer l’application ».");return}bazaramaInstallPrompt.prompt();await bazaramaInstallPrompt.userChoice;bazaramaInstallPrompt=null;}
 const $=id=>document.getElementById(id);
 const visuals={
 "automobile":["🚘","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"],"motos-scooters":["🏍️","https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"],"immobilier":["⌂","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80"],"maison-jardin":["🌿","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"],"informatique":["💻","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"],"telephones":["📱","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"],"mode-vetements":["👕","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],"loisirs-sports":["🚴","https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"],"emploi":["🏭","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80"],"services":["🛠️","https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80"],"animaux":["🐾","https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"],"autres":["📦","https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80"]};
@@ -1537,9 +1594,9 @@ async function loadTrendingListings(){const box=$("growthResults");box.innerHTML
 async function addSellerReview(listingId,sellerId){if(!requireMember())return;if(currentUser.id===sellerId)return alert("Tu ne peux pas évaluer ton propre compte.");const {data:c,error:ce}=await db.from("listing_conversations").select("id").eq("listing_id",listingId).eq("buyer_id",currentUser.id).eq("seller_id",sellerId).limit(1);if(ce||!c?.length)return alert("Tu dois d’abord avoir échangé avec ce vendeur via Bazarama.");const rating=Number(prompt("Note de 1 à 5 :","5"));if(!Number.isInteger(rating)||rating<1||rating>5)return;const comment=(prompt("Commentaire facultatif :","")||"").slice(0,500);const {error}=await db.from("seller_reviews").insert({listing_id:listingId,reviewer_id:currentUser.id,seller_id:sellerId,rating,comment});if(error)return alert(error.message);alert("Merci pour ton avis !");openSellerProfile(sellerId);}
 async function renderSellerReviews(sellerId){const {data,error}=await db.from("seller_reviews").select("rating,comment,created_at").eq("seller_id",sellerId).order("created_at",{ascending:false}).limit(50);if(error)return "";if(!data?.length)return "<h2>⭐ Avis des acheteurs</h2><p>Pas encore d’avis.</p>";const avg=data.reduce((n,x)=>n+x.rating,0)/data.length;return "<h2>⭐ "+avg.toFixed(1)+"/5 · "+data.length+" avis</h2>"+data.map(x=>"<p><b>"+"★".repeat(x.rating)+"☆".repeat(5-x.rating)+"</b><br>"+esc(x.comment||"Avis sans commentaire")+"</p>").join("");}
 try{applyReferralFromUrl()}catch(error){console.warn("Initialisation du parrainage ignorée.",error)}
-function closeMemberSection(){if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;$("memberArea").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"})}
+function closeMemberSection(){if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;$("memberArea").classList.add("hidden");$("memberArea").classList.remove("messages-mode");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"})}
 function requireMember(){if(!currentUser){alert("Connectez-vous pour accéder à votre espace personnel.");closeMemberMenu();showAccount();return false}return true}
-async function openMemberSection(section){$("adminDashboardPanel")?.classList.add("hidden");setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")await loadMyAlerts();else if(section==="saved")renderSavedSearches();else if(section==="favorites")renderFavoritesHub("annonces");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
+async function openMemberSection(section){$("adminDashboardPanel")?.classList.add("hidden");setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");$("memberArea").classList.toggle("messages-mode",section==="messages");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")await loadMyAlerts();else if(section==="saved")renderSavedSearches();else if(section==="favorites")renderFavoritesHub("annonces");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
 async function loadConversations(){
  const box=$("memberAreaContent");box.innerHTML='<div class="notice">Chargement de vos conversations...</div>';
  const {data:conversations,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,updated_at,listings(title,price,city)").order("updated_at",{ascending:false});
@@ -1548,11 +1605,39 @@ async function loadConversations(){
  const rows=await Promise.all(conversations.map(async c=>{const [{data:msgs},{count}]=await Promise.all([db.from("listing_messages").select("body,sender_id,created_at").eq("conversation_id",c.id).order("created_at",{ascending:false}).limit(1),db.from("listing_messages").select("id",{count:"exact",head:true}).eq("conversation_id",c.id).neq("sender_id",currentUser.id).is("read_at",null)]);return {...c,last:msgs?.[0]||null,unread:count||0}}));
  conversationRows=rows;conversationFilter="all";renderConversationList();
 }
+function getArchivedConversationIds(){try{return JSON.parse(localStorage.getItem("bazarama_archived_conversations_"+currentUser.id)||"[]")}catch(e){return []}}
+function archiveConversation(id){const ids=getArchivedConversationIds(),set=new Set(ids);if(set.has(id))set.delete(id);else set.add(id);localStorage.setItem("bazarama_archived_conversations_"+currentUser.id,JSON.stringify([...set]));renderConversationList()}
+function filterConversationCards(value){messageSearchQuery=(value||"").trim().toLocaleLowerCase("fr");document.querySelectorAll(".message-conversation-card").forEach(card=>{card.hidden=!!messageSearchQuery&&!card.textContent.toLocaleLowerCase("fr").includes(messageSearchQuery)})}
 function setConversationFilter(filter){conversationFilter=filter;renderConversationList()}
 function renderConversationList(){
- const box=$("memberAreaContent");const rows=conversationRows.filter(c=>conversationFilter==="unread"?c.unread>0:conversationFilter==="buys"?c.buyer_id===currentUser.id:conversationFilter==="sales"?c.seller_id===currentUser.id:true);
- const tabs=[['all','Tout'],['unread','Non lus'],['buys','Achats'],['sales','Ventes']];
- box.innerHTML='<div class="message-tabs">'+tabs.map(([id,label])=>`<button class="${conversationFilter===id?'active':''}" onclick="setConversationFilter('${id}')">${label}</button>`).join('')+'</div><div class="messaging"><div><div class="conversation-list">'+(rows.length?rows.map(c=>{const title=c.listings?.title||"Annonce indisponible",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";return `<button class="conversation-item ${activeConversationId===c.id?'active':''}" onclick="openConversation('${c.id}')"><strong>${esc(title)} ${c.unread?`<span class="unread-pill">${c.unread}</span>`:""}</strong><small>${esc(preview.slice(0,95))}</small><small>${new Date(c.updated_at).toLocaleString("fr-FR")}</small></button>`}).join(''):'<div class="messaging-empty">Aucune conversation dans cette rubrique.</div>')+'</div></div><div class="conversation-thread" id="conversationThread"><div class="messaging-empty">Sélectionnez une conversation pour lire vos messages.</div></div></div>';
+ const box=$("memberAreaContent"),archived=getArchivedConversationIds();
+ const rows=conversationRows.filter(c=>{
+  const isArchived=archived.includes(c.id);
+  if(conversationFilter==="archived"?!isArchived:isArchived)return false;
+  if(conversationFilter==="unread"&&c.unread===0)return false;
+  if(conversationFilter==="buys"&&c.buyer_id!==currentUser.id)return false;
+  if(conversationFilter==="sales"&&c.seller_id!==currentUser.id)return false;
+  return true;
+ });
+ const tabs=[["all","Toutes"],["unread","Non lues"],["buys","Achats"],["sales","Ventes"],["archived","Archivées"]];
+ const cards=rows.map(c=>{
+  const title=c.listings?.title||"Annonce indisponible";
+  const preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";
+  const role=c.buyer_id===currentUser.id?"Achat":"Vente";
+  const city=c.listings?.city||"Ville non précisée";
+  const date=c.updated_at?new Date(c.updated_at).toLocaleString("fr-FR"):"";
+  const isArchived=archived.includes(c.id);
+  return `<article class="message-conversation-card"><button class="conversation-item ${activeConversationId===c.id?"active":""}" type="button" onclick="openConversation('${c.id}')"><span class="message-card-top"><strong>${esc(title)}</strong>${c.unread?`<span class="unread-pill">${c.unread}</span>`:""}</span><small class="message-card-meta">${esc(role)} · ${esc(city)}</small><small class="message-card-preview">${esc(preview.slice(0,120))}</small><small class="message-card-date">${esc(date)}</small></button><button class="message-archive-button" type="button" onclick="archiveConversation('${c.id}')" aria-label="${isArchived?"Restaurer":"Archiver"} la conversation">${isArchived?"↶ Restaurer":"Archiver"}</button></article>`;
+ }).join("");
+ box.innerHTML=`<div class="messages-page-shell">
+  <div class="messages-banner"><img src="assets/bazarama-social-miami.webp" alt="Bazarama Social, univers Miami rose et violet" fetchpriority="high" decoding="async"></div>
+  <div class="messages-heading"><div class="messages-heading-icon" aria-hidden="true">☏</div><div><h2>MES CONVERSATIONS</h2><p>Tous tes échanges réunis au même endroit.</p></div></div>
+  <label class="messages-search"><span aria-hidden="true">⌕</span><input id="messageSearchInput" type="search" placeholder="Rechercher une conversation..." oninput="filterConversationCards(this.value)" autocomplete="off"></label>
+  <div class="message-tabs" role="group" aria-label="Filtres des conversations">${tabs.map(([id,label])=>`<button type="button" class="${conversationFilter===id?"active":""}" onclick="setConversationFilter('${id}')">${label}</button>`).join("")}</div>
+  <div class="messages-quick-actions"><button type="button" class="message-install-button" onclick="installBazaramaApp()">＋ Installer Bazarama</button><button type="button" class="message-ai-button" onclick="toggleAssistant(true)">✦ Assistant IA</button></div>
+  <div class="messaging"><div class="conversation-list">${cards||'<div class="messaging-empty">Aucune conversation dans cette rubrique.</div>'}</div><div class="conversation-thread" id="conversationThread"><div class="messaging-empty">Sélectionnez une conversation pour lire vos messages.</div></div></div>
+ </div>`;
+ if(messageSearchQuery){const input=$("messageSearchInput");if(input)input.value=messageSearchQuery;filterConversationCards(messageSearchQuery)}
 }
 async function openConversation(id){
  if(!currentUser)return;
